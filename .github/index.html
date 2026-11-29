@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Хань бид 2ын харилцаа эрүүл эелдэг байж элэг бүтэн, эрүүл энх, элбэг хангалуун аз жаргалтай амьдарч байгаадаа баярлалаа</title>
+  <style>
+    :root {
+      --bg: #fdf8f5;
+      --card: #ffffff;
+      --ink: #221c19;
+      --muted: #6e625b;
+      --accent: #b84a39;
+      --accent-soft: #fbeae6;
+      --accent-2: #2d6a4f;
+      --accent-2-soft: #e8f5ee;
+      --border: #eadfd8;
+      --shadow: 0 10px 28px rgba(52, 32, 22, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #fcf5f0 0%, #f6ece5 100%);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #fffdfb 0%, #fff1eb 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.18rem;
+      line-height: 1.42;
+      color: #3a1d17;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    select, input[type="text"], input[type="date"], textarea {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      background: #fffdfb;
+      color: var(--ink);
+    }
+
+    select, input[type="date"] {
+      width: auto;
+      min-width: 150px;
+    }
+
+    textarea {
+      min-height: 62px;
+      resize: vertical;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button.secondary {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    button.green {
+      background: var(--accent-2-soft);
+      color: var(--accent-2);
+    }
+
+    button.ghost {
+      background: #f3ece7;
+      color: var(--ink);
+    }
+
+    .carousel-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #1b1614;
+      min-height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: pan-y;
+    }
+
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      transition: transform 0.28s ease;
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .slide img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .empty-gallery {
+      color: #d8ccc5;
+      text-align: center;
+      padding: 28px 16px;
+      font-size: 0.92rem;
+    }
+
+    .carousel-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      gap: 8px;
+    }
+
+    .thumbs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-top: 10px;
+    }
+
+    .thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid transparent;
+      flex: 0 0 auto;
+      cursor: pointer;
+    }
+
+    .thumb.active {
+      border-color: var(--accent);
+    }
+
+    .section-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #fffdfb;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .section-label {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .item-row {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .item-num {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .status-msg.ok { display: block; background: var(--accent-2-soft); color: var(--accent-2); }
+    .status-msg.err { display: block; background: #fde8e8; color: #9b1c1c; }
+
+    .entry-card {
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #fffdfb;
+    }
+
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 99;
+      padding: 16px;
+    }
+
+    .modal.open { display: flex; }
+    .modal img { max-width: 100%; max-height: 85vh; border-radius: 12px; }
+    .modal-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1>Хань бид 2ын харилцаа эрүүл эелдэг байж элэг бүтэн, эрүүл энх, элбэг хангалуун аз жаргалтай амьдарч байгаадаа баярлалаа</h1>
+      <p>Өдөр бүр өөртөө болон хань Эвшинхоролдоо дор хаяж 3+3 талархал, бахархлын үг бичиж дугаарлан хадгална.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>📷 Зургийн цомог & Фолдер</span>
+        <span id="photoCountLabel" style="font-size:0.85rem; color:var(--muted);">0 зураг</span>
+      </div>
+
+      <div class="toolbar">
+        <select id="folderSelect" aria-label="Фолдер сонгох"></select>
+        <button type="button" class="secondary" id="addFolderBtn">+ Фолдер</button>
+        <button type="button" class="ghost" id="delFolderBtn">Устгах</button>
+        <label class="green" style="padding:10px 14px; border-radius:12px; font-weight:600; font-size:0.92rem; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+          + Зураг нэмэх
+          <input type="file" id="photoInput" accept="image/*" multiple style="display:none;" />
+        </label>
+      </div>
+
+      <div class="carousel-wrap" id="carouselWrap">
+        <div class="carousel-track" id="carouselTrack"></div>
+      </div>
+
+      <div class="carousel-nav">
+        <button type="button" class="ghost" id="prevSlideBtn">‹ Өмнөх</button>
+        <span id="slideCounter" style="font-size:0.88rem; color:var(--muted);">0 / 0</span>
+        <button type="button" class="ghost" id="nextSlideBtn">Дараах ›</button>
+      </div>
+
+      <div class="thumbs" id="thumbsRow"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>✍️ Өдрийн талархал ба бахархал</span>
+        <input type="date" id="entryDate" />
+      </div>
+
+      <div class="section-box">
+        <div class="section-header">
+          <span class="section-label">1. Өөрөөрөө талархах болон бахархах (дор хаяж 3)</span>
+          <button type="button" class="secondary" id="addSelfRowBtn">+ Мөр</button>
+        </div>
+        <div id="selfList"></div>
+      </div>
+
+      <div class="section-box">
+        <div class="section-header">
+          <span class="section-label">2. Хань Эвшинхоролдоо талархаж бахархаж явдаг зүйл (дор хаяж 3)</span>
+          <button type="button" class="secondary" id="addPartnerRowBtn">+ Мөр</button>
+        </div>
+        <div id="partnerList"></div>
+      </div>
+
+      <button type="button" id="saveEntryBtn" style="width:100%; padding:13px;">Дугаарлан хадгалах</button>
+      <div id="statusMsg" class="status-msg"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>🔎 Дугаараар хайх & Хадгалсан бичлэгүүд</span>
+      </div>
+      <div class="search-row">
+        <input type="text" id="searchInput" inputmode="numeric" placeholder="Дугаар бичих (жишээ нь: 1)..." />
+        <button type="button" class="secondary" id="clearSearchBtn">Бүгд</button>
+      </div>
+      <div id="entriesList"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="photoModal">
+    <button type="button" class="modal-close" id="closeModalBtn">✕ Хаах</button>
+    <img id="modalImg" src="" alt="Томруулсан зураг" />
+  </div>
+
+  <script>
+    const DB_NAME = "KhaniTalarkhalDB_v1";
+    const STORE_PHOTOS = "photos";
+    const LS_FOLDERS = "khani_folders_v1";
+    const LS_ACTIVE_FOLDER = "khani_active_folder_v1";
+    const LS_ENTRIES = "khani_entries_v1";
+
+    let db;
+    let folders = JSON.parse(localStorage.getItem(LS_FOLDERS) || '["Хамтдаа", "Гэр бүл"]');
+    if (!Array.isArray(folders) || folders.length === 0) folders = ["Хамтдаа"];
+    let activeFolder = localStorage.getItem(LS_ACTIVE_FOLDER) || folders[0];
+    if (!folders.includes(activeFolder)) activeFolder = folders[0];
+
+    let entries = JSON.parse(localStorage.getItem(LS_ENTRIES) || "[]");
+    let currentPhotos = [];
+    let slideIndex = 0;
+
+    const selfListEl = document.getElementById("selfList");
+    const partnerListEl = document.getElementById("partnerList");
+    const entryDateEl = document.getElementById("entryDate");
+    entryDateEl.value = new Date().toISOString().slice(0, 10);
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains(STORE_PHOTOS)) {
+            const store = database.createObjectStore(STORE_PHOTOS, { keyPath: "id", autoIncrement: true });
+            store.createIndex("folder", "folder", { unique: false });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function addRow(container, placeholder) {
+      const idx = container.children.length + 1;
+      const row = document.createElement("div");
+      row.className = "item-row";
+      row.innerHTML = `
+        <span class="item-num">${idx}</span>
+        <textarea placeholder="${placeholder}"></textarea>
+      `;
+      container.appendChild(row);
+    }
+
+    function initRows() {
+      selfListEl.innerHTML = "";
+      partnerListEl.innerHTML = "";
+      for (let i = 0; i < 3; i++) {
+        addRow(selfListEl, `Өөрийн талархал, бахархал #${i + 1}...`);
+        addRow(partnerListEl, `Хань Эвшинхоролдоо талархах зүйл #${i + 1}...`);
+      }
+    }
+
+    function renderFolders() {
+      const sel = document.getElementById("folderSelect");
+      sel.innerHTML = "";
+      folders.forEach((f) => {
+        const opt = document.createElement("option");
+        opt.value = f;
+        opt.textContent = f;
+        if (f === activeFolder) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      localStorage.setItem(LS_FOLDERS, JSON.stringify(folders));
+      localStorage.setItem(LS_ACTIVE_FOLDER, activeFolder);
+    }
+
+    async function loadPhotosForFolder() {
+      if (!db) return;
+      const tx = db.transaction(STORE_PHOTOS, "readonly");
+      const idx = tx.objectStore(STORE_PHOTOS).index("folder");
+      currentPhotos = await new Promise((resolve, reject) => {
+        const req = idx.getAll(activeFolder);
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+      slideIndex = 0;
+      renderCarousel();
+    }
+
+    function renderCarousel() {
+      const track = document.getElementById("carouselTrack");
+      const thumbs = document.getElementById("thumbsRow");
+      const counter = document.getElementById("slideCounter");
+      const countLabel = document.getElementById("photoCountLabel");
+
+      countLabel.textContent = `${currentPhotos.length} зураг`;
+      thumbs.innerHTML = "";
+
+      if (currentPhotos.length === 0) {
+        track.style.transform = "translateX(0%)";
+        track.innerHTML = `<div class="slide"><div class="empty-gallery">"${activeFolder}" фолдерт зураг алга байна.<br/>"+ Зураг нэмэх" товчоор зураг оруулна уу.</div></div>`;
+        counter.textContent = "0 / 0";
+        return;
+      }
+
+      if (slideIndex >= currentPhotos.length) slideIndex = currentPhotos.length - 1;
+      if (slideIndex < 0) slideIndex = 0;
+
+      track.innerHTML = currentPhotos.map((p) => `
+        <div class="slide">
+          <img src="${p.dataUrl}" alt="Зураг" onclick="openModal('${p.dataUrl}')" />
+        </div>
+      `).join("");
+
+      track.style.transform = `translateX(-${slideIndex * 100}%)`;
+      counter.textContent = `${slideIndex + 1} / ${currentPhotos.length}`;
+
+      currentPhotos.forEach((p, i) => {
+        const img = document.createElement("img");
+        img.src = p.dataUrl;
+        img.className = "thumb" + (i === slideIndex ? " active" : "");
+        img.onclick = () => { slideIndex = i; renderCarousel(); };
+        thumbs.appendChild(img);
+      });
+    }
+
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 1280;
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", 0.82));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("photoInput").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length || !db) return;
+      for (const file of files) {
+        try {
+          const dataUrl = await compressImage(file);
+          const tx = db.transaction(STORE_PHOTOS, "readwrite");
+          tx.objectStore(STORE_PHOTOS).add({ folder: activeFolder, dataUrl, createdAt: Date.now() });
+          await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = rej; });
+        } catch (err) {
+          console.error(err);
+        }
+      }
+      e.target.value = "";
+      await loadPhotosForFolder();
+    });
+
+    document.getElementById("addFolderBtn").addEventListener("click", async () => {
+      const name = prompt("Шинэ фолдерын нэр:");
+      if (!name) return;
+      const clean = name.trim();
+      if (!clean) return;
+      if (!folders.includes(clean)) folders.push(clean);
+      activeFolder = clean;
+      renderFolders();
+      await loadPhotosForFolder();
+    });
+
+    document.getElementById("delFolderBtn").addEventListener("click", async () => {
+      if (folders.length <= 1) {
+        alert("Хамгийн багадаа 1 фолдер үлдэнэ.");
+        return;
+      }
+      if (!confirm(`"${activeFolder}" фолдерыг устгах уу?`)) return;
+      folders = folders.filter((f) => f !== activeFolder);
+      activeFolder = folders[0];
+      renderFolders();
+      await loadPhotosForFolder();
+    });
+
+    document.getElementById("folderSelect").addEventListener("change", async (e) => {
+      activeFolder = e.target.value;
+      localStorage.setItem(LS_ACTIVE_FOLDER, activeFolder);
+      await loadPhotosForFolder();
+    });
+
+    document.getElementById("prevSlideBtn").addEventListener("click", () => {
+      if (currentPhotos.length) {
+        slideIndex = (slideIndex - 1 + currentPhotos.length) % currentPhotos.length;
+        renderCarousel();
+      }
+    });
+
+    document.getElementById("nextSlideBtn").addEventListener("click", () => {
+      if (currentPhotos.length) {
+        slideIndex = (slideIndex + 1) % currentPhotos.length;
+        renderCarousel();
+      }
+    });
+
+    let touchStartX = 0;
+    const wrap = document.getElementById("carouselWrap");
+    wrap.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    wrap.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 40 && currentPhotos.length > 0) {
+        if (diff < 0) slideIndex = (slideIndex + 1) % currentPhotos.length;
+        else slideIndex = (slideIndex - 1 + currentPhotos.length) % currentPhotos.length;
+        renderCarousel();
+      }
+    }, { passive: true });
+
+    window.openModal = (src) => {
+      document.getElementById("modalImg").src = src;
+      document.getElementById("photoModal").classList.add("open");
+    };
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("photoModal").classList.remove("open");
+    });
+
+    document.getElementById("addSelfRowBtn").addEventListener("click", () => {
+      addRow(selfListEl, `Өөрийн талархал, бахархал #${selfListEl.children.length + 1}...`);
+    });
+    document.getElementById("addPartnerRowBtn").addEventListener("click", () => {
+      addRow(partnerListEl, `Хань Эвшинхоролдоо талархах зүйл #${partnerListEl.children.length + 1}...`);
+    });
+
+    function showStatus(msg, isOk) {
+      const el = document.getElementById("statusMsg");
+      el.textContent = msg;
+      el.className = "status-msg " + (isOk ? "ok" : "err");
+    }
+
+    document.getElementById("saveEntryBtn").addEventListener("click", () => {
+      const selfItems = Array.from(selfListEl.querySelectorAll("textarea")).map((t) => t.value.trim()).filter(Boolean);
+      const partnerItems = Array.from(partnerListEl.querySelectorAll("textarea")).map((t) => t.value.trim()).filter(Boolean);
+
+      if (selfItems.length < 3 || partnerItems.length < 3) {
+        showStatus(`Хэсэг тус бүрд дор хаяж 3 зүйл бичнэ үү! (Өөртөө: ${selfItems.length}/3, Ханьдаа: ${partnerItems.length}/3)`, false);
+        return;
+      }
+
+      const nextNum = entries.reduce((max, item) => Math.max(max, Number(item.number) || 0), 0) + 1;
+      const newEntry = {
+        number: nextNum,
+        date: entryDateEl.value || new Date().toISOString().slice(0, 10),
+        selfItems,
+        partnerItems
+      };
+
+      entries.unshift(newEntry);
+      localStorage.setItem(LS_ENTRIES, JSON.stringify(entries));
+      initRows();
+      renderEntries();
+      showStatus(`№${nextNum} дугаартай талархлын бичлэг амжилттай хадгалагдлаа!`, true);
+    });
+
+    function renderEntries(filterNum = "") {
+      const list = document.getElementById("entriesList");
+      const clean = filterNum.trim().replace(/^#/, "");
+      const filtered = clean
+        ? entries.filter((e) => String(e.number) === clean)
+        : entries;
+
+      if (!filtered.length) {
+        list.innerHTML = `<p style="color:var(--muted); margin-top:12px;">Бичлэг олдсонгүй.</p>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map((e) => `
+        <div class="entry-card">
+          <div class="entry-top">
+            <span class="badge">№${e.number}</span>
+            <span style="font-size:0.88rem; color:var(--muted);">📅 ${e.date}</span>
+          </div>
+          <div style="margin-bottom:8px;">
+            <strong>1. Өөрөөрөө талархах болон бахархах:</strong>
+            <ol style="margin:4px 0 0 20px; padding:0;">
+              ${(e.selfItems || []).map((x) => `<li>${escapeHtml(x)}</li>`).join("")}
+            </ol>
+          </div>
+          <div>
+            <strong>2. Хань Эвшинхоролдоо талархаж бахархаж явдаг зүйл:</strong>
+            <ol style="margin:4px 0 0 20px; padding:0;">
+              ${(e.partnerItems || []).map((x) => `<li>${escapeHtml(x)}</li>`).join("")}
+            </ol>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => renderEntries(e.target.value));
+    document.getElementById("clearSearchBtn").addEventListener("click", () => {
+      document.getElementById("searchInput").value = "";
+      renderEntries("");
+    });
+
+    (async function boot() {
+      initRows();
+      renderFolders();
+      renderEntries();
+      try {
+        db = await openDB();
+        await loadPhotosForFolder();
+      } catch (err) {
+        console.error(err);
+      }
+    })();
+  </script>
+</body>
+</html>
