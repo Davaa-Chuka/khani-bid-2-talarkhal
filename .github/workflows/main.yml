@@ -39,7 +39,7 @@ jobs:
           yes | sdkmanager --licenses >/dev/null 2>&1 || true
           sdkmanager --no_https "platform-tools" "platforms;android-34" "build-tools;34.0.0" || sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
-          mkdir -p android-app/app/src/main/java/com/khani/talarkhal
+          mkdir -p android-app/app/src/main/java/com/khani/bid2
           mkdir -p android-app/app/src/main/res/values
           mkdir -p android-app/app/src/main/assets
           mkdir -p android-app/gradle/wrapper
@@ -82,7 +82,7 @@ jobs:
           EOF
 
           cat << 'EOF' > android-app/settings.gradle
-          rootProject.name = "OdorTutmiinTalarkhlynDevter"
+          rootProject.name = "KhaniBid2"
           include ':app'
           EOF
 
@@ -109,10 +109,10 @@ jobs:
               id 'com.android.application'
           }
           android {
-              namespace 'com.khani.talarkhal'
+              namespace 'com.khani.bid2'
               compileSdk 34
               defaultConfig {
-                  applicationId "com.odor.tutmiin.talarkhal"
+                  applicationId "com.khani.bid2.app"
                   minSdk 24
                   targetSdk 34
                   versionCode 1
@@ -157,12 +157,12 @@ jobs:
 
           cat << 'EOF' > android-app/app/src/main/res/values/strings.xml
           <resources>
-              <string name="app_name">Өдөр тутмын Талархлын Дэвтэр</string>
+              <string name="app_name">Хань бид 2</string>
           </resources>
           EOF
 
-          cat << 'EOF' > android-app/app/src/main/java/com/khani/talarkhal/MainActivity.java
-          package com.khani.talarkhal;
+          cat << 'EOF' > android-app/app/src/main/java/com/khani/bid2/MainActivity.java
+          package com.khani.bid2;
 
           import android.app.Activity;
           import android.content.Intent;
@@ -253,5 +253,5 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Odor-Tutmiin-Talarkhlyn-Devter-APK
+          name: Khani-Bid-2-APK
           path: android-app/app/build/outputs/apk/debug/app-debug.apk
