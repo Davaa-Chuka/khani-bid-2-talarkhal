@@ -1,4 +1,4 @@
-name: Build Couple Gratitude APK
+name: Build Gratitude Notebook APK
 
 on:
   workflow_dispatch:
@@ -59,7 +59,7 @@ jobs:
           EOF
 
           cat << 'EOF' > android-app/settings.gradle
-          rootProject.name = "KhaniBid2Talarkhal"
+          rootProject.name = "OdorTutmiinTalarkhlynDevter"
           include ':app'
           EOF
 
@@ -89,7 +89,7 @@ jobs:
               namespace 'com.khani.talarkhal'
               compileSdk 34
               defaultConfig {
-                  applicationId "com.khani.talarkhal"
+                  applicationId "com.odor.tutmiin.talarkhal"
                   minSdk 24
                   targetSdk 34
                   versionCode 1
@@ -132,7 +132,7 @@ jobs:
 
           cat << 'EOF' > android-app/app/src/main/res/values/strings.xml
           <resources>
-              <string name="app_name">Хань бид 2-ын талархал</string>
+              <string name="app_name">Өдөр тутмын Талархлын Дэвтэр</string>
           </resources>
           EOF
 
@@ -228,5 +228,5 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Khani-Bid-2-Talarkhal-APK
+          name: Odor-Tutmiin-Talarkhlyn-Devter-APK
           path: android-app/app/build/outputs/apk/debug/app-debug.apk
