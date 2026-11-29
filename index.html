@@ -1,1120 +1,726 @@
 <!DOCTYPE html>
 <html lang="mn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Өдөр тутмын Талархлын Дэвтэр</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        cream: {
-                            50: '#FDFBF7',
-                            100: '#FAF5EB',
-                            200: '#F3E8D2',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #FAF5EB;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #D6C7B2;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #B8A58B;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Хань бид 2ын харилцаа эрүүл эелдэг байж элэг бүтэн, эрүүл энх, элбэг хангалуун аз жаргалтай амьдарч байгаадаа баярлалаа</title>
+  <style>
+    :root {
+      --bg: #fdf8f5;
+      --card: #ffffff;
+      --ink: #221c19;
+      --muted: #6e625b;
+      --accent: #b84a39;
+      --accent-soft: #fbeae6;
+      --accent-2: #2d6a4f;
+      --accent-2-soft: #e8f5ee;
+      --border: #eadfd8;
+      --shadow: 0 10px 28px rgba(52, 32, 22, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #fcf5f0 0%, #f6ece5 100%);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #fffdfb 0%, #fff1eb 100%);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 1.18rem;
+      line-height: 1.42;
+      color: #3a1d17;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    select, input[type="text"], input[type="date"], textarea {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      background: #fffdfb;
+      color: var(--ink);
+    }
+
+    select, input[type="date"] {
+      width: auto;
+      min-width: 150px;
+    }
+
+    textarea {
+      min-height: 62px;
+      resize: vertical;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button.secondary {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    button.green {
+      background: var(--accent-2-soft);
+      color: var(--accent-2);
+    }
+
+    button.ghost {
+      background: #f3ece7;
+      color: var(--ink);
+    }
+
+    .carousel-wrap {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #1b1614;
+      min-height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: pan-y;
+    }
+
+    .carousel-track {
+      display: flex;
+      width: 100%;
+      transition: transform 0.28s ease;
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .slide img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .empty-gallery {
+      color: #d8ccc5;
+      text-align: center;
+      padding: 28px 16px;
+      font-size: 0.92rem;
+    }
+
+    .carousel-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      gap: 8px;
+    }
+
+    .thumbs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-top: 10px;
+    }
+
+    .thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 2px solid transparent;
+      flex: 0 0 auto;
+      cursor: pointer;
+    }
+
+    .thumb.active {
+      border-color: var(--accent);
+    }
+
+    .section-box {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #fffdfb;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .section-label {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .item-row {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .item-num {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .status-msg.ok { display: block; background: var(--accent-2-soft); color: var(--accent-2); }
+    .status-msg.err { display: block; background: #fde8e8; color: #9b1c1c; }
+
+    .entry-card {
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px;
+      margin-top: 12px;
+      background: #fffdfb;
+    }
+
+    .entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 99;
+      padding: 16px;
+    }
+
+    .modal.open { display: flex; }
+    .modal img { max-width: 100%; max-height: 85vh; border-radius: 12px; }
+    .modal-close {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+    }
+  </style>
 </head>
-<body class="bg-cream-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-amber-900">
-
-    <!-- Toast Notification Container (No alert() used) -->
-    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
-
-    <!-- Custom Confirmation Modal -->
-    <div id="confirm-modal" class="fixed inset-0 bg-slate-900/55 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-amber-100">
-            <div class="flex items-center gap-3 text-rose-600 mb-3">
-                <div class="w-10 h-10 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-                    </svg>
-                </div>
-                <h3 id="confirm-title" class="text-lg font-bold text-slate-800">Баталгаажуулах</h3>
-            </div>
-            <p id="confirm-message" class="text-slate-600 text-sm mb-6 leading-relaxed">Та энэ үйлдлийг хийхдээ итгэлтэй байна уу?</p>
-            <div class="flex justify-end gap-3">
-                <button type="button" id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">Болих</button>
-                <button type="button" id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 shadow-sm transition cursor-pointer">Тийм, батлах</button>
-            </div>
-        </div>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1>Хань бид 2ын харилцаа эрүүл эелдэг байж элэг бүтэн, эрүүл энх, элбэг хангалуун аз жаргалтай амьдарч байгаадаа баярлалаа</h1>
+      <p>Өдөр бүр өөртөө болон хань Эвшинхоролдоо дор хаяж 3+3 талархал, бахархлын үг бичиж дугаарлан хадгална.</p>
     </div>
 
-    <!-- ==================== PERSISTENT TOP WARNING BANNER FOR INCOMPLETE ENTRIES ==================== -->
-    <div id="incomplete-reminder-banner" class="hidden bg-gradient-to-r from-rose-600 via-amber-600 to-rose-600 text-white shadow-md border-b border-rose-700/40 z-40">
-        <div class="max-w-5xl mx-auto px-4 py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div class="flex items-start sm:items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0 animate-pulse">
-                    <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
-                    </svg>
-                </div>
-                <div>
-                    <p class="font-extrabold text-sm sm:text-base tracking-tight">
-                        Талархлаа гүйцээж бичнэ үү!
-                    </p>
-                    <p id="incomplete-banner-details" class="text-xs sm:text-sm text-amber-50 leading-snug mt-0.5">
-                        <!-- Dynamically populated with incomplete entry numbers, dates, and missing counts -->
-                    </p>
-                </div>
-            </div>
+    <div class="card">
+      <div class="card-title">
+        <span>📷 Зургийн цомог & Фолдер</span>
+        <span id="photoCountLabel" style="font-size:0.85rem; color:var(--muted);">0 зураг</span>
+      </div>
 
-            <div class="flex items-center gap-2 shrink-0 self-end md:self-auto">
-                <button type="button" id="banner-complete-btn" onclick="loadFirstIncompleteEntry()" class="px-4 py-2 rounded-xl bg-white text-rose-700 hover:bg-amber-50 font-extrabold text-xs sm:text-sm shadow-sm transition cursor-pointer">
-                    Гүйцээж бичих →
-                </button>
-            </div>
-        </div>
+      <div class="toolbar">
+        <select id="folderSelect" aria-label="Фолдер сонгох"></select>
+        <button type="button" class="secondary" id="addFolderBtn">+ Фолдер</button>
+        <button type="button" class="ghost" id="delFolderBtn">Устгах</button>
+        <label class="green" style="padding:10px 14px; border-radius:12px; font-weight:600; font-size:0.92rem; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+          + Зураг нэмэх
+          <input type="file" id="photoInput" accept="image/*" multiple style="display:none;" />
+        </label>
+      </div>
+
+      <div class="carousel-wrap" id="carouselWrap">
+        <div class="carousel-track" id="carouselTrack"></div>
+      </div>
+
+      <div class="carousel-nav">
+        <button type="button" class="ghost" id="prevSlideBtn">‹ Өмнөх</button>
+        <span id="slideCounter" style="font-size:0.88rem; color:var(--muted);">0 / 0</span>
+        <button type="button" class="ghost" id="nextSlideBtn">Дараах ›</button>
+      </div>
+
+      <div class="thumbs" id="thumbsRow"></div>
     </div>
 
-    <!-- ==================== HEADER ==================== -->
-    <header class="bg-gradient-to-r from-amber-700 via-amber-600 to-yellow-600 text-white shadow-lg sticky top-0 z-30">
-        <div class="max-w-5xl mx-auto px-4 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-            <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center shadow-inner shrink-0">
-                    <svg class="w-6 h-6 text-amber-100" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                    </svg>
-                </div>
-                <div>
-                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Өдөр тутмын Талархлын Дэвтэр</h1>
-                    <p class="text-amber-100 text-xs sm:text-sm">Өнөөдөрт талархах 10 + Өөрт байгаа бүхэндээ талархах 10 = 20 талархал</p>
-                </div>
-            </div>
+    <div class="card">
+      <div class="card-title">
+        <span>✍️ Өдрийн талархал ба бахархал</span>
+        <input type="date" id="entryDate" />
+      </div>
 
-            <!-- Navigation Tabs -->
-            <nav class="flex bg-amber-900/30 p-1 rounded-xl backdrop-blur-sm self-start sm:self-auto w-full sm:w-auto">
-                <button type="button" id="tab-write" onclick="switchTab('write')" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-amber-800 shadow cursor-pointer">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
-                    </svg>
-                    <span>Талархал бичих</span>
-                </button>
-                <button type="button" id="tab-search" onclick="switchTab('search')" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all text-amber-100 hover:text-white cursor-pointer">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                    </svg>
-                    <span>Дугаараар хайх</span>
-                    <span id="saved-count-badge" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-amber-500 text-white font-bold">0</span>
-                </button>
-            </nav>
+      <div class="section-box">
+        <div class="section-header">
+          <span class="section-label">1. Өөрөөрөө талархах болон бахархах (дор хаяж 3)</span>
+          <button type="button" class="secondary" id="addSelfRowBtn">+ Мөр</button>
         </div>
-    </header>
+        <div id="selfList"></div>
+      </div>
 
-    <!-- ==================== MAIN CONTENT ==================== -->
-    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
-
-        <!-- VIEW 1: WRITE / EDIT GRATITUDE -->
-        <section id="view-write" class="space-y-6">
-
-            <!-- Editing Mode Banner (Shown when loading an existing entry to complete/update) -->
-            <div id="editing-mode-banner" class="hidden bg-sky-50 border border-sky-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5 text-sky-900 text-sm">
-                    <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white font-extrabold text-xs">ЗАСАХ / ГҮЙЦЭЭХ</span>
-                    <span>Та одоо <strong>№<span id="editing-entry-num">-</span></strong> дугаартай талархлыг засварлаж байна.</span>
-                </div>
-                <button type="button" onclick="cancelEditingEntry()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-sky-800 hover:bg-sky-100 border border-sky-200 transition self-end sm:self-auto cursor-pointer">
-                    Шинэ бичлэг болгох
-                </button>
-            </div>
-
-            <!-- Date, Number & Completion Progress Card -->
-            <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-sm border border-amber-200/70 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-                <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-                    <!-- Target Entry Number Badge -->
-                    <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-800 font-extrabold text-xl flex items-center justify-center border border-amber-200 shrink-0">
-                        №<span id="active-entry-number">1</span>
-                    </div>
-
-                    <!-- Date Picker (Он сар өдөр) -->
-                    <div class="space-y-1">
-                        <label for="entry-date-input" class="block text-xs font-bold uppercase tracking-wider text-amber-800">
-                            Он сар өдөр сонгох
-                        </label>
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <input type="date" id="entry-date-input" onchange="saveDraft()" class="px-3.5 py-2 rounded-xl border border-amber-300 bg-cream-50 focus:bg-white focus:ring-2 focus:ring-amber-500 text-sm font-bold text-slate-800 outline-none transition">
-                            <button type="button" onclick="setTodayDate()" class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition cursor-pointer">
-                                Өнөөдөр
-                            </button>
-                        </div>
-                        <p class="text-xs text-slate-500">
-                            20 талархлыг бүгдийг нь эсвэл дутуу байсан ч хадгалах боломжтой (хэд дутуу байгааг заана).
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Live 20-Item Completion & Missing Status Box -->
-                <div class="w-full lg:w-80 bg-cream-100 p-3.5 rounded-2xl border border-amber-200/70 space-y-2">
-                    <div class="flex items-center justify-between text-xs font-bold">
-                        <span id="live-completion-text" class="text-slate-700">Бичигдсэн: 0 / 20</span>
-                        <span id="live-missing-badge" class="px-2.5 py-0.5 rounded-full bg-amber-200/80 text-amber-900">20 талархлаас 20 дутуу байна</span>
-                    </div>
-                    <div class="w-full bg-amber-200/60 rounded-full h-2.5 overflow-hidden">
-                        <div id="total-progress-bar" class="bg-gradient-to-r from-amber-500 to-emerald-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Two Main Sections (10 + 10 = 20 Inputs) -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
-                <!-- SECTION 1: Gratitude for things that happened TODAY -->
-                <div class="bg-white rounded-2xl shadow-sm border border-amber-200/80 overflow-hidden flex flex-col">
-                    <div class="bg-gradient-to-r from-amber-50 to-cream-100 px-5 py-4 border-b border-amber-100 flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-2.5">
-                            <span class="w-8 h-8 rounded-xl bg-amber-600 text-white font-bold text-sm flex items-center justify-center shrink-0">1</span>
-                            <div>
-                                <h2 class="font-bold text-slate-800 text-base sm:text-lg leading-snug">Өнөөдөр болж өнгөрсөн зүйлд талархах</h2>
-                                <p class="text-xs text-slate-500">Өнөөдрийн үйл явдал, боломж, мөчүүд (10 мөр)</p>
-                            </div>
-                        </div>
-                        <span id="sec1-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 shrink-0">0/10</span>
-                    </div>
-                    <div id="section-1-inputs" class="p-5 space-y-3 flex-grow">
-                        <!-- 10 inputs generated via JS -->
-                    </div>
-                </div>
-
-                <!-- SECTION 2: Gratitude for everything I have -->
-                <div class="bg-white rounded-2xl shadow-sm border border-emerald-200/80 overflow-hidden flex flex-col">
-                    <div class="bg-gradient-to-r from-emerald-50 to-teal-50/50 px-5 py-4 border-b border-emerald-100 flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-2.5">
-                            <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-bold text-sm flex items-center justify-center shrink-0">2</span>
-                            <div>
-                                <h2 class="font-bold text-slate-800 text-base sm:text-lg leading-snug">Өөрт байгаа бүхэндээ талархах</h2>
-                                <p class="text-xs text-slate-500">Эрүүл мэнд, гэр бүл, эд зүйл, нөөц боломж (10 мөр)</p>
-                            </div>
-                        </div>
-                        <span id="sec2-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 shrink-0">0/10</span>
-                    </div>
-                    <div id="section-2-inputs" class="p-5 space-y-3 flex-grow">
-                        <!-- 10 inputs generated via JS -->
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- Save & Clear Actions Bar -->
-            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-amber-200/70 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-600">
-                    <svg class="w-5 h-5 text-amber-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                    </svg>
-                    <span>Хадгалах үед 20 талархлаас хэд дутуу байгааг тооцоолж харуулна. Дутуу хадгалбал дээд сануулгад гарч ирнэ.</span>
-                </div>
-
-                <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
-                    <button type="button" onclick="confirmClearInputs()" class="px-4 py-3 rounded-xl text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
-                        Цэвэрлэх
-                    </button>
-                    <button type="button" id="save-entry-btn" onclick="handleSaveEntry()" class="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-6 py-3 rounded-xl text-sm sm:text-base font-bold text-white bg-gradient-to-r from-amber-600 to-emerald-600 hover:from-amber-700 hover:to-emerald-700 shadow-md hover:shadow-lg transition-all cursor-pointer">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                        </svg>
-                        <span id="save-btn-label">Хадгалах (№<span id="save-btn-num">1</span>)</span>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- VIEW 2: SEARCH BY NUMBER & VIEW / EDIT / COMPLETE -->
-        <section id="view-search" class="hidden space-y-6">
-
-            <!-- Search Controls Card -->
-            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-amber-200/80 space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <h2 class="text-lg sm:text-xl font-bold text-slate-800">Дугаараар хайх & Дэлгэрэнгүй харах</h2>
-                        <p class="text-xs sm:text-sm text-slate-500">Дугаараа бичих эсвэл доорх дугаар дээр дарж тухайн өдрийн 20 талархлыг харах, гүйцээх боломжтой</p>
-                    </div>
-                    <button type="button" onclick="exportEntriesTxt()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-cream-100 text-amber-800 hover:bg-amber-100 border border-amber-200 transition self-start sm:self-auto cursor-pointer">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-                        </svg>
-                        <span>Файл татах (.txt)</span>
-                    </button>
-                </div>
-
-                <!-- Search Inputs -->
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-1">
-                    <div class="sm:col-span-5 relative">
-                        <label for="search-number-input" class="block text-xs font-bold text-slate-600 mb-1">Дугаараар хайх (Жишээ нь: 1, 2...)</label>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-amber-600 font-extrabold text-base">№</span>
-                            <input type="text" id="search-number-input" oninput="renderSavedEntries()" placeholder="Дугаар бичих..." class="w-full pl-9 pr-9 py-2.5 rounded-xl border border-amber-300 bg-cream-50 focus:bg-white focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-sm font-bold text-slate-800 outline-none transition">
-                            <button type="button" id="clear-num-search" onclick="clearNumberSearch()" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="sm:col-span-7 relative">
-                        <label for="search-keyword-input" class="block text-xs font-bold text-slate-600 mb-1">Он сар өдөр эсвэл талархлын үгээр хайх</label>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                            </span>
-                            <input type="text" id="search-keyword-input" oninput="renderSavedEntries()" placeholder="Жишээ нь: 2026-11-29 эсвэл талархлын үг..." class="w-full pl-10 pr-9 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:ring-2 focus:ring-amber-500 focus:border-amber-500 text-sm text-slate-800 outline-none transition">
-                            <button type="button" id="clear-kw-search" onclick="clearKeywordSearch()" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Quick Number Selector Pills -->
-                <div id="quick-number-pills" class="flex items-center gap-2 flex-wrap pt-1">
-                    <!-- Populated via JS -->
-                </div>
-            </div>
-
-            <!-- Saved Entries List -->
-            <div id="saved-entries-container" class="space-y-6">
-                <!-- Rendered via JS -->
-            </div>
-
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-white border-t border-amber-100 py-5 mt-12">
-        <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-            <p>Өдөр тутмын Талархлын Дэвтэр — Таны бүх тэмдэглэл энэ төхөөрөмжийн санах ойд хадгалагдана.</p>
-            <p class="text-amber-700 font-semibold">Өнөөдрийн талархал — маргаашийн гэрэл ✨</p>
+      <div class="section-box">
+        <div class="section-header">
+          <span class="section-label">2. Хань Эвшинхоролдоо талархаж бахархаж явдаг зүйл (дор хаяж 3)</span>
+          <button type="button" class="secondary" id="addPartnerRowBtn">+ Мөр</button>
         </div>
-    </footer>
+        <div id="partnerList"></div>
+      </div>
 
-    <script>
-        // ==================== STORAGE KEYS & STATE ====================
-        const STORAGE_KEY_ENTRIES = 'mn_daily_gratitude_v2_entries';
-        const STORAGE_KEY_DRAFT = 'mn_daily_gratitude_v2_draft';
+      <button type="button" id="saveEntryBtn" style="width:100%; padding:13px;">Дугаарлан хадгалах</button>
+      <div id="statusMsg" class="status-msg"></div>
+    </div>
 
-        let entries = [];
-        let editingEntryId = null; // null = creating new entry, string = editing existing entry
-        let confirmCallback = null;
+    <div class="card">
+      <div class="card-title">
+        <span>🔎 Дугаараар хайх & Хадгалсан бичлэгүүд</span>
+      </div>
+      <div class="search-row">
+        <input type="text" id="searchInput" inputmode="numeric" placeholder="Дугаар бичих (жишээ нь: 1)..." />
+        <button type="button" class="secondary" id="clearSearchBtn">Бүгд</button>
+      </div>
+      <div id="entriesList"></div>
+    </div>
+  </div>
 
-        const todayPlaceholders = [
-            "Өнөөдөр сэтгэл хангалуун байсан мөчид талархаж байна...",
-            "Өнөөдөр хийж бүтээсэн жижиг ч болов амжилтад талархаж байна...",
-            "Өнөөдөр надад инээмсэглэл бэлэглэсэн зүйлд талархаж байна...",
-            "Өнөөдөр хэн нэгэнтэй сайхан харилцсандаа талархаж байна...",
-            "Өнөөдөр шинэ зүйл анзаарч, ойлгосондоо талархаж байна...",
-            "Өнөөдөр эрүүл саруул хөдөлмөрлөж чадсандаа талархаж байна...",
-            "Өнөөдөр цаг хугацааг үр бүтээлтэй өнгөрүүлсэнд талархаж байна...",
-            "Өнөөдөр сэтгэл тайван байж чадсандаа талархаж байна...",
-            "Өнөөдөр надад тусламж, дэмжлэг ирсэнд талархаж байна...",
-            "Өнөөдөр өнөөдрийг бүрэн дүүрэн мэдэрсэнд талархаж байна..."
-        ];
+  <div class="modal" id="photoModal">
+    <button type="button" class="modal-close" id="closeModalBtn">✕ Хаах</button>
+    <img id="modalImg" src="" alt="Томруулсан зураг" />
+  </div>
 
-        const havingPlaceholders = [
-            "Эрүүл саруул бие махбодтой байгаадаа талархаж байна...",
-            "Хайртай гэр бүл, дотнын хүмүүстэйгээ байгаадаа талархаж байна...",
-            "Намайг ойлгодог найз нөхөдтэй байгаадаа талархаж байна...",
-            "Тав тухтай гэр оронтой байгаадаа талархаж байна...",
-            "Суралцаж, өөрийгөө хөгжүүлэх боломжтой байгаадаа талархаж байна...",
-            "Өдөр бүр идэх хоол, уух цэвэр устай байгаадаа талархаж байна...",
-            "Өөрийн гэсэн зорилго, хүсэл мөрөөдөлтэй байгаадаа талархаж байна...",
-            "Өнгөрсөн туршлага, ухаарлаасаа суралцсандаа талархаж байна...",
-            "Амар тайван амьдрах орчин нөхцөлтэй байгаадаа талархаж байна...",
-            "Өөрт байгаа бүх зүйлээ үнэлж чаддаг зүрх сэтгэлдээ талархаж байна..."
-        ];
+  <script>
+    const DB_NAME = "KhaniTalarkhalDB_v1";
+    const STORE_PHOTOS = "photos";
+    const LS_FOLDERS = "khani_folders_v1";
+    const LS_ACTIVE_FOLDER = "khani_active_folder_v1";
+    const LS_ENTRIES = "khani_entries_v1";
 
-        // ==================== INITIALIZATION ====================
-        window.addEventListener('DOMContentLoaded', () => {
-            initModals();
-            buildInputFields();
-            setTodayDate();
-            loadEntries();
-            loadDraft();
+    let db;
+    let folders = JSON.parse(localStorage.getItem(LS_FOLDERS) || '["Хамтдаа", "Гэр бүл"]');
+    if (!Array.isArray(folders) || folders.length === 0) folders = ["Хамтдаа"];
+    let activeFolder = localStorage.getItem(LS_ACTIVE_FOLDER) || folders[0];
+    if (!folders.includes(activeFolder)) activeFolder = folders[0];
 
-            refreshAllUI();
-            renderSavedEntries();
-        });
+    let entries = JSON.parse(localStorage.getItem(LS_ENTRIES) || "[]");
+    let currentPhotos = [];
+    let slideIndex = 0;
 
-        function initModals() {
-            document.getElementById('confirm-cancel-btn').addEventListener('click', closeConfirmModal);
-            document.getElementById('confirm-ok-btn').addEventListener('click', () => {
-                if (typeof confirmCallback === 'function') confirmCallback();
-                closeConfirmModal();
-            });
-        }
+    const selfListEl = document.getElementById("selfList");
+    const partnerListEl = document.getElementById("partnerList");
+    const entryDateEl = document.getElementById("entryDate");
+    entryDateEl.value = new Date().toISOString().slice(0, 10);
 
-        function getTodayISO() {
-            const now = new Date();
-            const y = now.getFullYear();
-            const m = String(now.getMonth() + 1).padStart(2, '0');
-            const d = String(now.getDate()).padStart(2, '0');
-            return `${y}-${m}-${d}`;
-        }
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains(STORE_PHOTOS)) {
+            const store = database.createObjectStore(STORE_PHOTOS, { keyPath: "id", autoIncrement: true });
+            store.createIndex("folder", "folder", { unique: false });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
 
-        function setTodayDate() {
-            const dateInput = document.getElementById('entry-date-input');
-            dateInput.value = getTodayISO();
-            saveDraft();
-        }
+    function addRow(container, placeholder) {
+      const idx = container.children.length + 1;
+      const row = document.createElement("div");
+      row.className = "item-row";
+      row.innerHTML = `
+        <span class="item-num">${idx}</span>
+        <textarea placeholder="${placeholder}"></textarea>
+      `;
+      container.appendChild(row);
+    }
 
-        // ==================== STORAGE & NUMBERING ====================
-        function loadEntries() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY_ENTRIES);
-                if (raw) {
-                    entries = JSON.parse(raw);
-                } else {
-                    // Seed 1 sample entry (#1) with 20/20 complete items
-                    entries = [
-                        {
-                            id: 'sample-entry-1',
-                            number: 1,
-                            date: getTodayISO(),
-                            isSample: true,
-                            today: [
-                                "Өнөөдөр өглөө эрч хүчтэй сэрж, шинэ өдрийг угтсандаа талархаж байна.",
-                                "Өнөөдөр төлөвлөсөн ажлуудаа тайван дарааллаар хийж эхэлсэнд талархаж байна.",
-                                "Өнөөдөр амттай хоол идэж, биеэ тэнхрүүлсэндээ талархаж байна.",
-                                "Өнөөдөр цаг агаар таатай байсанд талархаж байна.",
-                                "Өнөөдөр ойр дотнын хүнтэйгээ эелдэг ярилцсандаа талархаж байна.",
-                                "Өнөөдөр анхаарлаа төвлөрүүлж чадсандаа талархаж байна.",
-                                "Өнөөдөр өөртөө бага зэрэг амралт өгсөндөө талархаж байна.",
-                                "Өнөөдөр шинэ санаа, урам зориг төрсөнд талархаж байна.",
-                                "Өнөөдөр ямар ч яаруу сандралгүй алхсандаа талархаж байна.",
-                                "Өнөөдрийн бүх жижиг сажиг сайхан мөчүүдэд талархаж байна."
-                            ],
-                            having: [
-                                "Эрүүл саруул бие махбодтой байгаадаа талархаж байна.",
-                                "Хайртай гэр бүлийнхэнтэйгээ байгаадаа талархаж байна.",
-                                "Итгэлт найз нөхөдтэй байгаадаа талархаж байна.",
-                                "Дулаан, аюулгүй орон гэртэй байгаадаа талархаж байна.",
-                                "Өөрийгөө хөгжүүлэх боломжтой байгаадаа талархаж байна.",
-                                "Хэрэгцээт зүйлсээр дутахгүй байгаадаа талархаж байна.",
-                                "Өнгөрсөн алдаа, туршлагаасаа суралцсандаа талархаж байна.",
-                                "Сайхан дурсамж, итгэл найдвартай байгаадаа талархаж байна.",
-                                "Өнөөдөр талархал бичих сэтгэлийн тэнхээтэй байгаадаа талархаж байна.",
-                                "Өөрт байгаа бүхэндээ сэтгэл хангалуун байгаадаа талархаж байна."
-                            ]
-                        }
-                    ];
-                    saveEntriesToStorage();
-                }
-            } catch (e) {
-                entries = [];
+    function initRows() {
+      selfListEl.innerHTML = "";
+      partnerListEl.innerHTML = "";
+      for (let i = 0; i < 3; i++) {
+        addRow(selfListEl, `Өөрийн талархал, бахархал #${i + 1}...`);
+        addRow(partnerListEl, `Хань Эвшинхоролдоо талархах зүйл #${i + 1}...`);
+      }
+    }
+
+    function renderFolders() {
+      const sel = document.getElementById("folderSelect");
+      sel.innerHTML = "";
+      folders.forEach((f) => {
+        const opt = document.createElement("option");
+        opt.value = f;
+        opt.textContent = f;
+        if (f === activeFolder) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      localStorage.setItem(LS_FOLDERS, JSON.stringify(folders));
+      localStorage.setItem(LS_ACTIVE_FOLDER, activeFolder);
+    }
+
+    async function loadPhotosForFolder() {
+      if (!db) return;
+      const tx = db.transaction(STORE_PHOTOS, "readonly");
+      const idx = tx.objectStore(STORE_PHOTOS).index("folder");
+      currentPhotos = await new Promise((resolve, reject) => {
+        const req = idx.getAll(activeFolder);
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+      slideIndex = 0;
+      renderCarousel();
+    }
+
+    function renderCarousel() {
+      const track = document.getElementById("carouselTrack");
+      const thumbs = document.getElementById("thumbsRow");
+      const counter = document.getElementById("slideCounter");
+      const countLabel = document.getElementById("photoCountLabel");
+
+      countLabel.textContent = `${currentPhotos.length} зураг`;
+      thumbs.innerHTML = "";
+
+      if (currentPhotos.length === 0) {
+        track.style.transform = "translateX(0%)";
+        track.innerHTML = `<div class="slide"><div class="empty-gallery">"${activeFolder}" фолдерт зураг алга байна.<br/>"+ Зураг нэмэх" товчоор зураг оруулна уу.</div></div>`;
+        counter.textContent = "0 / 0";
+        return;
+      }
+
+      if (slideIndex >= currentPhotos.length) slideIndex = currentPhotos.length - 1;
+      if (slideIndex < 0) slideIndex = 0;
+
+      track.innerHTML = currentPhotos.map((p) => `
+        <div class="slide">
+          <img src="${p.dataUrl}" alt="Зураг" onclick="openModal('${p.dataUrl}')" />
+        </div>
+      `).join("");
+
+      track.style.transform = `translateX(-${slideIndex * 100}%)`;
+      counter.textContent = `${slideIndex + 1} / ${currentPhotos.length}`;
+
+      currentPhotos.forEach((p, i) => {
+        const img = document.createElement("img");
+        img.src = p.dataUrl;
+        img.className = "thumb" + (i === slideIndex ? " active" : "");
+        img.onclick = () => { slideIndex = i; renderCarousel(); };
+        thumbs.appendChild(img);
+      });
+    }
+
+    function compressImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 1280;
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
             }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL("image/jpeg", 0.82));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById("photoInput").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length || !db) return;
+      for (const file of files) {
+        try {
+          const dataUrl = await compressImage(file);
+          const tx = db.transaction(STORE_PHOTOS, "readwrite");
+          tx.objectStore(STORE_PHOTOS).add({ folder: activeFolder, dataUrl, createdAt: Date.now() });
+          await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = rej; });
+        } catch (err) {
+          console.error(err);
         }
-
-        function saveEntriesToStorage() {
-            try {
-                localStorage.setItem(STORAGE_KEY_ENTRIES, JSON.stringify(entries));
-            } catch (e) {
-                showToast("Хадгалахад алдаа гарлаа.", "error");
-            }
-        }
-
-        function getNextSequentialNumber() {
-            if (entries.length === 0) return 1;
-            const maxNum = Math.max(...entries.map(e => Number(e.number) || 0));
-            return maxNum + 1;
-        }
-
-        // Helper to count filled items out of 20
-        function analyzeEntryCounts(entry) {
-            const todayFilled = (entry.today || []).filter(t => String(t || '').trim().length > 0).length;
-            const havingFilled = (entry.having || []).filter(t => String(t || '').trim().length > 0).length;
-            const totalFilled = todayFilled + havingFilled;
-            const missingCount = Math.max(0, 20 - totalFilled);
-            return {
-                todayFilled,
-                havingFilled,
-                totalFilled,
-                missingCount,
-                isComplete: missingCount === 0
-            };
-        }
-
-        // ==================== BUILD 20 INPUT FIELDS ====================
-        function buildInputFields() {
-            const sec1 = document.getElementById('section-1-inputs');
-            const sec2 = document.getElementById('section-2-inputs');
-            sec1.innerHTML = '';
-            sec2.innerHTML = '';
-
-            for (let i = 1; i <= 10; i++) {
-                sec1.appendChild(createRow(1, i, todayPlaceholders[i - 1], 'amber'));
-                sec2.appendChild(createRow(2, i, havingPlaceholders[i - 1], 'emerald'));
-            }
-        }
-
-        function createRow(sectionNum, index, placeholder, theme) {
-            const row = document.createElement('div');
-            row.className = 'flex items-center gap-2.5';
-
-            const badge = document.createElement('span');
-            badge.id = `badge-s${sectionNum}-${index}`;
-            badge.className = 'w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 transition-colors bg-slate-100 text-slate-500';
-            badge.textContent = index;
-
-            const input = document.createElement('input');
-            input.type = 'text';
-            input.id = `input-s${sectionNum}-${index}`;
-            input.placeholder = `${index}. ${placeholder}`;
-            input.className = `w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 ${theme === 'amber' ? 'focus:ring-amber-500 focus:border-amber-500' : 'focus:ring-emerald-500 focus:border-emerald-500'} transition-all`;
-
-            input.addEventListener('input', () => {
-                syncRowVisual(input, badge, theme);
-                refreshLiveProgress();
-                saveDraft();
-            });
-
-            input.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    if (index < 10) {
-                        document.getElementById(`input-s${sectionNum}-${index + 1}`)?.focus();
-                    } else if (sectionNum === 1) {
-                        document.getElementById('input-s2-1')?.focus();
-                    } else {
-                        document.getElementById('save-entry-btn')?.focus();
-                    }
-                }
-            });
-
-            row.appendChild(badge);
-            row.appendChild(input);
-            return row;
-        }
-
-        function syncRowVisual(input, badge, theme) {
-            const filled = input.value.trim().length > 0;
-            if (filled) {
-                badge.className = theme === 'amber'
-                    ? 'w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 transition-colors bg-amber-500 text-white'
-                    : 'w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 transition-colors bg-emerald-600 text-white';
-                input.classList.add('bg-white', theme === 'amber' ? 'border-amber-300' : 'border-emerald-300');
-            } else {
-                badge.className = 'w-7 h-7 rounded-lg text-xs font-bold flex items-center justify-center shrink-0 transition-colors bg-slate-100 text-slate-500';
-                input.classList.remove('bg-white', 'border-amber-300', 'border-emerald-300');
-            }
-        }
-
-        // ==================== DRAFT PERSISTENCE ====================
-        function saveDraft() {
-            if (editingEntryId) return; // Don't overwrite new draft while editing an existing entry
-            const draft = {
-                date: document.getElementById('entry-date-input').value,
-                today: [],
-                having: []
-            };
-            for (let i = 1; i <= 10; i++) {
-                draft.today.push(document.getElementById(`input-s1-${i}`).value);
-                draft.having.push(document.getElementById(`input-s2-${i}`).value);
-            }
-            try {
-                localStorage.setItem(STORAGE_KEY_DRAFT, JSON.stringify(draft));
-            } catch (e) {}
-        }
-
-        function loadDraft() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY_DRAFT);
-                if (!raw) return;
-                const draft = JSON.parse(raw);
-                if (draft.date) {
-                    document.getElementById('entry-date-input').value = draft.date;
-                }
-                for (let i = 1; i <= 10; i++) {
-                    const inp1 = document.getElementById(`input-s1-${i}`);
-                    const inp2 = document.getElementById(`input-s2-${i}`);
-                    if (draft.today && draft.today[i - 1]) {
-                        inp1.value = draft.today[i - 1];
-                        syncRowVisual(inp1, document.getElementById(`badge-s1-${i}`), 'amber');
-                    }
-                    if (draft.having && draft.having[i - 1]) {
-                        inp2.value = draft.having[i - 1];
-                        syncRowVisual(inp2, document.getElementById(`badge-s2-${i}`), 'emerald');
-                    }
-                }
-            } catch (e) {}
-        }
-
-        function clearInputsOnly(resetDateToToday = false) {
-            for (let i = 1; i <= 10; i++) {
-                const inp1 = document.getElementById(`input-s1-${i}`);
-                const inp2 = document.getElementById(`input-s2-${i}`);
-                inp1.value = '';
-                inp2.value = '';
-                syncRowVisual(inp1, document.getElementById(`badge-s1-${i}`), 'amber');
-                syncRowVisual(inp2, document.getElementById(`badge-s2-${i}`), 'emerald');
-            }
-            if (resetDateToToday) {
-                document.getElementById('entry-date-input').value = getTodayISO();
-            }
-            if (!editingEntryId) {
-                localStorage.removeItem(STORAGE_KEY_DRAFT);
-            }
-            refreshLiveProgress();
-        }
-
-        function confirmClearInputs() {
-            openConfirmModal(
-                "Бичсэн мөрүүдийг цэвэрлэх үү?",
-                "Одоо бичиж байгаа бүх талархлын мөрүүд цэвэрлэгдэнэ.",
-                () => {
-                    clearInputsOnly(false);
-                    showToast("Мөрүүдийг цэвэрлэлээ.", "info");
-                }
-            );
-        }
-
-        // ==================== SAVE ENTRY (ALLOWS INCOMPLETE & REPORTS MISSING COUNT) ====================
-        function collectFormValues() {
-            const todayArr = [];
-            const havingArr = [];
-            for (let i = 1; i <= 10; i++) {
-                todayArr.push(document.getElementById(`input-s1-${i}`).value.trim());
-                havingArr.push(document.getElementById(`input-s2-${i}`).value.trim());
-            }
-            return {
-                date: document.getElementById('entry-date-input').value || getTodayISO(),
-                today: todayArr,
-                having: havingArr
-            };
-        }
-
-        function handleSaveEntry() {
-            const formData = collectFormValues();
-            const counts = analyzeEntryCounts(formData);
-
-            // Require at least 1 item to avoid saving completely empty 0/20 record
-            if (counts.totalFilled === 0) {
-                showToast("Хадгалахын тулд ядаж 1 талархал бичнэ үү.", "error");
-                document.getElementById('input-s1-1').focus();
-                return;
-            }
-
-            let savedNumber;
-
-            if (editingEntryId) {
-                // Update existing entry in place
-                const idx = entries.findIndex(e => e.id === editingEntryId);
-                if (idx !== -1) {
-                    savedNumber = entries[idx].number;
-                    entries[idx] = {
-                        ...entries[idx],
-                        date: formData.date,
-                        today: formData.today,
-                        having: formData.having,
-                        isSample: false,
-                        updatedAt: Date.now()
-                    };
-                }
-                editingEntryId = null;
-            } else {
-                // Create new sequentially numbered entry
-                savedNumber = getNextSequentialNumber();
-                const newEntry = {
-                    id: 'entry-' + Date.now(),
-                    number: savedNumber,
-                    date: formData.date,
-                    isSample: false,
-                    today: formData.today,
-                    having: formData.having,
-                    createdAt: Date.now()
-                };
-                entries.unshift(newEntry);
-                localStorage.removeItem(STORAGE_KEY_DRAFT);
-            }
-
-            saveEntriesToStorage();
-            clearInputsOnly(true);
-            refreshAllUI();
-            renderSavedEntries();
-
-            if (counts.missingCount > 0) {
-                showToast(
-                    `№${savedNumber} дугаартай талархал хадгалагдлаа — 20 талархлаас ${counts.missingCount} дутуу байна (${counts.totalFilled}/20).`,
-                    "warning"
-                );
-            } else {
-                showToast(
-                    `№${savedNumber} дугаартай талархал бүрэн 20/20 бичигдэж хадгалагдлаа!`,
-                    "success"
-                );
-            }
-        }
-
-        // ==================== LOAD EXISTING ENTRY INTO EDITOR TO COMPLETE / EDIT ====================
-        function loadEntryToEditor(entryId) {
-            const entry = entries.find(e => e.id === entryId);
-            if (!entry) return;
-
-            editingEntryId = entry.id;
-            document.getElementById('entry-date-input').value = entry.date || getTodayISO();
-
-            for (let i = 1; i <= 10; i++) {
-                const inp1 = document.getElementById(`input-s1-${i}`);
-                const inp2 = document.getElementById(`input-s2-${i}`);
-                inp1.value = (entry.today && entry.today[i - 1]) ? entry.today[i - 1] : '';
-                inp2.value = (entry.having && entry.having[i - 1]) ? entry.having[i - 1] : '';
-                syncRowVisual(inp1, document.getElementById(`badge-s1-${i}`), 'amber');
-                syncRowVisual(inp2, document.getElementById(`badge-s2-${i}`), 'emerald');
-            }
-
-            switchTab('write');
-            refreshAllUI();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            showToast(`№${entry.number} дугаартай талархлыг гүйцээж бичихээр дуудлаа.`, "info");
-        }
-
-        function cancelEditingEntry() {
-            editingEntryId = null;
-            clearInputsOnly(true);
-            loadDraft();
-            refreshAllUI();
-            showToast("Шинэ талархал бичих горимд шилжлээ.", "info");
-        }
-
-        function loadFirstIncompleteEntry() {
-            // Find oldest or first incomplete entry (chronological by date then number)
-            const incompleteList = getIncompleteEntries();
-            if (incompleteList.length > 0) {
-                loadEntryToEditor(incompleteList[0].id);
-            }
-        }
-
-        // ==================== TOP PERSISTENT INCOMPLETE WARNING BANNER ====================
-        function getIncompleteEntries() {
-            return entries
-                .map(entry => ({ entry, stats: analyzeEntryCounts(entry) }))
-                .filter(item => item.stats.missingCount > 0)
-                .sort((a, b) => {
-                    if (a.entry.date !== b.entry.date) {
-                        return a.entry.date.localeCompare(b.entry.date);
-                    }
-                    return a.entry.number - b.entry.number;
-                });
-        }
-
-        function updateIncompleteBanner() {
-            const banner = document.getElementById('incomplete-reminder-banner');
-            const detailsEl = document.getElementById('incomplete-banner-details');
-            const incompleteItems = getIncompleteEntries();
-
-            if (incompleteItems.length === 0) {
-                banner.classList.add('hidden');
-                return;
-            }
-
-            banner.classList.remove('hidden');
-
-            const summaryParts = incompleteItems.slice(0, 4).map(({ entry, stats }) => {
-                return `№${entry.number} (${entry.date}) — ${stats.missingCount} дутуу`;
-            });
-            const extraCount = incompleteItems.length > 4 ? ` болон өөр ${incompleteItems.length - 4} бичлэг` : '';
-
-            detailsEl.innerHTML = `
-                Өдөр хоног харгалзахгүй дутуу талархал байна: <strong>${summaryParts.join(' • ')}${extraCount}</strong>. 20 талархлаа гүйцээж бичнэ үү!
-            `;
-        }
-
-        // ==================== LIVE PROGRESS & HEADER STATS ====================
-        function refreshLiveProgress() {
-            const formData = collectFormValues();
-            const counts = analyzeEntryCounts(formData);
-
-            document.getElementById('sec1-badge').textContent = `${counts.todayFilled}/10`;
-            document.getElementById('sec2-badge').textContent = `${counts.havingFilled}/10`;
-            document.getElementById('live-completion-text').textContent = `Бичигдсэн: ${counts.totalFilled} / 20`;
-
-            const missingBadge = document.getElementById('live-missing-badge');
-            const progressBar = document.getElementById('total-progress-bar');
-            const pct = Math.round((counts.totalFilled / 20) * 100);
-            progressBar.style.width = `${pct}%`;
-
-            if (counts.missingCount === 0) {
-                missingBadge.textContent = "Бүрэн 20/20 бичигдлээ ✓";
-                missingBadge.className = "px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
-            } else {
-                missingBadge.textContent = `20 талархлаас ${counts.missingCount} дутуу байна`;
-                missingBadge.className = "px-2.5 py-0.5 rounded-full bg-amber-200/80 text-amber-900";
-            }
-        }
-
-        function refreshAllUI() {
-            refreshLiveProgress();
-            updateIncompleteBanner();
-
-            const editBanner = document.getElementById('editing-mode-banner');
-            const activeNumEl = document.getElementById('active-entry-number');
-            const saveBtnNumEl = document.getElementById('save-btn-num');
-            const saveBtnLabelEl = document.getElementById('save-btn-label');
-
-            if (editingEntryId) {
-                const target = entries.find(e => e.id === editingEntryId);
-                const num = target ? target.number : getNextSequentialNumber();
-                editBanner.classList.remove('hidden');
-                document.getElementById('editing-entry-num').textContent = num;
-                activeNumEl.textContent = num;
-                saveBtnNumEl.textContent = num;
-                saveBtnLabelEl.innerHTML = `Өөрчлөлт хадгалах (№<span id="save-btn-num">${num}</span>)`;
-            } else {
-                const nextNum = getNextSequentialNumber();
-                editBanner.classList.add('hidden');
-                activeNumEl.textContent = nextNum;
-                saveBtnNumEl.textContent = nextNum;
-                saveBtnLabelEl.innerHTML = `Хадгалах (№<span id="save-btn-num">${nextNum}</span>)`;
-            }
-
-            document.getElementById('saved-count-badge').textContent = entries.length;
-        }
-
-        // ==================== TAB SWITCHING ====================
-        function switchTab(tab) {
-            const viewWrite = document.getElementById('view-write');
-            const viewSearch = document.getElementById('view-search');
-            const tabWrite = document.getElementById('tab-write');
-            const tabSearch = document.getElementById('tab-search');
-
-            if (tab === 'write') {
-                viewWrite.classList.remove('hidden');
-                viewSearch.classList.add('hidden');
-                tabWrite.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-amber-800 shadow cursor-pointer';
-                tabSearch.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all text-amber-100 hover:text-white cursor-pointer';
-            } else {
-                viewWrite.classList.add('hidden');
-                viewSearch.classList.remove('hidden');
-                tabSearch.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white text-amber-800 shadow cursor-pointer';
-                tabWrite.className = 'flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all text-amber-100 hover:text-white cursor-pointer';
-                renderSavedEntries();
-            }
-        }
-
-        // ==================== SEARCH BY NUMBER & RENDER SAVED ENTRIES ====================
-        function clearNumberSearch() {
-            document.getElementById('search-number-input').value = '';
-            renderSavedEntries();
-        }
-
-        function clearKeywordSearch() {
-            document.getElementById('search-keyword-input').value = '';
-            renderSavedEntries();
-        }
-
-        function selectQuickNumber(num) {
-            const input = document.getElementById('search-number-input');
-            input.value = (input.value.trim() === String(num)) ? '' : String(num);
-            renderSavedEntries();
-        }
-
-        function renderQuickNumberPills(activeNumStr) {
-            const container = document.getElementById('quick-number-pills');
-            if (entries.length === 0) {
-                container.innerHTML = '';
-                return;
-            }
-            const sorted = [...entries].sort((a, b) => a.number - b.number);
-            let html = `<span class="text-xs font-semibold text-slate-500 mr-1">Дугаар сонгох:</span>`;
-            html += `<button type="button" onclick="clearNumberSearch()" class="px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer ${!activeNumStr ? 'bg-amber-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Бүгд (${entries.length})</button>`;
-
-            sorted.forEach(item => {
-                const stats = analyzeEntryCounts(item);
-                const isActive = activeNumStr === String(item.number);
-                const incompleteRing = stats.missingCount > 0 && !isActive ? 'ring-1 ring-rose-400' : '';
-                html += `<button type="button" onclick="selectQuickNumber(${item.number})" class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer ${incompleteRing} ${isActive ? 'bg-amber-600 text-white shadow-sm' : 'bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100'}">№${item.number}${stats.missingCount > 0 ? ' !' : ''}</button>`;
-            });
-
-            container.innerHTML = html;
-        }
-
-        function renderSavedEntries() {
-            const container = document.getElementById('saved-entries-container');
-            const numRaw = document.getElementById('search-number-input').value.trim().replace(/^#|^№/i, '');
-            const kwRaw = document.getElementById('search-keyword-input').value.trim().toLowerCase();
-
-            document.getElementById('clear-num-search').classList.toggle('hidden', numRaw.length === 0);
-            document.getElementById('clear-kw-search').classList.toggle('hidden', kwRaw.length === 0);
-
-            renderQuickNumberPills(numRaw);
-
-            const filtered = entries.filter(entry => {
-                if (numRaw.length > 0 && String(entry.number) !== numRaw) {
-                    return false;
-                }
-                if (kwRaw.length > 0) {
-                    const inDate = (entry.date || '').toLowerCase().includes(kwRaw);
-                    const inToday = (entry.today || []).some(t => t.toLowerCase().includes(kwRaw));
-                    const inHaving = (entry.having || []).some(t => t.toLowerCase().includes(kwRaw));
-                    if (!inDate && !inToday && !inHaving) return false;
-                }
-                return true;
-            });
-
-            if (entries.length === 0) {
-                container.innerHTML = `
-                    <div class="bg-white rounded-2xl p-10 text-center border border-amber-100 shadow-sm">
-                        <p class="text-base font-bold text-slate-800 mb-1">Хадгалсан талархал одоогоор байхгүй байна</p>
-                        <p class="text-xs text-slate-500 mb-4">Талархал бичих хэсэгт он сар өдрөө сонгоод талархлаа хадгалаарай.</p>
-                        <button type="button" onclick="switchTab('write')" class="px-5 py-2.5 rounded-xl text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 transition cursor-pointer">Талархал бичих</button>
-                    </div>
-                `;
-                return;
-            }
-
-            if (filtered.length === 0) {
-                container.innerHTML = `
-                    <div class="bg-white rounded-2xl p-10 text-center border border-amber-100 shadow-sm">
-                        <p class="text-base font-bold text-slate-800 mb-1">Хайлтад тохирох талархал олдсонгүй</p>
-                        <p class="text-xs text-slate-500 mb-4">Өөр дугаар эсвэл он сар өдрөөр хайгаад үзнэ үү.</p>
-                        <button type="button" onclick="clearNumberSearch(); clearKeywordSearch();" class="px-4 py-2 rounded-xl text-xs font-bold text-amber-900 bg-amber-100 hover:bg-amber-200 transition cursor-pointer">Хайлт цэвэрлэх</button>
-                    </div>
-                `;
-                return;
-            }
-
-            container.innerHTML = filtered.map(entry => renderEntryCard(entry, kwRaw)).join('');
-        }
-
-        function renderEntryCard(entry, highlightKw) {
-            const stats = analyzeEntryCounts(entry);
-            const statusBadge = stats.missingCount > 0
-                ? `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-200">20 талархлаас ${stats.missingCount} дутуу байна (${stats.totalFilled}/20)</span>`
-                : `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-200">Бүрэн 20/20 бичигдсэн ✓</span>`;
-
-            const sampleTag = entry.isSample
-                ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-100 text-sky-700">Жишээ</span>`
-                : '';
-
-            const renderListItems = (arr, badgeClass, borderClass) => {
-                return Array.from({ length: 10 }, (_, idx) => {
-                    const text = (arr && arr[idx]) ? arr[idx].trim() : '';
-                    if (text) {
-                        return `
-                            <li class="flex items-start gap-2.5 text-sm text-slate-700 py-1.5 border-b ${borderClass} last:border-none">
-                                <span class="w-6 h-6 rounded-md ${badgeClass} font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
-                                <span class="leading-relaxed">${highlightText(escapeHtml(text), highlightKw)}</span>
-                            </li>
-                        `;
-                    }
-                    return `
-                        <li class="flex items-center gap-2.5 text-xs text-rose-500/90 italic py-1.5 border-b ${borderClass} last:border-none">
-                            <span class="w-6 h-6 rounded-md bg-rose-50 text-rose-500 border border-rose-200 font-bold text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
-                            <span>(Бичигдээгүй / дутуу мөр)</span>
-                        </li>
-                    `;
-                }).join('');
-            };
-
-            return `
-                <article class="bg-white rounded-2xl shadow-sm border ${stats.missingCount > 0 ? 'border-rose-200' : 'border-amber-200/80'} overflow-hidden">
-                    <div class="bg-gradient-to-r from-cream-100 via-amber-50/70 to-cream-100 px-5 py-4 border-b border-amber-200/70 flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex items-center gap-3 flex-wrap">
-                            <span class="px-3.5 py-1.5 rounded-xl bg-amber-600 text-white font-extrabold text-base shadow-sm">
-                                №${entry.number}
-                            </span>
-                            <div>
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <span class="font-extrabold text-slate-800 text-sm sm:text-base">Он сар өдөр: ${escapeHtml(entry.date || '')}</span>
-                                    ${sampleTag}
-                                </div>
-                                <div class="mt-1">${statusBadge}</div>
-                            </div>
-                        </div>
-
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <button type="button" onclick="loadEntryToEditor('${entry.id}')" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold ${stats.missingCount > 0 ? 'bg-rose-600 hover:bg-rose-700 text-white shadow-sm' : 'bg-amber-600 hover:bg-amber-700 text-white'} transition cursor-pointer">
-                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                                <span>${stats.missingCount > 0 ? 'Гүйцээж бичих' : 'Засах'}</span>
-                            </button>
-                            <button type="button" onclick="copySingleEntry('${entry.id}')" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition cursor-pointer">
-                                <span>Хуулах</span>
-                            </button>
-                            <button type="button" onclick="confirmDeleteEntry('${entry.id}', ${entry.number})" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-semibold bg-white text-rose-600 hover:bg-rose-50 border border-rose-200 transition cursor-pointer">
-                                <span>Устгах</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="p-5 grid grid-cols-1 lg:grid-cols-2 gap-6">
-                        <div class="bg-amber-50/40 rounded-xl p-4 border border-amber-100">
-                            <h3 class="font-bold text-amber-900 text-sm sm:text-base mb-3 flex items-center justify-between">
-                                <span>1. Өнөөдөр болж өнгөрсөн зүйлд талархах</span>
-                                <span class="text-xs font-extrabold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">${stats.todayFilled}/10</span>
-                            </h3>
-                            <ol>${renderListItems(entry.today, 'bg-amber-100 text-amber-800', 'border-amber-100/70')}</ol>
-                        </div>
-
-                        <div class="bg-emerald-50/40 rounded-xl p-4 border border-emerald-100">
-                            <h3 class="font-bold text-emerald-900 text-sm sm:text-base mb-3 flex items-center justify-between">
-                                <span>2. Өөрт байгаа бүхэндээ талархах</span>
-                                <span class="text-xs font-extrabold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">${stats.havingFilled}/10</span>
-                            </h3>
-                            <ol>${renderListItems(entry.having, 'bg-emerald-100 text-emerald-800', 'border-emerald-100/70')}</ol>
-                        </div>
-                    </div>
-                </article>
-            `;
-        }
-
-        // ==================== ACTIONS (COPY, DELETE, EXPORT) ====================
-        function copySingleEntry(id) {
-            const entry = entries.find(e => e.id === id);
-            if (!entry) return;
-            const stats = analyzeEntryCounts(entry);
-
-            let out = `ӨДӨР ТУТМЫН ТАЛАРХЛЫН ДЭВТЭР — №${entry.number}\n`;
-            out += `Он сар өдөр: ${entry.date}\n`;
-            out += `Төлөв: ${stats.missingCount > 0 ? `20 талархлаас ${stats.missingCount} дутуу (${stats.totalFilled}/20)` : 'Бүрэн 20/20'}\n\n`;
-            out += `1. Өнөөдөр болж өнгөрсөн зүйлд талархах:\n`;
-            for (let i = 0; i < 10; i++) {
-                out += `  ${i + 1}. ${(entry.today && entry.today[i]) ? entry.today[i] : '(дутуу)'}\n`;
-            }
-            out += `\n2. Өөрт байгаа бүхэндээ талархах:\n`;
-            for (let i = 0; i < 10; i++) {
-                out += `  ${i + 1}. ${(entry.having && entry.having[i]) ? entry.having[i] : '(дутуу)'}\n`;
-            }
-
-            const ta = document.createElement('textarea');
-            ta.value = out;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            try {
-                document.execCommand('copy');
-                showToast(`№${entry.number} дугаартай талархлыг хууллаа!`, "success");
-            } catch (e) {
-                showToast("Хуулахад алдаа гарлаа.", "error");
-            }
-            document.body.removeChild(ta);
-        }
-
-        function confirmDeleteEntry(id, number) {
-            openConfirmModal(
-                `№${number} дугаартай талархлыг устгах уу?`,
-                "Устгасны дараа энэ тэмдэглэлийг сэргээх боломжгүй.",
-                () => {
-                    if (editingEntryId === id) editingEntryId = null;
-                    entries = entries.filter(e => e.id !== id);
-                    saveEntriesToStorage();
-                    refreshAllUI();
-                    renderSavedEntries();
-                    showToast(`№${number} дугаартай талархал устгагдлаа.`, "info");
-                }
-            );
-        }
-
-        function exportEntriesTxt() {
-            if (entries.length === 0) {
-                showToast("Татах бүртгэл алга байна.", "info");
-                return;
-            }
-            let content = "=================================================\n";
-            content += "        ӨДӨР ТУТМЫН ТАЛАРХЛЫН ДЭВТЭР\n";
-            content += "=================================================\n\n";
-
-            const sorted = [...entries].sort((a, b) => a.number - b.number);
-            sorted.forEach(entry => {
-                const stats = analyzeEntryCounts(entry);
-                content += `№${entry.number} | Он сар өдөр: ${entry.date} | Төлөв: ${stats.totalFilled}/20 (${stats.missingCount} дутуу)\n`;
-                content += `-------------------------------------------------\n`;
-                content += `1. Өнөөдөр болж өнгөрсөн зүйлд талархах:\n`;
-                for (let i = 0; i < 10; i++) {
-                    content += `  ${i + 1}. ${(entry.today && entry.today[i]) ? entry.today[i] : '(дутуу)'}\n`;
-                }
-                content += `\n2. Өөрт байгаа бүхэндээ талархах:\n`;
-                for (let i = 0; i < 10; i++) {
-                    content += `  ${i + 1}. ${(entry.having && entry.having[i]) ? entry.having[i] : '(дутуу)'}\n`;
-                }
-                content += `\n=================================================\n\n`;
-            });
-
-            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `Talarkhliin_Devter_${getTodayISO()}.txt`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-            showToast("Бүх талархлыг текст файл болгон татлаа!", "success");
-        }
-
-        // ==================== UI HELPERS ====================
-        function showToast(msg, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            toast.className = 'pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl shadow-lg border text-sm font-semibold transition-all duration-300';
-
-            if (type === 'success') toast.classList.add('bg-emerald-600', 'text-white', 'border-emerald-500');
-            else if (type === 'error') toast.classList.add('bg-rose-600', 'text-white', 'border-rose-500');
-            else if (type === 'warning') toast.classList.add('bg-amber-600', 'text-white', 'border-amber-500');
-            else toast.classList.add('bg-slate-800', 'text-white', 'border-slate-700');
-
-            toast.innerHTML = `<span class="flex-1 leading-snug">${escapeHtml(msg)}</span>`;
-            container.appendChild(toast);
-
-            setTimeout(() => {
-                toast.classList.add('opacity-0', '-translate-y-2');
-                setTimeout(() => toast.remove(), 300);
-            }, 4200);
-        }
-
-        function openConfirmModal(title, message, onOk) {
-            document.getElementById('confirm-title').textContent = title;
-            document.getElementById('confirm-message').textContent = message;
-            confirmCallback = onOk;
-            const modal = document.getElementById('confirm-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeConfirmModal() {
-            const modal = document.getElementById('confirm-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            confirmCallback = null;
-        }
-
-        function escapeHtml(str) {
-            const div = document.createElement('div');
-            div.textContent = str;
-            return div.innerHTML;
-        }
-
-        function highlightText(escaped, kw) {
-            if (!kw) return escaped;
-            const safe = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            return escaped.replace(new RegExp(`(${safe})`, 'gi'), '<mark class="bg-amber-200 text-amber-950 rounded px-0.5">$1</mark>');
-        }
-    </script>
+      }
+      e.target.value = "";
+      await loadPhotosForFolder();
+    });
+
+    document.getElementById("addFolderBtn").addEventListener("click", async () => {
+      const name = prompt("Шинэ фолдерын нэр:");
+      if (!name) return;
+      const clean = name.trim();
+      if (!clean) return;
+      if (!folders.includes(clean)) folders.push(clean);
+      activeFolder = clean;
+      renderFolders();
+      await loadPhotosForFolder();
+    });
+
+    document.getElementById("delFolderBtn").addEventListener("click", async () => {
+      if (folders.length <= 1) {
+        alert("Хамгийн багадаа 1 фолдер үлдэнэ.");
+        return;
+      }
+      if (!confirm(`"${activeFolder}" фолдерыг устгах уу?`)) return;
+      folders = folders.filter((f) => f !== activeFolder);
+      activeFolder = folders[0];
+      renderFolders();
+      await loadPhotosForFolder();
+    });
+
+    document.getElementById("folderSelect").addEventListener("change", async (e) => {
+      activeFolder = e.target.value;
+      localStorage.setItem(LS_ACTIVE_FOLDER, activeFolder);
+      await loadPhotosForFolder();
+    });
+
+    document.getElementById("prevSlideBtn").addEventListener("click", () => {
+      if (currentPhotos.length) {
+        slideIndex = (slideIndex - 1 + currentPhotos.length) % currentPhotos.length;
+        renderCarousel();
+      }
+    });
+
+    document.getElementById("nextSlideBtn").addEventListener("click", () => {
+      if (currentPhotos.length) {
+        slideIndex = (slideIndex + 1) % currentPhotos.length;
+        renderCarousel();
+      }
+    });
+
+    let touchStartX = 0;
+    const wrap = document.getElementById("carouselWrap");
+    wrap.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    wrap.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 40 && currentPhotos.length > 0) {
+        if (diff < 0) slideIndex = (slideIndex + 1) % currentPhotos.length;
+        else slideIndex = (slideIndex - 1 + currentPhotos.length) % currentPhotos.length;
+        renderCarousel();
+      }
+    }, { passive: true });
+
+    window.openModal = (src) => {
+      document.getElementById("modalImg").src = src;
+      document.getElementById("photoModal").classList.add("open");
+    };
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("photoModal").classList.remove("open");
+    });
+
+    document.getElementById("addSelfRowBtn").addEventListener("click", () => {
+      addRow(selfListEl, `Өөрийн талархал, бахархал #${selfListEl.children.length + 1}...`);
+    });
+    document.getElementById("addPartnerRowBtn").addEventListener("click", () => {
+      addRow(partnerListEl, `Хань Эвшинхоролдоо талархах зүйл #${partnerListEl.children.length + 1}...`);
+    });
+
+    function showStatus(msg, isOk) {
+      const el = document.getElementById("statusMsg");
+      el.textContent = msg;
+      el.className = "status-msg " + (isOk ? "ok" : "err");
+    }
+
+    document.getElementById("saveEntryBtn").addEventListener("click", () => {
+      const selfItems = Array.from(selfListEl.querySelectorAll("textarea")).map((t) => t.value.trim()).filter(Boolean);
+      const partnerItems = Array.from(partnerListEl.querySelectorAll("textarea")).map((t) => t.value.trim()).filter(Boolean);
+
+      if (selfItems.length < 3 || partnerItems.length < 3) {
+        showStatus(`Хэсэг тус бүрд дор хаяж 3 зүйл бичнэ үү! (Өөртөө: ${selfItems.length}/3, Ханьдаа: ${partnerItems.length}/3)`, false);
+        return;
+      }
+
+      const nextNum = entries.reduce((max, item) => Math.max(max, Number(item.number) || 0), 0) + 1;
+      const newEntry = {
+        number: nextNum,
+        date: entryDateEl.value || new Date().toISOString().slice(0, 10),
+        selfItems,
+        partnerItems
+      };
+
+      entries.unshift(newEntry);
+      localStorage.setItem(LS_ENTRIES, JSON.stringify(entries));
+      initRows();
+      renderEntries();
+      showStatus(`№${nextNum} дугаартай талархлын бичлэг амжилттай хадгалагдлаа!`, true);
+    });
+
+    function renderEntries(filterNum = "") {
+      const list = document.getElementById("entriesList");
+      const clean = filterNum.trim().replace(/^#/, "");
+      const filtered = clean
+        ? entries.filter((e) => String(e.number) === clean)
+        : entries;
+
+      if (!filtered.length) {
+        list.innerHTML = `<p style="color:var(--muted); margin-top:12px;">Бичлэг олдсонгүй.</p>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map((e) => `
+        <div class="entry-card">
+          <div class="entry-top">
+            <span class="badge">№${e.number}</span>
+            <span style="font-size:0.88rem; color:var(--muted);">📅 ${e.date}</span>
+          </div>
+          <div style="margin-bottom:8px;">
+            <strong>1. Өөрөөрөө талархах болон бахархах:</strong>
+            <ol style="margin:4px 0 0 20px; padding:0;">
+              ${(e.selfItems || []).map((x) => `<li>${escapeHtml(x)}</li>`).join("")}
+            </ol>
+          </div>
+          <div>
+            <strong>2. Хань Эвшинхоролдоо талархаж бахархаж явдаг зүйл:</strong>
+            <ol style="margin:4px 0 0 20px; padding:0;">
+              ${(e.partnerItems || []).map((x) => `<li>${escapeHtml(x)}</li>`).join("")}
+            </ol>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => renderEntries(e.target.value));
+    document.getElementById("clearSearchBtn").addEventListener("click", () => {
+      document.getElementById("searchInput").value = "";
+      renderEntries("");
+    });
+
+    (async function boot() {
+      initRows();
+      renderFolders();
+      renderEntries();
+      try {
+        db = await openDB();
+        await loadPhotosForFolder();
+      } catch (err) {
+        console.error(err);
+      }
+    })();
+  </script>
 </body>
 </html>
