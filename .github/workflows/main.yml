@@ -3,7 +3,8 @@ name: Build Couple Gratitude APK
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches:
+      - main
 
 jobs:
   build:
@@ -16,12 +17,12 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: "17"
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Create minimal Android WebView project
+      - name: Create Android WebView project
         run: |
           mkdir -p android-app/app/src/main/java/com/khani/talarkhal
           mkdir -p android-app/app/src/main/res/layout
