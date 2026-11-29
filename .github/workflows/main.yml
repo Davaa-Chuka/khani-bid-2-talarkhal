@@ -46,68 +46,7 @@ jobs:
 
           cp index.html android-app/app/src/main/assets/index.html
 
-          python3 - << 'PYEOF'
-import os, struct, zlib
-
-def make_couple_png(path):
-    w, h = 512, 512
-    px = [[(255, 237, 213, 255) for _ in range(w)] for _ in range(h)]
-
-    def circle(cx, cy, r, col):
-        r2 = r * r
-        for y in range(max(0, int(cy - r - 1)), min(h, int(cy + r + 2))):
-            dy = y - cy
-            for x in range(max(0, int(cx - r - 1)), min(w, int(cx + r + 2))):
-                dx = x - cx
-                if dx * dx + dy * dy <= r2:
-                    px[y][x] = col
-
-    def rrect(x0, y0, x1, y1, rad, col):
-        for y in range(max(0, y0), min(h, y1 + 1)):
-            for x in range(max(0, x0), min(w, x1 + 1)):
-                ix = min(max(x, x0 + rad), x1 - rad)
-                iy = min(max(y, y0 + rad), y1 - rad)
-                dx = x - ix
-                dy = y - iy
-                if dx * dx + dy * dy <= rad * rad:
-                    px[y][x] = col
-
-    circle(256, 256, 224, (254, 215, 170, 255))
-    circle(256, 256, 206, (255, 247, 237, 255))
-
-    circle(176, 185, 42, (194, 65, 12, 255))
-    rrect(128, 236, 224, 386, 44, (234, 88, 12, 255))
-
-    circle(336, 185, 42, (157, 23, 77, 255))
-    rrect(288, 236, 384, 386, 44, (219, 39, 119, 255))
-
-    circle(236, 224, 22, (225, 29, 72, 255))
-    circle(276, 224, 22, (225, 29, 72, 255))
-    for y in range(224, 276):
-        t = (y - 224) / 52.0
-        hw = int(42 * (1.0 - t))
-        for x in range(256 - hw, 256 + hw + 1):
-            if 0 <= x < w:
-                px[y][x] = (225, 29, 72, 255)
-
-    raw = bytearray()
-    for row in px:
-        raw.append(0)
-        for r, g, b, a in row:
-            raw.extend((r, g, b, a))
-
-    def chunk(tag, data):
-        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xffffffff)
-
-    ihdr = struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)
-    idat = zlib.compress(bytes(raw), level=6)
-    png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", idat) + chunk(b"IEND", b"")
-    with open(path, "wb") as f:
-        f.write(png)
-
-make_couple_png("/tmp/couple.png")
-print("Generated /tmp/couple.png successfully")
-PYEOF
+          python3 -c "import struct, zlib; w=h=512; px=[[(255,237,213,255) for _ in range(w)] for _ in range(h)]; fc=lambda cx,cy,r,c: [[px[y].__setitem__(x,c) for x in range(max(0,int(cx-r-1)),min(w,int(cx+r+2))) if (x-cx)**2+(y-cy)**2<=r*r] for y in range(max(0,int(cy-r-1)),min(h,int(cy+r+2)))]; fr=lambda x0,y0,x1,y1,rad,c: [[px[y].__setitem__(x,c) for x in range(max(0,x0),min(w,x1+1)) if (x-min(max(x,x0+rad),x1-rad))**2+(y-min(max(y,y0+rad),y1-rad))**2<=rad*rad] for y in range(max(0,y0),min(h,y1+1))]; fc(256,256,224,(254,215,170,255)); fc(256,256,206,(255,247,237,255)); fc(176,185,42,(194,65,12,255)); fr(128,236,224,386,44,(234,88,12,255)); fc(336,185,42,(157,23,77,255)); fr(288,236,384,386,44,(219,39,119,255)); fc(236,224,22,(225,29,72,255)); fc(276,224,22,(225,29,72,255)); [[px[y].__setitem__(x,(225,29,72,255)) for x in range(256-int(42*(1-(y-224)/52.0)),256+int(42*(1-(y-224)/52.0))+1) if 0<=x<w] for y in range(224,276)]; raw=b''.join(b'\x00'+bytes(sum(row,())) for row in px); ch=lambda t,d: struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d)&0xffffffff); open('/tmp/couple.png','wb').write(b'\x89PNG\r\n\x1a\n'+ch(b'IHDR',struct.pack('>IIBBBBB',w,h,8,6,0,0,0))+ch(b'IDAT',zlib.compress(raw,6))+ch(b'IEND',b''))"
 
           ICON_FILE="/tmp/couple.png"
           for f in icon.png icon.jpg icon.jpeg icon.webp; do
@@ -117,7 +56,6 @@ PYEOF
             fi
           done
 
-          echo "Using icon: $ICON_FILE"
           for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
             mkdir -p "android-app/app/src/main/res/$dir"
             cp "$ICON_FILE" "android-app/app/src/main/res/$dir/ic_launcher.png"
@@ -303,7 +241,7 @@ PYEOF
           EOF
 
           cd android-app
-          gradle assembleDebug --stacktrace --no-daemon
+          gradle assembleDebug --no-daemon
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
