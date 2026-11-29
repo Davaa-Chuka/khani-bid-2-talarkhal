@@ -46,6 +46,14 @@ jobs:
 
           cp index.html android-app/app/src/main/assets/index.html
 
+          if [ -f "icon.png" ]; then
+            for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+              mkdir -p "android-app/app/src/main/res/$dir"
+              cp icon.png "android-app/app/src/main/res/$dir/ic_launcher.png"
+              cp icon.png "android-app/app/src/main/res/$dir/ic_launcher_round.png"
+            done
+          fi
+
           cat << 'EOF' > android-app/gradle.properties
           org.gradle.jvmargs=-Xmx2048m
           EOF
@@ -114,6 +122,8 @@ jobs:
 
               <application
                   android:allowBackup="true"
+                  android:icon="@mipmap/ic_launcher"
+                  android:roundIcon="@mipmap/ic_launcher_round"
                   android:label="@string/app_name"
                   android:supportsRtl="true"
                   android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
