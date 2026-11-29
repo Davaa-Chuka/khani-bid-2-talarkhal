@@ -1,4 +1,4 @@
-
+name: Build APK
 
 on:
   workflow_dispatch:
@@ -46,84 +46,15 @@ jobs:
 
           cp index.html android-app/app/src/main/assets/index.html
 
-          ICON_FILE=""
           for f in icon.png icon.jpg icon.jpeg icon.webp; do
             if [ -f "$f" ]; then
-              ICON_FILE="$f"
+              for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+                mkdir -p "android-app/app/src/main/res/$dir"
+                cp "$f" "android-app/app/src/main/res/$dir/ic_launcher.png"
+                cp "$f" "android-app/app/src/main/res/$dir/ic_launcher_round.png"
+              done
               break
             fi
-          done
-
-          if [ -z "$ICON_FILE" ]; then
-            python3 -c '
-import struct, zlib
-
-W, H = 512, 512
-pixels = [[(255, 237, 213, 255) for _ in range(W)] for _ in range(H)]
-
-def fill_circle(cx, cy, r, col):
-    r2 = r * r
-    for y in range(max(0, int(cy - r - 1)), min(H, int(cy + r + 2))):
-        dy = y - cy
-        for x in range(max(0, int(cx - r - 1)), min(W, int(cx + r + 2))):
-            dx = x - cx
-            if dx*dx + dy*dy <= r2:
-                pixels[y][x] = col
-
-def fill_round_rect(x0, y0, x1, y1, rad, col):
-    for y in range(max(0, y0), min(H, y1 + 1)):
-        for x in range(max(0, x0), min(W, x1 + 1)):
-            ix = min(max(x, x0 + rad), x1 - rad)
-            iy = min(max(y, y0 + rad), y1 - rad)
-            dx = x - ix
-            dy = y - iy
-            if dx*dx + dy*dy <= rad*rad:
-                pixels[y][x] = col
-
-# Зөөлөн дулаан хүрээ/дэвсгэр
-fill_circle(256, 256, 224, (254, 215, 170, 255))
-fill_circle(256, 256, 206, (255, 247, 237, 255))
-
-# Зүүн талын хань (дулаан улбар шар/хүрэн өнгө)
-fill_circle(176, 185, 42, (194, 65, 12, 255))
-fill_round_rect(128, 236, 224, 386, 44, (234, 88, 12, 255))
-
-# Баруун талын хань (дулаан ягаан/бөрөлзгөнө өнгө)
-fill_circle(336, 185, 42, (157, 23, 77, 255))
-fill_round_rect(288, 236, 384, 386, 44, (219, 39, 119, 255))
-
-# Хоёрын хоорондох зүрх
-fill_circle(236, 224, 22, (225, 29, 72, 255))
-fill_circle(276, 224, 22, (225, 29, 72, 255))
-for y in range(224, 276):
-    t = (y - 224) / 52.0
-    half_w = int(42 * (1.0 - t))
-    for x in range(256 - half_w, 256 + half_w + 1):
-        if 0 <= x < W:
-            pixels[y][x] = (225, 29, 72, 255)
-
-raw = bytearray()
-for row in pixels:
-    raw.append(0)
-    for r, g, b, a in row:
-        raw.extend((r, g, b, a))
-
-def chunk(tag, data):
-    return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xffffffff)
-
-ihdr = struct.pack(">IIBBBBB", W, H, 8, 6, 0, 0, 0)
-idat = zlib.compress(bytes(raw), level=6)
-png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", idat) + chunk(b"IEND", b"")
-with open("/tmp/couple.png", "wb") as f:
-    f.write(png)
-'
-            ICON_FILE="/tmp/couple.png"
-          fi
-
-          for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
-            mkdir -p "android-app/app/src/main/res/$dir"
-            cp "$ICON_FILE" "android-app/app/src/main/res/$dir/ic_launcher.png"
-            cp "$ICON_FILE" "android-app/app/src/main/res/$dir/ic_launcher_round.png"
           done
 
           cat << 'EOF' > android-app/gradle.properties
@@ -307,4 +238,8 @@ with open("/tmp/couple.png", "wb") as f:
           cd android-app
           gradle assembleDebug --no-daemon
 
-      - name: Upload
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Khani-Bid-2-APK
+          path: android-app/app/build/outputs/apk/debug/app-debug.apk
