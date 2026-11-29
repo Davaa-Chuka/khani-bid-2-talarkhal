@@ -46,28 +46,39 @@ jobs:
 
           cp index.html android-app/app/src/main/assets/index.html
 
-          ICON_FILE=""
-          for f in icon.png icon.jpg icon.jpeg icon.webp; do
-            if [ -f "$f" ]; then
-              ICON_FILE="$f"
-              break
-            fi
-          done
+          if [ ! -f "icon.png" ]; then
+            python3 -c '
+from PIL import Image, ImageDraw
 
-          if [ -z "$ICON_FILE" ]; then
-            ICON_FILE=$(find . -maxdepth 1 -type f \( -iname "*icon*" -o -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" \) ! -name "index.html" | head -n 1 || true)
-          fi
+size = 512
+img = Image.new("RGBA", (size, size), (255, 237, 213, 255))
+draw = ImageDraw.Draw(img)
 
-          if [ -n "$ICON_FILE" ] && [ -f "$ICON_FILE" ]; then
-            echo "Using icon file: $ICON_FILE"
-            for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
-              mkdir -p "android-app/app/src/main/res/$dir"
-              cp "$ICON_FILE" "android-app/app/src/main/res/$dir/ic_launcher.png"
-              cp "$ICON_FILE" "android-app/app/src/main/res/$dir/ic_launcher_round.png"
-            done
+draw.ellipse([36, 36, 476, 476], fill=(254, 215, 170, 255))
+
+# Зүүн талын хос: толгой ба дулаан их бие
+draw.ellipse([125, 145, 205, 225], fill=(194, 65, 12, 255))
+draw.rounded_rectangle([105, 235, 225, 390], radius=55, fill=(234, 88, 12, 255))
+
+# Баруун талын хос: толгой ба дулаан их бие
+draw.ellipse([307, 145, 387, 225], fill=(157, 23, 77, 255))
+draw.rounded_rectangle([287, 235, 407, 390], radius=55, fill=(219, 39, 119, 255))
+
+# Хоёрын хоорондох жаргалын зүрх
+draw.polygon([(256, 255), (218, 212), (236, 188), (256, 208), (276, 188), (294, 212)], fill=(225, 29, 72, 255))
+
+img.save("/tmp/couple_icon.png")
+'
+            ICON_SRC="/tmp/couple_icon.png"
           else
-            echo "No icon image found in repo root"
+            ICON_SRC="icon.png"
           fi
+
+          for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+            mkdir -p "android-app/app/src/main/res/$dir"
+            cp "$ICON_SRC" "android-app/app/src/main/res/$dir/ic_launcher.png"
+            cp "$ICON_SRC" "android-app/app/src/main/res/$dir/ic_launcher_round.png"
+          done
 
           cat << 'EOF' > android-app/gradle.properties
           org.gradle.jvmargs=-Xmx2048m
