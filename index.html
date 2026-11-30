@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Код → HTML Апп Бүтээгч</title>
+  <title>Код → Нэгдсэн HTML Апп Бүтээгч</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -81,7 +81,7 @@
       font-size: 0.9rem;
     }
     textarea {
-      min-height: 240px;
+      min-height: 220px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.82rem;
       resize: vertical;
@@ -99,9 +99,8 @@
       font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: opacity 0.15s;
     }
-    button:hover { opacity: 0.9; }
+    button:active { transform: scale(0.99); }
     .btn-primary { background: var(--accent); color: #082f49; }
     .btn-success { background: var(--accent-2); color: #052e16; }
     .btn-warn { background: var(--warn); color: #451a03; }
@@ -110,21 +109,21 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
     .chip {
       background: var(--panel-2);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 6px 12px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       display: inline-flex;
       align-items: center;
       gap: 8px;
     }
     .chip button {
-      padding: 2px 6px;
-      font-size: 0.72rem;
+      padding: 3px 8px;
+      font-size: 0.75rem;
       background: #475569;
       color: #fff;
       border-radius: 999px;
@@ -132,10 +131,10 @@
     .stats {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
       font-size: 0.85rem;
       color: var(--muted);
-      margin-top: 8px;
+      margin-top: 12px;
     }
     .stats strong { color: var(--text); }
     pre {
@@ -145,15 +144,21 @@
       padding: 12px;
       overflow-x: auto;
       font-size: 0.8rem;
-      max-height: 420px;
+      max-height: 360px;
       white-space: pre-wrap;
       word-break: break-word;
     }
     .status-msg {
       margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: rgba(34, 197, 94, 0.12);
       font-size: 0.85rem;
-      color: var(--accent-2);
-      min-height: 20px;
+      color: #4ade80;
+    }
+    .status-msg.warn {
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
     }
   </style>
 </head>
@@ -169,20 +174,20 @@
       <div class="grid-2">
         <div>
           <label for="appTitle">Аппын нэр</label>
-          <input id="appTitle" value="Trader Broker HTML App" />
+          <input id="appTitle" value="Trader System App" />
         </div>
         <div>
           <label for="pkgId">Package ID (давхцахгүй байх)</label>
-          <input id="pkgId" value="com.custom.traderbroker" />
+          <input id="pkgId" value="com.trader.systemapp" />
         </div>
         <div>
           <label for="artifactName">Artifact нэр</label>
-          <input id="artifactName" value="trader-broker-app" />
+          <input id="artifactName" value="trader-system-app" />
         </div>
         <div>
           <label for="appMode">Үүсгэх HTML аппын төрөл</label>
           <select id="appMode">
-            <option value="explorer">Код Судлагч + Нэгтгэсэн Апп (Функц/Логик харагчтай)</option>
+            <option value="explorer">Код Судлагч + Нэгтгэсэн Апп (Функц/Хайлттай)</option>
             <option value="bundle">Цэвэр Багцлагдсан HTML (Бүх код нэг файлд)</option>
           </select>
         </div>
@@ -190,380 +195,414 @@
     </div>
 
     <div class="card">
-      <h2>2. Код / Файлууд оруулах (Хэчнээн ч их байсан болно)</h2>
+      <h2>2. Код / Файлууд оруулах</h2>
       <div class="grid-2">
         <div>
-          <label for="fileName">Файлын нэр (жишээ: ticket.py, risk.py)</label>
-          <input id="fileName" placeholder="жишээ: ticket.py" />
+          <label for="fileName">Файлын нэр (жишээ: timemachine.py, ticket.py)</label>
+          <input id="fileName" placeholder="жишээ: timemachine.py" />
         </div>
         <div>
-          <label for="fileInput">.py, .json, .txt, .html файл шууд сонгох</label>
+          <label for="fileInput">.py, .json, .txt, .html файл сонгох</label>
           <input id="fileInput" type="file" multiple accept=".py,.json,.txt,.html,.js,.css,.md,.yml,.yaml" />
         </div>
       </div>
 
       <div style="margin-top: 12px;">
-        <label for="codeEditor">Код эсвэл олон файлын кодыг хуулж оруулна уу (жишээ нь === file1.py === гэж зааглаж болно)</label>
+        <label for="codeEditor">Код эсвэл олон файлын код (=== file1.py === гэж зааглаж болно)</label>
         <textarea id="codeEditor" placeholder="Энд кодоо хуулж тавина уу..."></textarea>
       </div>
 
       <div class="btn-row">
-        <button class="btn-primary" id="addFileBtn">Файлыг жагсаалтад нэмэх</button>
-        <button class="btn-warn" id="splitPasteBtn">Нэг том текстээс файлуудыг автоматаар салгах</button>
-        <button class="btn-ghost" id="clearEditorBtn">Талбар цэвэрлэх</button>
+        <button type="button" class="btn-primary" id="addFileBtn">Файлыг жагсаалтад нэмэх</button>
+        <button type="button" class="btn-warn" id="splitPasteBtn">Нэг текстээс файлуудыг салгах</button>
+        <button type="button" class="btn-ghost" id="clearEditorBtn">Талбар цэвэрлэх</button>
       </div>
 
-      <div class="stats" id="statsBar">
-        <span>Нийт файл: <strong id="statFiles">0</strong></span>
+      <div class="stats">
+        <span>Нэмэгдсэн файл: <strong id="statFiles">0</strong></span>
         <span>Нийт мөр: <strong id="statLines">0</strong></span>
-        <span>Нийт тэмдэгт: <strong id="statChars">0</strong></span>
+        <span>Тэмдэгт: <strong id="statChars">0</strong></span>
       </div>
 
       <div class="file-list" id="fileChips"></div>
-      <div class="status-msg" id="statusMsg"></div>
+      <div class="status-msg" id="statusMsg">Бэлэн. Кодоо оруулаад «Файлыг жагсаалтад нэмэх» эсвэл «Бүрэн HTML Апп Үүсгэх» дарна уу.</div>
     </div>
 
     <div class="card">
       <h2>3. HTML Апп Бэлдэх & Татах</h2>
       <div class="btn-row">
-        <button class="btn-success" id="buildHtmlBtn">Бүрэн HTML Апп Үүсгэх</button>
-        <button class="btn-primary" id="downloadHtmlBtn">index.html Татах</button>
-        <button class="btn-ghost" id="copyHtmlBtn">HTML Код Хуулах</button>
-        <button class="btn-ghost" id="copyYmlBtn">main.yml Тохиргоо Хуулах</button>
+        <button type="button" class="btn-success" id="buildHtmlBtn">Бүрэн HTML Апп Үүсгэх</button>
+        <button type="button" class="btn-primary" id="downloadHtmlBtn">index.html Татах</button>
+        <button type="button" class="btn-ghost" id="copyHtmlBtn">HTML Код Хуулах</button>
+        <button type="button" class="btn-ghost" id="copyYmlBtn">main.yml Тохиргоо Хуулах</button>
       </div>
 
       <label style="margin-top: 14px;" for="outputPreview">Үүссэн HTML Аппын Код:</label>
-      <pre id="outputPreview">// Энд бэлэн HTML код гарч ирнэ...</pre>
+      <pre id="outputPreview">// «Бүрэн HTML Апп Үүсгэх» товчийг дарна уу...</pre>
 
-      <label style="margin-top: 14px;" for="ymlPreview">Тохируулсан main.yml хэсэг:</label>
+      <label style="margin-top: 14px;" for="ymlPreview">Тохируулсан main.yml утгууд:</label>
       <pre id="ymlPreview"></pre>
     </div>
   </div>
 
   <script>
-    const state = {
-      files: [],
-      generatedHtml: ""
-    };
+    (function () {
+      const appState = {
+        files: [],
+        generatedHtml: ""
+      };
 
-    const $ = (id) => document.getElementById(id);
-
-    function setStatus(msg, isWarn = false) {
-      const el = $("statusMsg");
-      el.textContent = msg;
-      el.style.color = isWarn ? "#f59e0b" : "#22c55e";
-    }
-
-    function updateStats() {
-      const totalFiles = state.files.length;
-      const totalLines = state.files.reduce((acc, f) => acc + f.content.split("\n").length, 0);
-      const totalChars = state.files.reduce((acc, f) => acc + f.content.length, 0);
-      $("statFiles").textContent = totalFiles;
-      $("statLines").textContent = totalLines.toLocaleString();
-      $("statChars").textContent = totalChars.toLocaleString();
-
-      const chips = $("fileChips");
-      chips.innerHTML = "";
-      state.files.forEach((f, idx) => {
-        const chip = document.createElement("div");
-        chip.className = "chip";
-        const lineCount = f.content.split("\n").length;
-        chip.innerHTML = `<span>${escapeHtml(f.name)} (${lineCount} мөр)</span>`;
-        const loadBtn = document.createElement("button");
-        loadBtn.textContent = "Харах";
-        loadBtn.onclick = () => {
-          $("fileName").value = f.name;
-          $("codeEditor").value = f.content;
-          setStatus(`"${f.name}" файлыг засварлах талбарт дуудлаа.`);
-        };
-        const delBtn = document.createElement("button");
-        delBtn.textContent = "×";
-        delBtn.onclick = () => {
-          state.files.splice(idx, 1);
-          updateStats();
-          setStatus(`"${f.name}" файлыг устгалаа.`);
-        };
-        chip.appendChild(loadBtn);
-        chip.appendChild(delBtn);
-        chips.appendChild(chip);
-      });
-      updateYmlPreview();
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function addOrUpdateFile(name, content) {
-      const cleanName = (name || "").trim() || `module_${state.files.length + 1}.py`;
-      if (!content.trim()) {
-        setStatus("Хоосон код нэмэх боломжгүй байна.", true);
-        return;
-      }
-      const existingIdx = state.files.findIndex((x) => x.name.toLowerCase() === cleanName.toLowerCase());
-      if (existingIdx >= 0) {
-        state.files[existingIdx].content = content;
-        setStatus(`"${cleanName}" файлын кодыг шинэчиллээ.`);
-      } else {
-        state.files.push({ name: cleanName, content });
-        setStatus(`"${cleanName}" файлыг нэмлээ (Нийт: ${state.files.length}).`);
-      }
-      updateStats();
-    }
-
-    $("addFileBtn").onclick = () => {
-      addOrUpdateFile($("fileName").value, $("codeEditor").value);
-    };
-
-    $("clearEditorBtn").onclick = () => {
-      $("fileName").value = "";
-      $("codeEditor").value = "";
-      setStatus("Талбарыг цэвэрлэлээ.");
-    };
-
-    $("fileInput").onchange = async (e) => {
-      const fileList = Array.from(e.target.files || []);
-      for (const file of fileList) {
-        const text = await file.text();
-        addOrUpdateFile(file.name, text);
-      }
-      e.target.value = "";
-    };
-
-    $("splitPasteBtn").onclick = () => {
-      const raw = $("codeEditor").value;
-      if (!raw.trim()) {
-        setStatus("Эхлээд талбарт код хуулж оруулна уу.", true);
-        return;
-      }
-      // Match headers like === file.py === or --- file.py --- or # File: file.py
-      const markerRegex = /^(?:={2,}|-{2,}|#{1,3}\s*(?:file|файл)?\s*:?)\s*([A-Za-z0-9_.\-\/]+(?:\.[A-Za-z0-9]+)?)\s*(?:={2,}|-{2,})?\s*$/gim;
-      const matches = [...raw.matchAll(markerRegex)];
-
-      if (matches.length === 0) {
-        addOrUpdateFile($("fileName").value || `combined_code_${state.files.length + 1}.py`, raw);
-        return;
+      function byId(id) {
+        return document.getElementById(id);
       }
 
-      let count = 0;
-      for (let i = 0; i < matches.length; i++) {
-        const m = matches[i];
-        const fname = m[1].trim();
-        const start = m.index + m[0].length;
-        const end = i + 1 < matches.length ? matches[i + 1].index : raw.length;
-        const body = raw.slice(start, end).trim();
-        if (body) {
-          addOrUpdateFile(fname, body);
-          count++;
+      function setStatus(msg, isWarn) {
+        const el = byId("statusMsg");
+        el.textContent = msg;
+        el.className = isWarn ? "status-msg warn" : "status-msg";
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function copyTextSafe(text, doneMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => setStatus(doneMsg),
+            () => fallbackCopy(text, doneMsg)
+          );
+        } else {
+          fallbackCopy(text, doneMsg);
         }
       }
-      setStatus(`${count} файлыг автоматаар ялгаж нэмлээ.`);
-    };
 
-    function extractSymbols(code) {
-      const defs = [];
-      const lines = code.split("\n");
-      lines.forEach((line, idx) => {
-        const pyMatch = line.match(/^\s*(?:async\s+def|def|class)\s+([A-Za-z0-9_]+)/);
-        const jsMatch = line.match(/^\s*(?:export\s+)?(?:async\s+function|function|class)\s+([A-Za-z0-9_]+)/);
-        if (pyMatch) defs.push(`${pyMatch[1]} (мөр ${idx + 1})`);
-        else if (jsMatch) defs.push(`${jsMatch[1]} (мөр ${idx + 1})`);
-      });
-      return defs;
-    }
+      function fallbackCopy(text, doneMsg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand("copy");
+          setStatus(doneMsg);
+        } catch (err) {
+          setStatus("Хуулах боломжгүй байна, доорх талбараас гараар хуулна уу.", true);
+        }
+        document.body.removeChild(ta);
+      }
 
-    function generateTargetHtml() {
-      const title = ($("appTitle").value || "Generated HTML App").trim();
-      const mode = $("appMode").value;
-      const files = state.files.length
-        ? state.files
-        : [{ name: "sample.py", content: $("codeEditor").value || "# Код оруулаагүй байна" }];
+      function updateYmlPreview() {
+        const appName = (byId("appTitle").value || "Trader System App").trim();
+        const pkgId = (byId("pkgId").value || "com.trader.systemapp").trim();
+        const artifact = (byId("artifactName").value || "trader-system-app").trim();
+        byId("ymlPreview").textContent =
+          'App Name: "' + appName + '"\n' +
+          'Package ID: "' + pkgId + '"\n' +
+          'Artifact Name: "' + artifact + '"';
+      }
 
-      const serializedFiles = JSON.stringify(
-        files.map((f) => ({
+      function updateStats() {
+        const files = appState.files;
+        const totalLines = files.reduce((sum, f) => sum + f.content.split(/\r?\n/).length, 0);
+        const totalChars = files.reduce((sum, f) => sum + f.content.length, 0);
+        byId("statFiles").textContent = String(files.length);
+        byId("statLines").textContent = totalLines.toLocaleString();
+        byId("statChars").textContent = totalChars.toLocaleString();
+
+        const chips = byId("fileChips");
+        chips.innerHTML = "";
+        files.forEach((f, index) => {
+          const chip = document.createElement("div");
+          chip.className = "chip";
+
+          const span = document.createElement("span");
+          span.textContent = f.name + " (" + f.content.split(/\r?\n/).length + " мөр)";
+
+          const viewBtn = document.createElement("button");
+          viewBtn.type = "button";
+          viewBtn.textContent = "Дуудах";
+          viewBtn.addEventListener("click", () => {
+            byId("fileName").value = f.name;
+            byId("codeEditor").value = f.content;
+            setStatus('"' + f.name + '" файлын кодыг талбарт орууллаа.');
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.textContent = "×";
+          delBtn.addEventListener("click", () => {
+            appState.files.splice(index, 1);
+            updateStats();
+            setStatus('"' + f.name + '" файлыг жагсаалтаас хаслаа.');
+          });
+
+          chip.appendChild(span);
+          chip.appendChild(viewBtn);
+          chip.appendChild(delBtn);
+          chips.appendChild(chip);
+        });
+        updateYmlPreview();
+      }
+
+      function guessFileName(rawCode) {
+        const m = rawCode.match(/["']([A-Za-z0-9_-]+\.py)["']/);
+        if (m) return m[1];
+        return "module_" + (appState.files.length + 1) + ".py";
+      }
+
+      function addOrUpdateFile(nameInput, codeInput) {
+        const code = codeInput || "";
+        if (!code.trim()) {
+          setStatus("Эхлээд кодын талбарт код оруулна уу.", true);
+          return;
+        }
+        const cleanName = (nameInput || "").trim() || guessFileName(code);
+        const foundIdx = appState.files.findIndex((x) => x.name.toLowerCase() === cleanName.toLowerCase());
+        if (foundIdx >= 0) {
+          appState.files[foundIdx].content = code;
+          setStatus('"' + cleanName + '" файлын кодыг шинэчиллээ.');
+        } else {
+          appState.files.push({ name: cleanName, content: code });
+          setStatus('"' + cleanName + '" файлыг нэмлээ. Нийт файл: ' + appState.files.length);
+        }
+        updateStats();
+      }
+
+      function extractSymbols(code) {
+        const list = [];
+        code.split(/\r?\n/).forEach((line, idx) => {
+          const py = line.match(/^\s*(?:async\s+def|def|class)\s+([A-Za-z0-9_]+)/);
+          const js = line.match(/^\s*(?:export\s+)?(?:async\s+function|function|class)\s+([A-Za-z0-9_]+)/);
+          if (py) list.push(py[1] + " (мөр " + (idx + 1) + ")");
+          else if (js) list.push(js[1] + " (мөр " + (idx + 1) + ")");
+        });
+        return list;
+      }
+
+      function buildHtmlApp() {
+        const title = (byId("appTitle").value || "Trader System App").trim();
+        const mode = byId("appMode").value;
+        let files = appState.files.slice();
+
+        if (!files.length) {
+          const currentCode = byId("codeEditor").value;
+          if (currentCode.trim()) {
+            const fname = (byId("fileName").value || "").trim() || guessFileName(currentCode);
+            files = [{ name: fname, content: currentCode }];
+          } else {
+            files = [{ name: "empty.py", content: "# Код оруулаагүй байна" }];
+          }
+        }
+
+        const payload = files.map((f) => ({
           name: f.name,
-          lines: f.content.split("\n").length,
+          lines: f.content.split(/\r?\n/).length,
           symbols: extractSymbols(f.content),
           content: f.content
-        }))
-      ).replace(/</g, "\\u003c");
+        }));
 
-      if (mode === "bundle") {
-        return `<!DOCTYPE html>
-<html lang="mn">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${escapeHtml(title)}</title>
-  <style>
-    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; }
-    h1 { color: #38bdf8; font-size: 1.3rem; }
-    .box { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
-    pre { background: #0b1220; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 0.82rem; }
-  </style>
-</head>
-<body>
-  <h1>${escapeHtml(title)}</h1>
-  <div id="app"></div>
-  <script>
-    const FILES = ${serializedFiles};
-    const root = document.getElementById("app");
-    FILES.forEach((f) => {
-      const div = document.createElement("div");
-      div.className = "box";
-      const h = document.createElement("h2");
-      h.textContent = f.name + " (" + f.lines + " мөр)";
-      const pre = document.createElement("pre");
-      pre.textContent = f.content;
-      div.appendChild(h);
-      div.appendChild(pre);
-      root.appendChild(div);
-    });
-  <\/script>
-</body>
-</html>`;
+        const jsonStr = JSON.stringify(payload).replace(/</g, "\\u003c");
+        const endScript = "</" + "script>";
+
+        if (mode === "bundle") {
+          return [
+            "<!DOCTYPE html>",
+            '<html lang="mn">',
+            "<head>",
+            '  <meta charset="UTF-8" />',
+            '  <meta name="viewport" content="width=device-width, initial-scale=1.0" />',
+            "  <title>" + escapeHtml(title) + "</title>",
+            "  <style>",
+            "    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; }",
+            "    h1 { color: #38bdf8; font-size: 1.25rem; }",
+            "    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px; margin-bottom: 14px; }",
+            "    pre { background: #0b1220; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 0.8rem; }",
+            "  </style>",
+            "</head>",
+            "<body>",
+            "  <h1>" + escapeHtml(title) + "</h1>",
+            '  <div id="root"></div>',
+            "  <script>",
+            "    const FILES = " + jsonStr + ";",
+            '    const root = document.getElementById("root");',
+            "    FILES.forEach((f) => {",
+            '      const box = document.createElement("div");',
+            '      box.className = "card";',
+            '      const h2 = document.createElement("h2");',
+            '      h2.textContent = f.name + " (" + f.lines + " мөр)";',
+            '      const pre = document.createElement("pre");',
+            "      pre.textContent = f.content;",
+            "      box.appendChild(h2);",
+            "      box.appendChild(pre);",
+            "      root.appendChild(box);",
+            "    });",
+            "  " + endScript,
+            "</body>",
+            "</html>"
+          ].join("\n");
+        }
+
+        return [
+          "<!DOCTYPE html>",
+          '<html lang="mn">',
+          "<head>",
+          '  <meta charset="UTF-8" />',
+          '  <meta name="viewport" content="width=device-width, initial-scale=1.0" />',
+          "  <title>" + escapeHtml(title) + "</title>",
+          "  <style>",
+          "    body { margin: 0; font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; }",
+          "    header { background: #1e293b; padding: 16px 20px; border-bottom: 1px solid #334155; }",
+          "    header h1 { margin: 0; font-size: 1.15rem; color: #38bdf8; }",
+          "    header p { margin: 4px 0 0; color: #94a3b8; font-size: 0.85rem; }",
+          "    .wrap { max-width: 1100px; margin: 0 auto; padding: 16px; display: grid; gap: 12px; }",
+          "    input.q { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; background: #0b1220; color: #f8fafc; }",
+          "    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }",
+          "    .tab { padding: 8px 12px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; cursor: pointer; }",
+          "    .tab.active { background: #38bdf8; color: #082f49; font-weight: 700; }",
+          "    .panel { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 16px; }",
+          "    .syms { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }",
+          "    .sym { background: #0f172a; border: 1px solid #334155; border-radius: 6px; padding: 4px 8px; font-size: 0.78rem; color: #7dd3fc; }",
+          "    pre { background: #0b1220; border: 1px solid #334155; border-radius: 8px; padding: 12px; overflow-x: auto; font-size: 0.8rem; max-height: 65vh; }",
+          "  </style>",
+          "</head>",
+          "<body>",
+          "  <header>",
+          "    <h1>" + escapeHtml(title) + "</h1>",
+          "    <p>Нэгтгэсэн файлын тоо: " + files.length + "</p>",
+          "  </header>",
+          '  <div class="wrap">',
+          '    <input class="q" id="q" placeholder="Код дотроос функц, класс эсвэл түлхүүр үг хайх..." />',
+          '    <div class="tabs" id="tabs"></div>',
+          '    <div class="panel" id="panel"></div>',
+          "  </div>",
+          "  <script>",
+          "    const FILES = " + jsonStr + ";",
+          "    let active = 0;",
+          "    function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }",
+          "    function drawTabs() {",
+          '      const el = document.getElementById("tabs");',
+          '      el.innerHTML = "";',
+          "      FILES.forEach((f, i) => {",
+          '        const b = document.createElement("button");',
+          '        b.type = "button";',
+          '        b.className = "tab" + (i === active ? " active" : "");',
+          '        b.textContent = f.name + " (" + f.lines + ")";',
+          "        b.onclick = () => { active = i; drawTabs(); drawPanel(); };",
+          "        el.appendChild(b);",
+          "      });",
+          "    }",
+          "    function drawPanel() {",
+          '      const q = document.getElementById("q").value.trim().toLowerCase();',
+          "      const f = FILES[active];",
+          "      const lines = f.content.split(/\\r?\\n/).map((line, idx) => ({ line, idx: idx + 1 })).filter((x) => !q || x.line.toLowerCase().includes(q));",
+          "      const syms = f.symbols.length ? '<div class=\"syms\">' + f.symbols.map((s) => '<span class=\"sym\">' + esc(s) + '</span>').join('') + '</div>' : '';",
+          '      document.getElementById("panel").innerHTML = "<h2 style=\"margin-top:0\">" + esc(f.name) + "</h2>" + syms + "<pre>" + lines.map((x) => String(x.idx).padStart(4, " ") + " | " + esc(x.line)).join("\\n") + "</pre>";',
+          "    }",
+          '    document.getElementById("q").addEventListener("input", drawPanel);',
+          "    drawTabs(); drawPanel();",
+          "  " + endScript,
+          "</body>",
+          "</html>"
+        ].join("\n");
       }
 
-      return `<!DOCTYPE html>
-<html lang="mn">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${escapeHtml(title)}</title>
-  <style>
-    :root { --bg: #0f172a; --card: #1e293b; --code: #0b1220; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --border: #334155; }
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
-    header { background: var(--card); padding: 16px 20px; border-bottom: 1px solid var(--border); }
-    header h1 { margin: 0; font-size: 1.2rem; color: var(--accent); }
-    header p { margin: 4px 0 0; color: var(--muted); font-size: 0.85rem; }
-    .wrap { max-width: 1100px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tab-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; cursor: pointer; font-size: 0.85rem; }
-    .tab-btn.active { background: var(--accent); color: #082f49; font-weight: 700; }
-    input.search { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--code); color: var(--text); }
-    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
-    .meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 10px; }
-    .syms { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-    .sym { background: #0f172a; border: 1px solid var(--border); padding: 4px 8px; border-radius: 6px; font-size: 0.78rem; color: #7dd3fc; }
-    pre { background: var(--code); border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow-x: auto; font-size: 0.8rem; max-height: 65vh; }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>${escapeHtml(title)}</h1>
-    <p>Нийт ${files.length} файл нэгтгэгдсэн HTML апп</p>
-  </header>
-  <div class="wrap">
-    <input class="search" id="searchBox" placeholder="Функц, класс, хувьсагч эсвэл код доторх үгээр хайх..." />
-    <div class="toolbar" id="tabs"></div>
-    <div class="panel" id="viewer"></div>
-  </div>
-  <script>
-    const FILES = ${serializedFiles};
-    let activeIdx = 0;
-
-    function renderTabs() {
-      const tabs = document.getElementById("tabs");
-      tabs.innerHTML = "";
-      FILES.forEach((f, idx) => {
-        const btn = document.createElement("button");
-        btn.className = "tab-btn" + (idx === activeIdx ? " active" : "");
-        btn.textContent = `${f.name} (${f.lines})`;
-        btn.onclick = () => {
-          activeIdx = idx;
-          renderTabs();
-          renderViewer();
-        };
-        tabs.appendChild(btn);
+      byId("addFileBtn").addEventListener("click", () => {
+        addOrUpdateFile(byId("fileName").value, byId("codeEditor").value);
       });
-    }
 
-    function renderViewer() {
-      const q = document.getElementById("searchBox").value.trim().toLowerCase();
-      const f = FILES[activeIdx];
-      const viewer = document.getElementById("viewer");
-      const symsHtml = f.symbols.length
-        ? `<div class="syms">${f.symbols.map(s => `<span class="sym">${s}</span>`).join("")}</div>`
-        : `<div class="meta">Функц/класс илэрсэнгүй</div>`;
+      byId("clearEditorBtn").addEventListener("click", () => {
+        byId("fileName").value = "";
+        byId("codeEditor").value = "";
+        setStatus("Оруулах талбарыг цэвэрлэлээ.");
+      });
 
-      const lines = f.content.split("\\n");
-      const filtered = q
-        ? lines.map((l, i) => ({ line: l, num: i + 1 })).filter(x => x.line.toLowerCase().includes(q))
-        : lines.map((l, i) => ({ line: l, num: i + 1 }));
+      byId("fileInput").addEventListener("change", (e) => {
+        const list = Array.from(e.target.files || []);
+        if (!list.length) return;
+        list.forEach((file) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            addOrUpdateFile(file.name, String(reader.result || ""));
+          };
+          reader.readAsText(file);
+        });
+        e.target.value = "";
+      });
 
-      const numberedText = filtered.map(x => `${String(x.num).padStart(4, " ")} | ${x.line}`).join("\\n");
-      viewer.innerHTML = `
-        <h2 style="margin-top:0">${f.name}</h2>
-        <div class="meta">Мөрийн тоо: ${f.lines} | Хайлтын илэрц: ${filtered.length} мөр</div>
-        ${symsHtml}
-        <pre>${numberedText.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</pre>
-      `;
-    }
+      byId("splitPasteBtn").addEventListener("click", () => {
+        const raw = byId("codeEditor").value;
+        if (!raw.trim()) {
+          setStatus("Эхлээд кодын талбарт текст оруулна уу.", true);
+          return;
+        }
+        const regex = /^(?:={2,}|-{2,}|#{1,3}\s*(?:file|файл)?\s*:?)\s*([A-Za-z0-9_.\-\/]+\.[A-Za-z0-9]+)\s*(?:={2,}|-{2,})?\s*$/gim;
+        const matches = [...raw.matchAll(regex)];
+        if (!matches.length) {
+          addOrUpdateFile(byId("fileName").value, raw);
+          return;
+        }
+        let added = 0;
+        for (let i = 0; i < matches.length; i++) {
+          const name = matches[i][1].trim();
+          const start = matches[i].index + matches[i][0].length;
+          const end = i + 1 < matches.length ? matches[i + 1].index : raw.length;
+          const body = raw.slice(start, end).trim();
+          if (body) {
+            addOrUpdateFile(name, body);
+            added++;
+          }
+        }
+        setStatus(added + " файлыг автоматаар салгаж жагсаалтад нэмлээ.");
+      });
 
-    document.getElementById("searchBox").addEventListener("input", renderViewer);
-    renderTabs();
-    renderViewer();
-  <\/script>
-</body>
-</html>`;
-    }
+      byId("buildHtmlBtn").addEventListener("click", () => {
+        appState.generatedHtml = buildHtmlApp();
+        byId("outputPreview").textContent = appState.generatedHtml;
+        setStatus("Бүрэн HTML апп амжилттай үүслээ! Одоо татаж эсвэл хуулж болно.");
+      });
 
-    function updateYmlPreview() {
-      const appName = ($("appTitle").value || "Custom HTML App").trim();
-      const pkgId = ($("pkgId").value || "com.custom.app").trim();
-      const artifact = ($("artifactName").value || "custom-app-apk").trim();
-      $("ymlPreview").textContent =
-`# Шинэ аппад солих 3 үндсэн утга (өөрийн шалгагдсан main.yml загвар дээр):
-APP_NAME: "${appName}"
-APP_ID: "${pkgId}"
-ARTIFACT_NAME: "${artifact}"`;
-    }
+      byId("downloadHtmlBtn").addEventListener("click", () => {
+        if (!appState.generatedHtml) {
+          appState.generatedHtml = buildHtmlApp();
+          byId("outputPreview").textContent = appState.generatedHtml;
+        }
+        const blob = new Blob([appState.generatedHtml], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "index.html";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        setStatus("index.html файл татах хүсэлт илгээгдлээ.");
+      });
 
-    $("buildHtmlBtn").onclick = () => {
-      state.generatedHtml = generateTargetHtml();
-      $("outputPreview").textContent = state.generatedHtml;
-      setStatus("Бүрэн HTML апп амжилттай үүслээ! Одоо татаж эсвэл хуулж авч болно.");
-    };
+      byId("copyHtmlBtn").addEventListener("click", () => {
+        if (!appState.generatedHtml) {
+          appState.generatedHtml = buildHtmlApp();
+          byId("outputPreview").textContent = appState.generatedHtml;
+        }
+        copyTextSafe(appState.generatedHtml, "Үүссэн HTML кодыг хууллаа.");
+      });
 
-    $("downloadHtmlBtn").onclick = () => {
-      if (!state.generatedHtml) {
-        state.generatedHtml = generateTargetHtml();
-        $("outputPreview").textContent = state.generatedHtml;
-      }
-      const blob = new Blob([state.generatedHtml], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "index.html";
-      a.click();
-      URL.revokeObjectURL(url);
-      setStatus("index.html файл татагдлаа.");
-    };
+      byId("copyYmlBtn").addEventListener("click", () => {
+        copyTextSafe(byId("ymlPreview").textContent, "main.yml тохиргооны утгуудыг хууллаа.");
+      });
 
-    $("copyHtmlBtn").onclick = async () => {
-      if (!state.generatedHtml) {
-        state.generatedHtml = generateTargetHtml();
-        $("outputPreview").textContent = state.generatedHtml;
-      }
-      await navigator.clipboard.writeText(state.generatedHtml);
-      setStatus("HTML кодыг санах ойд хууллаа.");
-    };
+      ["appTitle", "pkgId", "artifactName"].forEach((id) => {
+        byId(id).addEventListener("input", updateYmlPreview);
+      });
 
-    $("copyYmlBtn").onclick = async () => {
-      await navigator.clipboard.writeText($("ymlPreview").textContent);
-      setStatus("main.yml тохиргооны утгуудыг хууллаа.");
-    };
-
-    ["appTitle", "pkgId", "artifactName", "appMode"].forEach((id) => {
-      $(id).addEventListener("input", updateYmlPreview);
-      $(id).addEventListener("change", updateYmlPreview);
-    });
-
-    updateStats();
+      updateStats();
+    })();
   </script>
 </body>
 </html>
