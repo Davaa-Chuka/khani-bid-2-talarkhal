@@ -3,1777 +3,567 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Хүслийн самбар</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-          },
-          colors: {
-            emeraldDeep: '#061a17',
-            emeraldCard: '#0a2621',
-            emeraldElevated: '#0f332c',
-            goldAccent: '#d9b36c',
-            goldSoft: '#f2d9a0',
-          },
-        },
-      },
-    };
-  </script>
+  <title>Код → HTML Апп Бүтээгч</title>
   <style>
     :root {
-      --bg-deep: #051613;
-      --bg-card: #09231e;
-      --bg-elevated: #0e3029;
-      --border-gold: rgba(217, 179, 108, 0.28);
-      --gold: #d9b36c;
-      --gold-light: #f3dca8;
-      --text-main: #eef7f4;
-      --text-muted: #9ebcb4;
+      --bg: #0f172a;
+      --panel: #1e293b;
+      --panel-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --border: #334155;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      background-color: var(--bg-deep);
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.11), transparent 42%),
-        radial-gradient(circle at 85% 0%, rgba(217, 179, 108, 0.12), transparent 38%),
-        linear-gradient(180deg, #051613 0%, #071e1a 55%, #041210 100%);
-      color: var(--text-main);
-      min-height: 100vh;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
     }
-
-    .font-serif-display {
-      font-family: 'Cormorant Garamond', Georgia, serif;
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
-
-    /* Editorial Manifestation Card matching screenshot aesthetic */
-    .manifestation-card {
-      background: linear-gradient(165deg, #0b2b25 0%, #071e1a 60%, #051613 100%);
-      border: 1px solid rgba(217, 179, 108, 0.34);
-      box-shadow:
-        0 24px 60px rgba(0, 0, 0, 0.55),
-        inset 0 1px 0 rgba(243, 220, 168, 0.18);
+    header h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--accent);
     }
-
-    .gold-pill-btn {
-      background: rgba(12, 42, 36, 0.85);
-      border: 1px solid rgba(217, 179, 108, 0.35);
-      color: #f3dca8;
-      transition: all 0.2s ease;
+    header p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
     }
-
-    .gold-pill-btn:hover {
-      background: rgba(217, 179, 108, 0.18);
-      border-color: rgba(243, 220, 168, 0.65);
-      transform: translateY(-1px);
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      gap: 16px;
     }
-
-    .gold-solid-btn {
-      background: linear-gradient(135deg, #e0bd79 0%, #c49a4c 100%);
-      color: #061815;
-      font-weight: 600;
-      transition: all 0.2s ease;
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
     }
-
-    .gold-solid-btn:hover {
-      filter: brightness(1.06);
-      transform: translateY(-1px);
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      color: #e2e8f0;
     }
-
-    /* Swipeable gallery strip */
-    .swipe-track {
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
     }
-
-    .swipe-track::-webkit-scrollbar {
-      display: none;
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 4px;
     }
-
-    .swipe-slide {
-      flex: 0 0 100%;
+    input, textarea, select {
       width: 100%;
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
     }
-
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
+    textarea {
+      min-height: 240px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.82rem;
+      resize: vertical;
     }
-    ::-webkit-scrollbar-track {
-      background: #061815;
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #17433a;
-      border-radius: 9999px;
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #225c50;
+    button:hover { opacity: 0.9; }
+    .btn-primary { background: var(--accent); color: #082f49; }
+    .btn-success { background: var(--accent-2); color: #052e16; }
+    .btn-warn { background: var(--warn); color: #451a03; }
+    .btn-ghost { background: #334155; color: var(--text); }
+    .file-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .chip {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chip button {
+      padding: 2px 6px;
+      font-size: 0.72rem;
+      background: #475569;
+      color: #fff;
+      border-radius: 999px;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .stats strong { color: var(--text); }
+    pre {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      overflow-x: auto;
+      font-size: 0.8rem;
+      max-height: 420px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--accent-2);
+      min-height: 20px;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-amber-400/30 selection:text-amber-100">
-  <!-- Toast / Status Notification Banner -->
-  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl border border-amber-300/40 bg-[#0b2b25]/95 px-4 py-3 text-sm text-amber-100 shadow-2xl backdrop-blur-md">
-    <div class="flex items-center gap-2.5">
-      <span class="inline-block h-2.5 w-2.5 rounded-full bg-amber-300"></span>
-      <span id="toastMessage">Амжилттай хадгалагдлаа.</span>
-    </div>
-  </div>
-
-  <!-- Top Navigation Header -->
-  <header class="sticky top-0 z-30 border-b border-emerald-900/70 bg-[#051613]/90 backdrop-blur-md">
-    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6">
-      <div class="flex items-center gap-3">
-        <div class="flex h-10 w-10 items-center justify-center rounded-2xl border border-amber-300/35 bg-[#0c2d27] text-amber-300 shadow-inner">
-          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.2 6.6L21 12l-6.8 2.4L12 21l-2.2-6.6L3 12l6.8-2.4L12 3z" />
-          </svg>
-        </div>
-        <div>
-          <h1 class="font-serif-display text-2xl font-bold tracking-wide text-amber-100 sm:text-3xl leading-none">
-            Хүслийн самбар
-          </h1>
-          <p class="mt-0.5 text-xs text-emerald-200/70">
-            Тунхаг • Хязгааргүй хүсэл &amp; зураг • 16 бүрэн хичээл • Хайлт &amp; судалгаа
-          </p>
-        </div>
-      </div>
-
-      <!-- Primary Section Switcher -->
-      <nav aria-label="Үндсэн хэсгүүд" class="flex items-center gap-1.5 rounded-2xl border border-emerald-800/70 bg-[#08211c] p-1">
-        <button type="button" data-nav="all" class="nav-tab rounded-xl px-3 py-1.5 text-xs font-medium text-emerald-100 transition sm:text-sm">
-          Бүгд
-        </button>
-        <button type="button" data-nav="board" class="nav-tab rounded-xl px-3 py-1.5 text-xs font-medium text-emerald-100 transition sm:text-sm">
-          Хүслийн самбар
-        </button>
-        <button type="button" data-nav="lessons" class="nav-tab rounded-xl px-3 py-1.5 text-xs font-medium text-emerald-100 transition sm:text-sm">
-          16 Хичээл
-        </button>
-      </nav>
-
-      <!-- Quick Actions: Add Wish & Backup -->
-      <div class="flex items-center gap-2">
-        <button type="button" id="openAddWishBtn" class="gold-solid-btn flex items-center gap-1.5 rounded-2xl px-3.5 py-2 text-xs sm:text-sm">
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-          </svg>
-          <span>Хүсэл нэмэх</span>
-        </button>
-        <button type="button" id="openBackupModalBtn" class="gold-pill-btn rounded-2xl px-3 py-2 text-xs sm:text-sm" title="JSON нөөцлөх ба сэргээх">
-          Нөөц / JSON
-        </button>
-      </div>
-    </div>
+<body>
+  <header>
+    <h1>Код → Нэгдсэн HTML Апп Бүтээгч</h1>
+    <p>Олон файл/код оруулаад цэгцэлж, бэлэн single-file HTML апп болон main.yml тохиргоо үүсгэнэ</p>
   </header>
 
-  <main class="mx-auto max-w-7xl space-y-10 px-4 py-7 sm:px-6 lg:py-9">
-    <!-- ===================================================================== -->
-    <!-- 1. ТУНХАГ ХЭСЭГ (MANIFESTATION DECLARATION SECTION)                  -->
-    <!-- ===================================================================== -->
-    <section id="sectionDeclaration" class="mx-auto max-w-2xl">
-      <div class="manifestation-card relative overflow-hidden rounded-[2rem] p-6 sm:p-9">
-        <!-- Decorative quote mark watermark -->
-        <div class="pointer-events-none select-none font-serif-display absolute right-5 top-2 text-[7rem] leading-none text-amber-300/10">
-          ”
+  <div class="container">
+    <div class="card">
+      <h2>1. Аппын үндсэн мэдээлэл</h2>
+      <div class="grid-2">
+        <div>
+          <label for="appTitle">Аппын нэр</label>
+          <input id="appTitle" value="Trader Broker HTML App" />
         </div>
-
-        <div class="relative z-10 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2">
-            <span class="inline-flex h-7 w-7 items-center justify-center rounded-full border border-amber-300/40 bg-amber-300/10 text-amber-300">
-              <svg class="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" />
-              </svg>
-            </span>
-            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-amber-300/90">
-              ТАЛАРХЛЫН ТУНХАГ (MANIFESTATION)
-            </span>
-          </div>
-
-          <div class="flex items-center gap-2">
-            <button type="button" id="copyDeclarationBtn" class="gold-pill-btn flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium">
-              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-              </svg>
-              <span>Хуулах</span>
-            </button>
-            <button type="button" id="editDeclarationBtn" class="gold-pill-btn flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium">
-              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-              </svg>
-              <span>Засах</span>
-            </button>
-          </div>
+        <div>
+          <label for="pkgId">Package ID (давхцахгүй байх)</label>
+          <input id="pkgId" value="com.custom.traderbroker" />
         </div>
-
-        <h2 class="relative z-10 mt-5 font-serif-display text-3xl font-bold leading-tight text-amber-100 sm:text-4xl">
-          Хүслийн Самбар: Биелсэн Ялалтууд ба Шинэ Эхлэл
-        </h2>
-
-        <!-- View Mode -->
-        <div id="declarationViewBox" class="relative z-10 mt-4">
-          <blockquote id="declarationTextDisplay" class="font-serif-display text-xl italic leading-relaxed text-emerald-50/95 sm:text-2xl whitespace-pre-line"></blockquote>
+        <div>
+          <label for="artifactName">Artifact нэр</label>
+          <input id="artifactName" value="trader-broker-app" />
         </div>
-
-        <!-- Edit Mode -->
-        <div id="declarationEditBox" class="relative z-10 mt-4 hidden space-y-3">
-          <textarea id="declarationTextarea" rows="7" class="w-full rounded-2xl border border-amber-300/40 bg-[#051815]/90 p-3.5 text-sm leading-relaxed text-emerald-50 placeholder-emerald-300/40 focus:border-amber-300 focus:outline-none"></textarea>
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <button type="button" id="resetDeclarationBtn" class="rounded-xl border border-emerald-700/70 bg-emerald-950/60 px-3 py-1.5 text-xs text-emerald-200/80 hover:border-amber-300/40 hover:text-amber-200 transition">
-              Анхны тунхаг сэргээх
-            </button>
-            <div class="flex items-center gap-2">
-              <button type="button" id="cancelDeclarationBtn" class="rounded-xl border border-emerald-700/70 px-3.5 py-1.5 text-xs text-emerald-200 hover:bg-emerald-900/40 transition">
-                Болих
-              </button>
-              <button type="button" id="saveDeclarationBtn" class="gold-solid-btn rounded-xl px-4 py-1.5 text-xs">
-                Хадгалах
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 2. ХАЙЛТ, ШҮҮЛТҮҮР БА ГАДААД СУДАЛГАА (SEARCH, FILTER & RESEARCH)    -->
-    <!-- ===================================================================== -->
-    <section id="sectionSearch" class="rounded-3xl border border-amber-300/20 bg-[#08211c]/90 p-5 shadow-xl sm:p-6">
-      <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <div class="relative flex-1">
-          <svg class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-amber-300/80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.4a7.25 7.25 0 11-14.5 0 7.25 7.25 0 0114.5 0z" />
-          </svg>
-          <input id="globalSearchInput" type="search" placeholder="Хүсэл, мэдрэмж, түлхүүр үг эсвэл 16 хичээлээс хайх..." class="w-full rounded-2xl border border-emerald-700/70 bg-[#051815] py-3 pl-11 pr-10 text-sm text-emerald-50 placeholder-emerald-200/45 focus:border-amber-300/70 focus:outline-none" />
-          <button type="button" id="clearSearchBtn" title="Хайлт цэвэрлэх" class="hidden absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1 text-emerald-300/70 hover:bg-emerald-900/50 hover:text-amber-200">
-            ✕
-          </button>
-        </div>
-
-        <!-- Direct External Research Launchpad -->
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-xs font-medium text-amber-200/80">Шууд судалгаа:</span>
-          <button type="button" id="searchGoogleBtn" class="gold-pill-btn flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-medium">
-            <span>Google хайлт</span>
-            <span>↗</span>
-          </button>
-          <button type="button" id="searchYoutubeBtn" class="gold-pill-btn flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-medium">
-            <span>YouTube хайлт</span>
-            <span>▶</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Category & Status Filters -->
-      <div class="mt-4 flex flex-col gap-3 border-t border-emerald-800/60 pt-4 md:flex-row md:items-center md:justify-between">
-        <div id="categoryFilterChips" class="flex flex-wrap items-center gap-1.5">
-          <!-- Populated dynamically -->
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <select id="wishStatusFilter" class="rounded-xl border border-emerald-700/70 bg-[#051815] px-3 py-1.5 text-xs text-emerald-100 focus:border-amber-300/70 focus:outline-none">
-            <option value="all">Бүх хүсэл (Төлөв)</option>
-            <option value="active">Биелж буй / Идэвхтэй</option>
-            <option value="completed">Биелсэн хүслүүд</option>
+        <div>
+          <label for="appMode">Үүсгэх HTML аппын төрөл</label>
+          <select id="appMode">
+            <option value="explorer">Код Судлагч + Нэгтгэсэн Апп (Функц/Логик харагчтай)</option>
+            <option value="bundle">Цэвэр Багцлагдсан HTML (Бүх код нэг файлд)</option>
           </select>
-
-          <select id="lessonStatusFilter" class="rounded-xl border border-emerald-700/70 bg-[#051815] px-3 py-1.5 text-xs text-emerald-100 focus:border-amber-300/70 focus:outline-none">
-            <option value="all">Бүх 16 хичээл</option>
-            <option value="unread">Уншаагүй хичээл</option>
-            <option value="read">Уншсан хичээл</option>
-          </select>
-
-          <button type="button" id="resetFiltersBtn" class="rounded-xl border border-emerald-700/60 px-3 py-1.5 text-xs text-emerald-200/80 hover:border-amber-300/50 hover:text-amber-200 transition">
-            Шүүлтүүр цэвэрлэх
-          </button>
         </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 3. ХҮСЛИЙН САМБАР (WISHES GRID + 1–3 SWIPEABLE IMAGES PER WISH)     -->
-    <!-- ===================================================================== -->
-    <section id="sectionWishes" class="space-y-5">
-      <div class="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-amber-300/85">МИНИЙ МӨРӨӨДӨЛ &amp; ЗОРИЛГО</p>
-          <h2 class="font-serif-display mt-1 text-3xl font-bold text-amber-100 sm:text-4xl">
-            Хүслийн самбар
-          </h2>
-        </div>
-        <div class="flex items-center gap-3 text-xs text-emerald-200/75">
-          <span id="wishStatsCounter">0 хүсэл</span>
-          <span>•</span>
-          <button type="button" id="inlineAddWishBtn" class="text-amber-300 underline underline-offset-4 hover:text-amber-200">
-            + Шинэ хүсэл нэмэх
-          </button>
-        </div>
-      </div>
-
-      <div id="wishesGrid" class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-        <!-- Populated dynamically -->
-      </div>
-
-      <div id="emptyWishesState" class="hidden rounded-3xl border border-dashed border-emerald-700/70 bg-[#08211c]/60 p-10 text-center">
-        <p class="font-serif-display text-2xl font-bold text-amber-100">Тохирох хүсэл олдсонгүй</p>
-        <p class="mx-auto mt-1.5 max-w-md text-sm text-emerald-200/70">
-          Хайлтын үгээ өөрчилж, шинэ хүсэл нэмэх эсвэл дээрх Google / YouTube товчоор санаа хайж судлаарай.
-        </p>
-        <button type="button" id="emptyStateAddBtn" class="gold-solid-btn mt-4 rounded-2xl px-4 py-2 text-sm">
-          + Анхны хүслээ бичих
-        </button>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- 4. 16 БҮРЭН ХИЧЭЭЛ (16 COMPLETE LESSONS ON WISHES & FREQUENCY)      -->
-    <!-- ===================================================================== -->
-    <section id="sectionLessons" class="space-y-5 pt-2">
-      <div class="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-amber-300/85">
-            ХҮСЭЛ БИЧЭХ • ХУРДАН БИЕЛҮҮЛЭХ • ДАВТАМЖ &amp; МЭДРЭМЖ
-          </p>
-          <h2 class="font-serif-display mt-1 text-3xl font-bold text-amber-100 sm:text-4xl">
-            16 Бүрэн Хичээл
-          </h2>
-          <p class="mt-1 max-w-3xl text-sm text-emerald-200/75">
-            Хүслийн самбарт хүслээ хэрхэн зөв найруулж бичих, хурдан биелүүлэх болон дотоод давтамж, сэтгэл хөдлөл, мэдрэмжээ өдөр бүр эерэг өндөр байлгах 16 гүнзгий дасгал-хичээл.
-          </p>
-        </div>
-        <div class="rounded-2xl border border-amber-300/30 bg-[#09231e] px-4 py-2 text-right">
-          <div class="text-xs text-emerald-200/70">Уншсан хичээл</div>
-          <div id="lessonsProgressText" class="text-base font-bold text-amber-300">0 / 16</div>
-        </div>
-      </div>
-
-      <div id="lessonsGrid" class="grid grid-cols-1 gap-5 md:grid-cols-2">
-        <!-- Populated dynamically -->
-      </div>
-    </section>
-  </main>
-
-  <footer class="mt-16 border-t border-emerald-900/70 bg-[#041310] py-6 text-center text-xs text-emerald-200/60">
-    <div class="mx-auto max-w-7xl px-4">
-      «Хүслийн самбар» — Таны тунхаг, хүслүүд, зураг болон 16 хичээлийн тэмдэглэл төхөөрөмжийн санах ойд автоматаар хадгалагдана.
-    </div>
-  </footer>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL: ADD / EDIT WISH (WITH 1–3 IMAGES)                              -->
-  <!-- ===================================================================== -->
-  <div id="wishModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-xs">
-    <div class="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-3xl border border-amber-300/35 bg-[#09231e] p-6 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-emerald-800/70 pb-3.5">
-        <h3 id="wishModalTitle" class="font-serif-display text-2xl font-bold text-amber-100">Шинэ хүсэл нэмэх</h3>
-        <button type="button" id="closeWishModalBtn" class="rounded-xl p-1.5 text-emerald-200/70 hover:bg-emerald-900/50 hover:text-amber-200">
-          ✕
-        </button>
-      </div>
-
-      <form id="wishForm" class="mt-4 space-y-4">
-        <input type="hidden" id="wishEditId" />
-
-        <div>
-          <label for="wishTitleInput" class="mb-1 block text-xs font-medium text-amber-200/90">Хүслийн гарчиг *</label>
-          <input id="wishTitleInput" type="text" required placeholder="Жишээ нь: Өр төлбөрөө бүрэн хааж, санхүүгийн амар амгаланд хүрэх" class="w-full rounded-2xl border border-emerald-700/80 bg-[#051815] px-3.5 py-2.5 text-sm text-emerald-50 placeholder-emerald-200/35 focus:border-amber-300 focus:outline-none" />
-        </div>
-
-        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
-            <label for="wishCategoryInput" class="mb-1 block text-xs font-medium text-amber-200/90">Ангилал</label>
-            <select id="wishCategoryInput" class="w-full rounded-2xl border border-emerald-700/80 bg-[#051815] px-3.5 py-2.5 text-sm text-emerald-50 focus:border-amber-300 focus:outline-none">
-              <option value="Санхүү &amp; Элбэг дэлбэг">Санхүү &amp; Элбэг дэлбэг</option>
-              <option value="Гэр бүл &amp; Хайр">Гэр бүл &amp; Хайр</option>
-              <option value="Эрүүл мэнд &amp; Эрч хүч">Эрүүл мэнд &amp; Эрч хүч</option>
-              <option value="Ажил &amp; Бүтээл">Ажил &amp; Бүтээл</option>
-              <option value="Аялал &amp; Орчин">Аялал &amp; Орчин</option>
-              <option value="Дотоод амар амгалан">Дотоод амар амгалан</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="wishTimelineInput" class="mb-1 block text-xs font-medium text-amber-200/90">Хугацаа / Төлөв</label>
-            <input id="wishTimelineInput" type="text" placeholder="Жишээ нь: 2026 оны 12-р сар" class="w-full rounded-2xl border border-emerald-700/80 bg-[#051815] px-3.5 py-2.5 text-sm text-emerald-50 placeholder-emerald-200/35 focus:border-amber-300 focus:outline-none" />
-          </div>
-        </div>
-
-        <div>
-          <label for="wishFeelingInput" class="mb-1 block text-xs font-medium text-amber-200/90">Биелсэн үеийн мэдрэмж ба тэмдэглэл</label>
-          <textarea id="wishFeelingInput" rows="3" placeholder="Хүсэл биелэхэд ямар мэдрэмж төрж байна? Ямар бодит алхам хийх вэ?" class="w-full rounded-2xl border border-emerald-700/80 bg-[#051815] px-3.5 py-2.5 text-sm text-emerald-50 placeholder-emerald-200/35 focus:border-amber-300 focus:outline-none"></textarea>
-        </div>
-
-        <!-- 1–3 Images Uploader -->
-        <div class="rounded-2xl border border-emerald-800/80 bg-[#061b17] p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <label for="wishImagesInput" class="text-xs font-semibold text-amber-200">
-              Хүслийн зураг (1–3 зураг)
-            </label>
-            <span id="wishImageCountBadge" class="text-xs text-emerald-200/75">0 / 3 зураг</span>
-          </div>
-
-          <input id="wishImagesInput" type="file" accept="image/*" multiple class="block w-full text-xs text-emerald-200/80 file:mr-3 file:rounded-xl file:border-0 file:bg-amber-300/20 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-amber-200 hover:file:bg-amber-300/30" />
-
-          <div id="wishFormImagePreviews" class="grid grid-cols-3 gap-2.5">
-            <!-- Dynamic 1–3 image thumbnails with remove button -->
-          </div>
-          <p class="text-[11px] text-emerald-200/60">
-            Хүсэл бүрд хамгийн ихдээ 3 зураг оруулж, самбар дээр хажуу тийш шударч (swipe) харах боломжтой.
-          </p>
-        </div>
-
-        <div class="flex items-center justify-between pt-2">
-          <label class="flex items-center gap-2 text-xs text-emerald-100">
-            <input id="wishCompletedInput" type="checkbox" class="h-4 w-4 rounded accent-amber-400" />
-            <span>Биелсэн хүсэл гэж тэмдэглэх</span>
-          </label>
-
-          <div class="flex items-center gap-2">
-            <button type="button" id="cancelWishModalBtn" class="rounded-2xl border border-emerald-700/70 px-4 py-2 text-xs text-emerald-200 hover:bg-emerald-900/40">
-              Болих
-            </button>
-            <button type="submit" class="gold-solid-btn rounded-2xl px-5 py-2 text-xs sm:text-sm">
-              Хадгалах
-            </button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL: LESSON READER (FULL 16 LESSONS)                                -->
-  <!-- ===================================================================== -->
-  <div id="lessonModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-xs">
-    <div class="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-amber-300/40 bg-[#09231e] p-6 sm:p-7 shadow-2xl">
-      <div class="flex items-start justify-between gap-4 border-b border-emerald-800/70 pb-4">
-        <div>
-          <span id="lessonModalBadge" class="inline-block rounded-full border border-amber-300/35 bg-amber-300/10 px-3 py-0.5 text-xs font-semibold text-amber-200">
-            Хичээл #1
-          </span>
-          <h3 id="lessonModalTitle" class="font-serif-display mt-2 text-2xl sm:text-3xl font-bold text-amber-100"></h3>
-        </div>
-        <button type="button" id="closeLessonModalBtn" class="rounded-xl p-1.5 text-emerald-200/70 hover:bg-emerald-900/50 hover:text-amber-200">
-          ✕
-        </button>
-      </div>
-
-      <div id="lessonModalBody" class="mt-5 space-y-4 text-sm leading-relaxed text-emerald-50/95 whitespace-pre-line"></div>
-
-      <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-emerald-800/70 pt-4">
-        <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="lessonModalGoogleBtn" class="gold-pill-btn rounded-xl px-3.5 py-2 text-xs font-medium">
-            Google-ээс дэлгэрүүлэх ↗
-          </button>
-          <button type="button" id="lessonModalYoutubeBtn" class="gold-pill-btn rounded-xl px-3.5 py-2 text-xs font-medium">
-            YouTube-ээс судлах ▶
-          </button>
-        </div>
-
-        <button type="button" id="lessonModalToggleReadBtn" class="gold-solid-btn rounded-xl px-4 py-2 text-xs sm:text-sm">
-          Хичээл уншсан
-        </button>
       </div>
     </div>
-  </div>
 
-  <!-- ===================================================================== -->
-  <!-- MODAL: JSON BACKUP & RESTORE                                          -->
-  <!-- ===================================================================== -->
-  <div id="backupModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-xs">
-    <div class="w-full max-w-md rounded-3xl border border-amber-300/35 bg-[#09231e] p-6 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between border-b border-emerald-800/70 pb-3">
-        <h3 class="font-serif-display text-2xl font-bold text-amber-100">Өгөгдөл нөөцлөх &amp; сэргээх</h3>
-        <button type="button" id="closeBackupModalBtn" class="rounded-xl p-1.5 text-emerald-200/70 hover:bg-emerald-900/50 hover:text-amber-200">
-          ✕
-        </button>
+    <div class="card">
+      <h2>2. Код / Файлууд оруулах (Хэчнээн ч их байсан болно)</h2>
+      <div class="grid-2">
+        <div>
+          <label for="fileName">Файлын нэр (жишээ: ticket.py, risk.py)</label>
+          <input id="fileName" placeholder="жишээ: ticket.py" />
+        </div>
+        <div>
+          <label for="fileInput">.py, .json, .txt, .html файл шууд сонгох</label>
+          <input id="fileInput" type="file" multiple accept=".py,.json,.txt,.html,.js,.css,.md,.yml,.yaml" />
+        </div>
       </div>
 
-      <p class="text-xs leading-relaxed text-emerald-200/80">
-        Тунхаг үг, бүх хүсэл, зураг болон 16 хичээлийн уншсан тэмдэглэлийг JSON файл болгон хадгалж авч, өөр төхөөрөмж эсвэл цаг хугацаанд буцаан сэргээх боломжтой.
-      </p>
-
-      <div class="flex flex-col gap-2.5">
-        <button type="button" id="exportJsonBtn" class="gold-solid-btn w-full rounded-2xl py-2.5 text-sm">
-          JSON файл татаж нөөцлөх
-        </button>
-
-        <label class="gold-pill-btn flex w-full cursor-pointer items-center justify-center rounded-2xl py-2.5 text-sm font-medium">
-          <span>JSON файлаас сэргээх</span>
-          <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
-        </label>
-
-        <button type="button" id="restoreStarterBtn" class="mt-1 rounded-xl border border-rose-400/30 bg-rose-950/30 py-2 text-xs text-rose-200 hover:bg-rose-900/40 transition">
-          Анхны жишээ өгөгдөл сэргээх
-        </button>
+      <div style="margin-top: 12px;">
+        <label for="codeEditor">Код эсвэл олон файлын кодыг хуулж оруулна уу (жишээ нь === file1.py === гэж зааглаж болно)</label>
+        <textarea id="codeEditor" placeholder="Энд кодоо хуулж тавина уу..."></textarea>
       </div>
+
+      <div class="btn-row">
+        <button class="btn-primary" id="addFileBtn">Файлыг жагсаалтад нэмэх</button>
+        <button class="btn-warn" id="splitPasteBtn">Нэг том текстээс файлуудыг автоматаар салгах</button>
+        <button class="btn-ghost" id="clearEditorBtn">Талбар цэвэрлэх</button>
+      </div>
+
+      <div class="stats" id="statsBar">
+        <span>Нийт файл: <strong id="statFiles">0</strong></span>
+        <span>Нийт мөр: <strong id="statLines">0</strong></span>
+        <span>Нийт тэмдэгт: <strong id="statChars">0</strong></span>
+      </div>
+
+      <div class="file-list" id="fileChips"></div>
+      <div class="status-msg" id="statusMsg"></div>
+    </div>
+
+    <div class="card">
+      <h2>3. HTML Апп Бэлдэх & Татах</h2>
+      <div class="btn-row">
+        <button class="btn-success" id="buildHtmlBtn">Бүрэн HTML Апп Үүсгэх</button>
+        <button class="btn-primary" id="downloadHtmlBtn">index.html Татах</button>
+        <button class="btn-ghost" id="copyHtmlBtn">HTML Код Хуулах</button>
+        <button class="btn-ghost" id="copyYmlBtn">main.yml Тохиргоо Хуулах</button>
+      </div>
+
+      <label style="margin-top: 14px;" for="outputPreview">Үүссэн HTML Аппын Код:</label>
+      <pre id="outputPreview">// Энд бэлэн HTML код гарч ирнэ...</pre>
+
+      <label style="margin-top: 14px;" for="ymlPreview">Тохируулсан main.yml хэсэг:</label>
+      <pre id="ymlPreview"></pre>
     </div>
   </div>
 
   <script>
-    (function () {
-      'use strict';
-
-      const STORAGE_KEYS = {
-        declaration: 'husliin_sambar_declaration_v1',
-        wishes: 'husliin_sambar_wishes_v1',
-        readLessons: 'husliin_sambar_read_lessons_v1',
-      };
-
-      const DEFAULT_DECLARATION =
-        '«Би өөрийн хөдөлмөр, зөв шийдвэр, дотоод мэдрэмжээрээ санхүүгийн эрх чөлөөний шинэ шатанд гарлаа. Хань Эвшинхоролдоо хайр хүндлэлээ бодитоор зориулж, өр төлбөрөө бүрэн хаан, хамтын өмчтэй болж сэтгэл тэнүүн харьж явна. Явсны хэрэг гарлаа, би чадлаа! Баярлалаа, баярлалаа, баярлалаа!»';
-
-      const CATEGORIES = [
-        'Бүгд',
-        'Санхүү & Элбэг дэлбэг',
-        'Гэр бүл & Хайр',
-        'Эрүүл мэнд & Эрч хүч',
-        'Ажил & Бүтээл',
-        'Аялал & Орчин',
-        'Дотоод амар амгалан',
-      ];
-
-      // Helper to create clean SVG data URI placeholder images when starter wishes are seeded
-      function makePlaceholderSvg(title, subtitle, c1, c2) {
-        const safeTitle = String(title).slice(0, 34);
-        const safeSub = String(subtitle).slice(0, 42);
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
-          <defs>
-            <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="${c1}"/>
-              <stop offset="100%" stop-color="${c2}"/>
-            </linearGradient>
-          </defs>
-          <rect width="800" height="500" fill="url(#g)"/>
-          <circle cx="670" cy="95" r="130" fill="#f3dca8" fill-opacity="0.08"/>
-          <circle cx="120" cy="430" r="160" fill="#34d399" fill-opacity="0.09"/>
-          <rect x="44" y="44" width="712" height="412" rx="28" fill="none" stroke="#f3dca8" stroke-opacity="0.32" stroke-width="2"/>
-          <text x="84" y="210" fill="#f3dca8" font-family="Georgia, serif" font-size="38" font-weight="bold">${escapeXml(safeTitle)}</text>
-          <text x="84" y="262" fill="#d1fae5" font-family="sans-serif" font-size="22" opacity="0.85">${escapeXml(safeSub)}</text>
-          <text x="84" y="406" fill="#d9b36c" font-family="sans-serif" font-size="16" letter-spacing="3">ХҮСЛИЙН САМБАР • ЗУРАГЛАЛ</text>
-        </svg>`;
-        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-      }
-
-      function escapeXml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&apos;');
-      }
-
-      function createStarterWishes() {
-        return [
-          {
-            id: 'wish-starter-1',
-            title: 'Өр төлбөрөө бүрэн хааж, санхүүгийн амар амгалан ба хамтын өмчид хүрэх',
-            category: 'Санхүү & Элбэг дэлбэг',
-            timeline: '2026 оны зорилго',
-            feeling: 'Хөнгөн, тайван, өөртөө итгэлтэй мэдрэмжтэйгээр гэр рүүгээ сэтгэл тэнүүн харьж байна.',
-            completed: false,
-            createdAt: Date.now() - 200000,
-            images: [
-              makePlaceholderSvg('Санхүүгийн Эрх Чөлөө', 'Өр төлбөргүй, цэгцтэй, өсөн нэмэгдэх нөөц', '#072a24', '#124e43'),
-              makePlaceholderSvg('Хамтын Өмч & Баталгаа', 'Гэр бүлийн ирээдүйн бат бөх суурь', '#0a2229', '#1b4952'),
-              makePlaceholderSvg('Сэтгэл Тэнүүн Харих Мөч', 'Талархал ба дотоод амар амгалан', '#1c2414', '#3b4a22'),
-            ],
-          },
-          {
-            id: 'wish-starter-2',
-            title: 'Ханьдаа хайр хүндлэл, халуун дулаан уур амьсгалыг өдөр бүр бодитоор зориулах',
-            category: 'Гэр бүл & Хайр',
-            timeline: 'Өдөр тутмын амьдрал',
-            feeling: 'Хамтдаа инээлдэж, бие биенээ ойлгож, халуун дулаан гэртээ амар тайван байх мэдрэмж.',
-            completed: false,
-            createdAt: Date.now() - 100000,
-            images: [
-              makePlaceholderSvg('Хайр ба Хүндлэл', 'Халуун дулаан гэр бүлийн уур амьсгал', '#092620', '#165446'),
-              makePlaceholderSvg('Хамтдаа Өнгөрүүлэх Цаг', 'Чин сэтгэлийн яриа ба талархал', '#18241d', '#2f4a3a'),
-            ],
-          },
-        ];
-      }
-
-      // 16 Rich Practical Lessons in Mongolian matching the inspiring coaching tone
-      const LESSONS_16 = [
-        {
-          id: 1,
-          tag: 'Хичээл 01 • Суурь ойлголт',
-          title: 'Хүслийн самбар гэж чухам юу вэ — Хүсэл хэрхэн бодит болдог вэ?',
-          summary: 'Хүслийн самбар бол зөвхөн гоё зураг эвлүүлэх хэрэгсэл бус, таны анхаарал, итгэл ба үйлдлийг нэг цэгт төвлөрүүлэх толь юм.',
-          content: `Хүслийн самбар нь таны дотоод ертөнцөд аль хэдийн тод болсон амьдралын дүр зургийг нүдэнд харагдахуйц, сэтгэлд мэдрэгдэхүйц хэлбэрт буулгах арга юм. Хүн өдөр бүр хэдэн мянган бодол боддог ч анхаарлаа хаана төвлөрүүлнэ, тэр зүйл нь томорч, боломжууд нүдэнд илүү тод харагдаж эхэлдэг.
-
-Хүслийн самбар таны өдөр тутмын шийдвэрт чимээгүй хэрнээ хүчтэй чиглүүлэг болдог. Та ямар орчинд амьдрахыг хүсэж байна, ямар харилцааг эрхэмлэж байна, санхүүгийн хувьд ямар түвшинд очихыг зорьж байна — эдгээрийг тодорхой харах тусам хэрэггүй зардал, дэмий маргаан, хойшлуулалт аяндаа багасна.
-
-Өдөр тутмын дасгал:
-• Самбараа өглөө босоод болон орой унтахын өмнө 2–3 минут тайван хар.
-• “Энэ бүхэн миний амьдралд зөв цагтаа, цэгцтэй бүрэлдэж байна” хэмээн дотроо хүлээн зөвшөөр.
-• Самбар харсны дараа ядаж нэг жижиг зүйлийг цэгцэлж эсвэл нэг бодит алхам хий.`
-        },
-        {
-          id: 2,
-          tag: 'Хичээл 02 • Хүсэл бичих урлаг',
-          title: 'Хүслээ хэрхэн зөв найруулж бичих вэ — Өнөөдөр биелсэн мэт хэллэг',
-          summary: 'Айдас, дутагдлын хэлээр биш, талархал, тодорхой байдал, одоо ба өнгөрсөн цагийн эерэг хэллэгээр хүслээ бичээрэй.',
-          content: `Хүсэл бичихдээ бид ихэнхдээ “Өртэй байхгүй байх юм сан”, “Ядуу биш байх юм сан” гэж бичдэг. Гэвч тархи ба сэтгэл зүй “байхгүй” гэдэг үгнээс илүү түүний дараах дүр зургийг илүү тод хүлээж авдаг. Тиймээс хүслээ үргэлж юунд хүрсэн, ямар болсон бэ гэдгээр нь бич.
-
-Зургийн тунхаг дээрх шиг: “өр төлбөрөө бүрэн хаан, хамтын өмчтэй болж сэтгэл тэнүүн харьж явна. Явсны хэрэг гарлаа, би чадлаа!” гэх мэт тодорхой, амьд, сэтгэл хөдлөлтэй өгүүлбэр нь хүслийг хийсвэр мөрөөдөл биш, бодит үйл явдал болгодог.
-
-Хүсэл бичих 4 дүрэм:
-1. Бодит ба тодорхой бай: Яг юу биелэхийг хүсэж байгаагаа бүрхэг бус тодорхой бич.
-2. Эерэг, гүйцэтгэгдсэн өнгө аяс хэрэглэ: “Би чадлаа”, “Бүрэн хаалаа”, “Хүрлээ” гэх мэт итгэлтэй хэллэг ашигла.
-3. Хэн нэгэнд зориулах хайр, үнэ цэнийг тусга: Амжилт тань хэнд, ямар сайн сайхныг авчрахыг бич.
-4. Талархлаар төгсгө: “Баярлалаа” хэмээн урьдчилан талархах нь хүлээн авах бэлэн байдлыг нээдэг.`
-        },
-        {
-          id: 3,
-          tag: 'Хичээл 03 • Хурдан биелүүлэх нууц',
-          title: 'Хүслээ хэрхэн хурдан биелүүлэх вэ — Тодорхой байдал ба хурд',
-          summary: 'Хүсэл удаашрах гол шалтгаан нь хоёрдмол бодол ба эргэлзээ юм. Шийдвэр тодорхой болоход хурд нэмэгддэг.',
-          content: `Хүсэл хурдан биелэхийн тулд таны дотоод зөрчил бага байх хэрэгтэй. Нэг талаас “Би санхүүгийн эрх чөлөөнд хүрнэ” гэж биччихээд нөгөө талаас “Надад аз дутдаг, бүтэх болов уу” гэж бодвол эрч хүч хоёр тийш тарж, үйлдэл саардаг.
-
-Хурдан биелүүлэхэд “Явсны хэрэг гарлаа, би чадлаа!” гэдэг шиг өөртөө өгөх эцсийн баталгаа маш чухал. Та аль хэдийн замд гарсан, зөв чиглэлд алхаж байна гэж өөрийгөө батлах үед шийдвэр гаргах хурд эрс өсдөг.
-
-Хурд нэмэх алхмууд:
-• Хоёрдмол зорилгуудыг цэгцэлж, хамгийн чухал 1–3 зорилгоо тэргүүнд тавь.
-• Өнөөдөр хийж болох хамгийн жижиг боловч бодит алхмыг (мөнгө шилжүүлэх, гэрээ хэлэлцэх, суралцах, уучлах/ярилцах) шууд хий.
-• Үр дүнг хэт түгшиж хүлээх биш, өнөөдрийн үйлдэлдээ бүрэн ор.`
-        },
-        {
-          id: 4,
-          tag: 'Хичээл 04 • Давтамж & Мэдрэмж',
-          title: 'Давтамж ба мэдрэмж гэж юу вэ — Сэтгэлийн өнгө амьдралыг хэрхэн татдаг вэ?',
-          summary: 'Таны мэдрэмж бол дотоод давтамж юм. Тайван, талархалтай, итгэлтэй мэдрэмж нь зөв боломж, зөв хүмүүсийг татдаг.',
-          content: `Бид зөвхөн үгээр бус, дотоод мэдрэмжээрээ орчинтойгоо харьцдаг. Бухимдал, түгшүүр, дутагдлын мэдрэмжтэй үед хүний харах өнцөг явцуурч, боломжуудыг анзаарахгүй өнгөрөөх нь элбэг. Харин талархал, урам зориг, амар амгалангийн мэдрэмжтэй үед сэтгэлгээ тэлж, зөв шийдвэрүүд амархан төрдөг.
-
-Давтамжаа өндөр байлгана гэдэг нь хэзээ ч уйтгарлахгүй гэсэн үг биш, харин сөрөг мэдрэмжид удаан гацахгүйгээр хурдан тэнцвэртээ эргэн орох чадвар юм.
-
-Мэдрэмжээ сорьж засах арга:
-• Яг одоо миний цээж, мөр, гэдэс орчимд ямар мэдрэмж байна вэ? (Чахарсан уу, эсвэл суларсан уу?)
-• Хэрэв түгшүүр байвал 3 удаа гүнзгий амьсгал авч, амьсгал гаргахдаа мөрөө сулла.
-• “Би одоо ямар мэдрэмжийг сонгох вэ?” гэж өөрөөсөө асуу.`
-        },
-        {
-          id: 5,
-          tag: 'Хичээл 05 • Өдөр тутмын дадал',
-          title: 'Өглөө ба оройн давтамжийг цэвэр ариун байлгах зан үйл',
-          summary: 'Өдрийг хэрхэн эхлүүлж, хэрхэн төгсгөх нь таны дотоод давтамжийн суурийг тодорхойлдог.',
-          content: `Өглөөний эхний 15 минут болон оройн унтахын өмнөх 15 минут таны далд ухамсарт хамгийн гүн нөлөөлдөг. Утас нээж гаднын бухимдал, хэн нэгний амжилт эсвэл асуудлыг эхэлж уншихын оронд өөрийн тунхаг ба талархлаар өдрөө эхлүүлбэл таны өдрийн өнгө огт өөр байна.
-
-Орой харихдаа ч мөн адил: өдрийн ядаргаа, бэрхшээлийг гэртээ чирч орохын оронд босгон дээр эсвэл замдаа дотоод тэнцвэрээ сэргээж, сэтгэл тэнүүн орох дадал суулгаарай.
-
-Өглөө-оройн хэмнэл:
-• Өглөө: Тунхгаа унш → 3 талархал бод → Өнөөдрийн гол алхмаа тодорхойл.
-• Орой: Өнөөдөр бүтсэн зүйлээ олж хар → “Би чадлаа” гэж өөрийгөө магт → Тайван амралтад шилж.`
-        },
-        {
-          id: 6,
-          tag: 'Хичээл 06 • Хөдөлмөр & Зөв шийдвэр',
-          title: 'Хөдөлмөр ба зөв шийдвэр — Биелэлтийн хоёр тулгуур',
-          summary: 'Зөвхөн хүлээх бус, зөв шийдвэр гаргаж, тууштай хөдөлмөрлөхөд хүсэл бодит үр дүн болон хувирдаг.',
-          content: `Тунхаг дээр “өөрийн хөдөлмөр, зөв шийдвэр, дотоод мэдрэмжээрээ” хэмээн тод заасан байдаг. Энэ гурван зүйл хоорондоо салшгүй холбоотой. Хөдөлмөрлөхгүйгээр зөвхөн хүлээвэл цаг алдана; зөв шийдвэргүйгээр зүгээр л их ажиллавал ядарна; дотоод мэдрэмжгүйгээр зүтгэвэл сэтгэл ханахгүй.
-
-Зөв шийдвэр гэдэг нь заримдаа том өөрчлөлт байдаг бол заримдаа “Энэ зардал хэрэггүй”, “Энэ хүнтэй тайван ярилцъя”, “Энэ ажлыг өнөөдөр дуусгая” гэх жижиг бөгөөд оновчтой сонголт байдаг.
-
-Шийдвэр гаргах шүүлтүүр:
-• Энэ сонголт намайг зорилгод минь ойртуулж байна уу?
-• Энэ сонголт миний хайр хүндлэл, нэр хүнд, амар амгаланд нийцэж байна уу?
-• 6 сарын дараа би энэ шийдвэртээ талархах уу?`
-        },
-        {
-          id: 7,
-          tag: 'Хичээл 07 • Гэр бүл & Хайр',
-          title: 'Хайр хүндлэлийг бодитоор зориулах нь — Харилцааны элбэг дэлбэг байдал',
-          summary: 'Хайр хүндлэл нь зөвхөн бодолдоо тээх зүйл биш, үг, үйлдэл, анхаарал, халамжаар бодитоор мэдрүүлэх зүйл юм.',
-          content: `Ханьдаа, гэр бүлдээ хайр хүндлэлээ бодитоор зориулна гэдэг нь анхаарал төвлөрүүлж сонсох, хүнд хэцүү үед түшиг болох, жижиг зүйл дээр ч урамшуулах, гэр орны уур амьсгалыг зөөлөн дулаан байлгахыг хэлнэ.
-
-Хайр хүндлэлийг зориулах үед хүний дотоод давтамж өөрөө өсдөг. Учир нь хайр, хүндлэл түгээх нь хүнийг жижигрүүлдэггүй, харин ч дотоод баялаг, эрхэмсэг чанарыг нэмэгдүүлдэг.
-
-Бодит үйлдлийн санаа:
-• Утсаа түр хол тавиад ханийнхаа яриаг бүтэн анхаарлаар сонс.
-• Талархлын үгийг илэн далангүй, чин сэтгэлээсээ хэл.
-• Гэртээ орохдоо инээмсэглэл, тайван харц, эелдэг үгээр угт.`
-        },
-        {
-          id: 8,
-          tag: 'Хичээл 08 • Санхүүгийн чөлөөлөлт',
-          title: 'Өр төлбөрөө хааж, сэтгэл тэнүүн болох сэтгэл зүйн алхам',
-          summary: 'Санхүүгийн дарамтыг хаах нь зөвхөн тооцооны асуудал биш, сэтгэлийн ачааг буулгаж эрх чөлөөг авчирдаг.',
-          content: `Өр төлбөр нь хүний сэтгэлд далд ачаа болж, зарим үед шийдвэр гаргахад саад болдог. Түүнийг хаах зорилгыг тодорхой тавьж, төлөвлөгөөтэйгөөр бага багаар ч хамаагүй урагшлуулах нь сэтгэл зүйд асар их хөнгөрөл өгдөг.
-
-Өр төлбөрөө хааж, хамтын өмчтэй болсон тэр мөчийг төсөөлөхдөө айдас дээр биш, “Би хариуцлагаа үүрч, сахилга баттайгаар даван гарлаа” гэх бахархал, тайвшрал дээр төвлөр.
-
-Санхүүгийн цэгцлэл:
-• Бүх өр, төлбөрийн дүнг нууж хаалгүй тодорхой бичиж хараа.
-• Сар бүрийн боломжит дүнг тогтоож, нэг ч болтугай алхмыг тасралтгүй хий.
-• Үлдэгдэл багасах бүрд өөртөө талархаж, урам ав.`
-        },
-        {
-          id: 9,
-          tag: 'Хичээл 09 • Талархлын хүч',
-          title: '“Баярлалаа, баярлалаа, баярлалаа!” — Гурвалсан талархлын давтамж',
-          summary: 'Талархлыг гүнзгий, давтамжтай мэдрэх нь дутагдлын бодлыг элбэг дэлбэг байдлын мэдрэмжээр сольдог.',
-          content: `Талархал бол байгаа зүйлийг үнэлэхээс гадна ирж буй сайн сайхныг угтан авах сэтгэлийн нээлттэй байдал юм. Тунхгийн төгсгөлд “Баярлалаа, баярлалаа, баярлалаа!” гэж гурав дахин давтан хэлэх нь зүгээр нэг үг биш, сэтгэлийн гүнээс урсах баярын долгион юм.
-
-Талархлыг толгойдоо бодох төдий бус, зүрхний орчимд дулаан мэдрэмж төрөхийг мэдэрч дадвал таны өдөр тутмын энерги илүү тогтвортой болно.
-
-Талархлын дасгал:
-• Өнөөдөр таны амьдралд саадгүй бүтсэн 3 энгийн зүйлийг нэрлэ.
-• Өөрийн хичээсэн зүтгэл, тэсвэр тэвчээртээ таларх.
-• Мэдрэмж унах үед “Баярлалаа” гэж дотроо зөөлөн давтан хэл.`
-        },
-        {
-          id: 10,
-          tag: 'Хичээл 10 • Эргэлзээг арилгах',
-          title: 'Эргэлзээ, айдас төрөх үед давтамжаа хэрхэн хурдан өргөх вэ?',
-          summary: 'Эргэлзээ төрөхөд өөрийгөө буруутгах биш, бодлыг зөөлөн чиглүүлж, бодит баримтад эргэн ирэх нь чухал.',
-          content: `Хүн зорилгодоо ойртох эсвэл шинэ шатанд гарахын өмнө заримдаа эргэлзээ, түгшүүр төрдөг. Энэ нь та буруу явж байна гэсэн дохио биш, харин хуучин хязгаарлагдмал хэв маяг өөрчлөгдөж буйн шинж байж болно.
-
-Эргэлзээ төрсөн үед өөртэйгөө ширүүн харьцахын оронд “Одоо яг юу бодит байна вэ? Би өнөөдөр юу хийж чадах вэ?” гэж тайван асуу.
-
-Давтамж өргөх 3 алхам:
-1. Бодлыг шүүхгүйгээр ажигла: “Энэ зүгээр л нэг бодол байна.”
-2. Биеийн хурцадмал байдлыг сулла: Мөр, эрүү, алгаа сул тавь.
-3. Өөрийн амжилт, чадсан зүйлсийг сана: “Явсны хэрэг гарлаа, би чадлаа!”`
-        },
-        {
-          id: 11,
-          tag: 'Хичээл 11 • Зургийн хүч (1–3 зураг)',
-          title: 'Хүсэл бүрд 1–3 зураг сонгохын утга учир ба хажуу тийш шудрах дадал',
-          summary: 'Нэг хүслийг өөр өөр өнцгөөс харуулсан 1–3 зураг нь зорилгыг олон талаас нь тодорхой болгодог.',
-          content: `Нэг том хүсэл эсвэл зорилгыг зөвхөн нэг талаас бус, 1–3 зургаар илэрхийлэх нь таны төсөөллийг илүү баялаг, амьд болгодог. Жишээ нь: эхний зураг зорилгын үр дүнг, хоёр дахь зураг тэр үеийн уур амьсгалыг, гурав дахь зураг түүнийг дагалдах амар амгаланг харуулж болно.
-
-Энэ апп дээр хүсэл бүрийн зурагнуудыг хажуу тийш шударч (swipe) харахдаа зураг бүрийн цаана ямар мэдрэмж нуугдаж байгааг анзаараарай.
-
-Зурагтай ажиллах зөвлөгөө:
-• Хэт олон замбараагүй зураг цуглуулахгүйгээр хүсэл бүрд 1–3 тодорхой зураг сонго.
-• Зураг бүрийг харахдаа тэр орчинд орчихсон мэт мэдрэмжийг сэрээ.
-• Зорилго өөрчлөгдөхөд зургуудаа шинэчилж, самбараа үргэлж амьд байлга.`
-        },
-        {
-          id: 12,
-          tag: 'Хичээл 12 • Анхаарал ба төвлөрөл',
-          title: 'Анхаарлыг сарниулагчаас хамгаалж, гол зорилгод төвлөрөх нь',
-          summary: 'Анхаарал хаашаа чиглэнэ, энерги тийшээ урсана. Гол зүйлдээ анхаарлаа хадгалж сурах нь хурдны түлхүүр юм.',
-          content: `Бидний цаг ба анхаарлыг булаах зүйлс хаа сайгүй бий. Хов жив, шүүмжлэл, хэрэггүй мэдээлэл, бусдын амьдралыг өөрийнхтэйгөө харьцуулах зэрэг нь таны давтамжийг доош татдаг.
-
-Хүслийн самбар дээрх зорилгууддаа төвлөрөхийн тулд өдөр бүр анхаарлаа сэргээж байх хэрэгтэй. Хүлээлт бага, дотоод итгэл өндөр байх тусам таны алхам илүү жигд байна.
-
-Анхаарлаа хамгаалах арга:
-• Өөрийн амьдралын түүх, зорилгод үнэнч бай.
-• Сөрөг яриа, бусдыг буруутгах хандлагаас ухаалгаар холдож, шийдэл ярь.
-• Хайлтын систем ашиглан зорилготой холбоотой мэдлэг, санааг зориуд судал.`
-        },
-        {
-          id: 13,
-          tag: 'Хичээл 13 • Итгэл ба хүлээн авах байдал',
-          title: 'Хүлээн авах байдал (Receiving mode) — Хүчлэхгүйгээр урсгах урлаг',
-          summary: 'Зорилго руу хэт шахаж түгших биш, тайван итгэлтэйгээр хүлээн авахад бэлэн байх нь чухал.',
-          content: `Заримдаа хүсэл биелэхгүй мэт санагдах үед хүн хэт их хүчилж, түгшиж, “Яагаад одоо болтол болохгүй байна вэ?” гэж өөрийгөө шахаж эхэлдэг. Гэвч хэт их түгшүүр нь дотоод амар амгаланг үгүй хийдэг.
-
-Бодит хүч бол тайван бөгөөд бат итгэлтэй байдалд оршдог. Та өөрийнхөө хөдөлмөр, зөв шийдвэрийг хийж, үр дүнг нь талархалтайгаар хүлээн авахад нээлттэй байх үед боломжууд илүү зөөлөн, зөв цагтаа нээгддэг.
-
-Хүлээн авах төлөвт орох:
-• “Би хичээж байна, зөв шийдвэр гаргаж байна, үлдсэн нь зөв цагтаа бүрэлдэнэ.”
-• Амьдралын жижиг бэлэг, сайн мэдээ, тусламжийг талархан хүлээж ав.
-• Дотооддоо уужуу, тайван орон зай үүсгэ.`
-        },
-        {
-          id: 14,
-          tag: 'Хичээл 14 • Орчин ба биеийн хэл',
-          title: 'Биеийн хэл, орчин ба амьдралын хэв маягийн уялдаа',
-          summary: 'Цэгцтэй орчин, цэх нуруу, тайван амьсгал нь сэтгэл санааны эерэг давтамжийг бие махбодоор дамжуулан дэмждэг.',
-          content: `Сэтгэл зүй зөвхөн толгойд байдаггүй, бие махбод болон орчинд мөн хадгалагддаг. Хэрэв орчин эмх замбараагүй, ширээ дүүрэн дуусаагүй зүйл байвал тархи байнга ачаалалтай байдаг.
-
-Мөн та өөрийнхөө зорилгод хүрсэн хүний биеийн хэлээр алхаж, ярьж, амьсгалж үзээрэй. Энэ бол өөрийгөө хуурах биш, харин өөрийн шинэ хувилбарт дасах эрүүл бэлтгэл юм.
-
-Орчин ба биеийн дадал:
-• Гэр, ажлын орчноо цэгцтэй, гэрэл гэгээтэй, амьсгалахад таатай байлга.
-• Алхахдаа цэх, тайван, өөртөө итгэлтэй алх.
-• Өдөрт хэд хэдэн удаа мөрөө тэгшилж, гүн амьсгал ав.`
-        },
-        {
-          id: 15,
-          tag: 'Хичээл 15 • Судалгаа & Мэдлэгийн тэлэлт',
-          title: 'Хайх, судлах, мэдлэгээ тэлэх нь — Мөрөөдлийг бодит мэдлэгээр тэжээх',
-          summary: 'Санаа, туршлага, арга барилыг байнга хайж судлах нь хүслийг зүгээр нэг мөрөөдөл биш, хэрэгжих төлөвлөгөө болгодог.',
-          content: `Хүсэл биелэхэд зөв мэдээлэл, зөв арга барил, бусдын туршлагаас суралцах чадвар маш их тусалдаг. Тиймээс хайх, унших, судлах дадал нь хүслийн самбарын салшгүй хэсэг юм.
-
-Энэ апп-д суурилуулсан хайлт болон Google / YouTube-ийн шууд судалгааны товчнуудыг ашиглан өөрийн хүсэл, зорилгын чиглэлээр шинэ санаа, зөвлөгөө, бодит жишээнүүдийг тогтмол хайж байгаарай.
-
-Судалгааны зөвлөмж:
-• Хүсэл бүрийнхээ ард “Надад ямар санаа, ямар алхам, ямар мэдлэг хэрэгтэй байна вэ?” гэж асуу.
-• Судалсан зүйлээсээ хамгийн хэрэгтэй 1 санааг сонгож өөрийн хүслийн тэмдэглэлд бич.
-• Мэдлэгийг зөвхөн цуглуулах биш, өдөр тутмын үйлдэлдээ турш.`
-        },
-        {
-          id: 16,
-          tag: 'Хичээл 16 • Тууштай замнал & Ялалт',
-          title: 'Тууштай байдал ба ялалтын баяр — “Явсны хэрэг гарлаа, би чадлаа!”',
-          summary: 'Жинхэнэ амжилт бол нэг өдрийн гэнэтийн өөрчлөлт биш, өөртөө үнэнч үлдэж, алхам бүрдээ талархах тууштай замнал юм.',
-          content: `Хүслийн самбарын хамгийн дээд цэг нь зорилгодоо хүрсэн тэр мөчид өөртөө хэлэх үнэнч үг юм: “Явсны хэрэг гарлаа, би чадлаа! Баярлалаа, баярлалаа, баярлалаа!”
-
-Замд тань өсөлт, сорилт, суралцах мөчүүд, баяр баясгалан бүгд тохионо. Хамгийн гол нь та өөрийнхөө хүслийг орхилгүй, зөв шийдвэр, хөдөлмөр, хайр хүндлэл, өндөр давтамжаа хадгалсаар урагшилж чадвал тэр зам өөрөө үнэ цэнтэй болдог.
-
-Төгсгөлийн захиас:
-• Жижиг ялалт бүрийг тэмдэглэж, биелсэн хүслүүдээ бахархалтайгаар хар.
-• Нэг хүсэл биелэхэд дараагийн шинэ мөрөөдлөө цэвэр сэтгэлээр бичиж эхэл.
-• Та өөрийн амьдралын гол зохиогч — өөртөө итгэж, урагшилсаар байгаарай!`
-        },
-      ];
-
-      // Application State
-      let state = {
-        declaration: DEFAULT_DECLARATION,
-        wishes: [],
-        readLessons: [],
-        searchQuery: '',
-        categoryFilter: 'Бүгд',
-        wishStatusFilter: 'all',
-        lessonStatusFilter: 'all',
-        activeNav: 'all',
-        formImages: [], // array of base64 data URLs (max 3)
-        currentLessonId: null,
-      };
-
-      // DOM References
-      const els = {
-        toastBanner: document.getElementById('toastBanner'),
-        toastMessage: document.getElementById('toastMessage'),
-        declarationTextDisplay: document.getElementById('declarationTextDisplay'),
-        declarationViewBox: document.getElementById('declarationViewBox'),
-        declarationEditBox: document.getElementById('declarationEditBox'),
-        declarationTextarea: document.getElementById('declarationTextarea'),
-        copyDeclarationBtn: document.getElementById('copyDeclarationBtn'),
-        editDeclarationBtn: document.getElementById('editDeclarationBtn'),
-        saveDeclarationBtn: document.getElementById('saveDeclarationBtn'),
-        cancelDeclarationBtn: document.getElementById('cancelDeclarationBtn'),
-        resetDeclarationBtn: document.getElementById('resetDeclarationBtn'),
-        globalSearchInput: document.getElementById('globalSearchInput'),
-        clearSearchBtn: document.getElementById('clearSearchBtn'),
-        searchGoogleBtn: document.getElementById('searchGoogleBtn'),
-        searchYoutubeBtn: document.getElementById('searchYoutubeBtn'),
-        categoryFilterChips: document.getElementById('categoryFilterChips'),
-        wishStatusFilter: document.getElementById('wishStatusFilter'),
-        lessonStatusFilter: document.getElementById('lessonStatusFilter'),
-        resetFiltersBtn: document.getElementById('resetFiltersBtn'),
-        wishesGrid: document.getElementById('wishesGrid'),
-        emptyWishesState: document.getElementById('emptyWishesState'),
-        wishStatsCounter: document.getElementById('wishStatsCounter'),
-        lessonsGrid: document.getElementById('lessonsGrid'),
-        lessonsProgressText: document.getElementById('lessonsProgressText'),
-        wishModal: document.getElementById('wishModal'),
-        wishModalTitle: document.getElementById('wishModalTitle'),
-        wishForm: document.getElementById('wishForm'),
-        wishEditId: document.getElementById('wishEditId'),
-        wishTitleInput: document.getElementById('wishTitleInput'),
-        wishCategoryInput: document.getElementById('wishCategoryInput'),
-        wishTimelineInput: document.getElementById('wishTimelineInput'),
-        wishFeelingInput: document.getElementById('wishFeelingInput'),
-        wishImagesInput: document.getElementById('wishImagesInput'),
-        wishImageCountBadge: document.getElementById('wishImageCountBadge'),
-        wishFormImagePreviews: document.getElementById('wishFormImagePreviews'),
-        wishCompletedInput: document.getElementById('wishCompletedInput'),
-        lessonModal: document.getElementById('lessonModal'),
-        lessonModalBadge: document.getElementById('lessonModalBadge'),
-        lessonModalTitle: document.getElementById('lessonModalTitle'),
-        lessonModalBody: document.getElementById('lessonModalBody'),
-        lessonModalGoogleBtn: document.getElementById('lessonModalGoogleBtn'),
-        lessonModalYoutubeBtn: document.getElementById('lessonModalYoutubeBtn'),
-        lessonModalToggleReadBtn: document.getElementById('lessonModalToggleReadBtn'),
-        backupModal: document.getElementById('backupModal'),
-        importJsonInput: document.getElementById('importJsonInput'),
-      };
-
-      let toastTimer = null;
-      function showToast(msg) {
-        els.toastMessage.textContent = msg;
-        els.toastBanner.classList.remove('hidden');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          els.toastBanner.classList.add('hidden');
-        }, 2800);
-      }
-
-      function escapeHtml(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
-
-      // Persistence
-      function loadState() {
-        try {
-          const savedDecl = localStorage.getItem(STORAGE_KEYS.declaration);
-          if (savedDecl && savedDecl.trim().length > 0) {
-            state.declaration = savedDecl;
-          }
-
-          const savedWishesRaw = localStorage.getItem(STORAGE_KEYS.wishes);
-          if (savedWishesRaw !== null) {
-            const parsedWishes = JSON.parse(savedWishesRaw);
-            if (Array.isArray(parsedWishes)) {
-              state.wishes = parsedWishes;
-            } else {
-              state.wishes = createStarterWishes();
-            }
-          } else {
-            state.wishes = createStarterWishes();
-            saveWishes();
-          }
-
-          const savedRead = localStorage.getItem(STORAGE_KEYS.readLessons);
-          if (savedRead) {
-            const parsedRead = JSON.parse(savedRead);
-            if (Array.isArray(parsedRead)) {
-              state.readLessons = parsedRead.map(Number);
-            }
-          }
-        } catch (err) {
-          console.error('Error loading state:', err);
-          state.wishes = createStarterWishes();
-        }
-      }
-
-      function saveDeclaration() {
-        try {
-          localStorage.setItem(STORAGE_KEYS.declaration, state.declaration);
-        } catch (err) {
-          console.error('Error saving declaration:', err);
-        }
-      }
-
-      function saveWishes() {
-        try {
-          localStorage.setItem(STORAGE_KEYS.wishes, JSON.stringify(state.wishes));
-        } catch (err) {
-          console.error('Error saving wishes (possibly image size limit):', err);
-          showToast('Зургийн хэмжээ их байна. Цөөн эсвэл жижиг зураг оруулна уу.');
-        }
-      }
-
-      function saveReadLessons() {
-        try {
-          localStorage.setItem(STORAGE_KEYS.readLessons, JSON.stringify(state.readLessons));
-        } catch (err) {
-          console.error('Error saving read lessons:', err);
-        }
-      }
-
-      // Declaration Rendering & Actions
-      function renderDeclaration() {
-        els.declarationTextDisplay.textContent = state.declaration;
-        els.declarationTextarea.value = state.declaration;
-      }
-
-      async function copyDeclarationText() {
-        const text = state.declaration;
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(text);
-            showToast('Тунхаг үг хуулагдлаа!');
-            return;
-          }
-        } catch (_) {
-          // Fallback below
-        }
-        const temp = document.createElement('textarea');
-        temp.value = text;
-        temp.style.position = 'fixed';
-        temp.style.opacity = '0';
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand('copy');
-        document.body.removeChild(temp);
-        showToast('Тунхаг үг хуулагдлаа!');
-      }
-
-      // External Research (Google & YouTube)
-      function getResearchTopic(fallbackTopic) {
-        const q = state.searchQuery.trim();
-        if (q) return q;
-        if (fallbackTopic) return fallbackTopic;
-        if (state.categoryFilter && state.categoryFilter !== 'Бүгд') return state.categoryFilter;
-        return 'хүслийн самбар зорилго биелүүлэх арга';
-      }
-
-      function openGoogleResearch(topic) {
-        const query = encodeURIComponent(getResearchTopic(topic));
-        window.open(`https://www.google.com/search?q=${query}`, '_blank', 'noopener,noreferrer');
-      }
-
-      function openYoutubeResearch(topic) {
-        const query = encodeURIComponent(getResearchTopic(topic));
-        window.open(`https://www.youtube.com/results?search_query=${query}`, '_blank', 'noopener,noreferrer');
-      }
-
-      // Category Filter Chips
-      function renderCategoryChips() {
-        els.categoryFilterChips.innerHTML = CATEGORIES.map((cat) => {
-          const active = state.categoryFilter === cat;
-          const cls = active
-            ? 'bg-amber-300/20 border-amber-300/70 text-amber-200 font-semibold'
-            : 'bg-[#051815]/80 border-emerald-800/70 text-emerald-200/75 hover:border-amber-300/40 hover:text-amber-100';
-          return `<button type="button" data-category="${escapeHtml(cat)}" class="cat-chip rounded-xl border px-3 py-1.5 text-xs transition ${cls}">${escapeHtml(cat)}</button>`;
-        }).join('');
-      }
-
-      // Wishes Filtering & Rendering (with 1–3 swipeable images per wish)
-      function getFilteredWishes() {
-        const q = state.searchQuery.trim().toLowerCase();
-        return state.wishes
-          .filter((wish) => {
-            if (state.categoryFilter !== 'Бүгд' && wish.category !== state.categoryFilter) {
-              return false;
-            }
-            if (state.wishStatusFilter === 'active' && wish.completed) return false;
-            if (state.wishStatusFilter === 'completed' && !wish.completed) return false;
-            if (q) {
-              const hay = `${wish.title} ${wish.category} ${wish.timeline || ''} ${wish.feeling || ''}`.toLowerCase();
-              if (!hay.includes(q)) return false;
-            }
-            return true;
-          })
-          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      }
-
-      function renderWishes() {
-        const list = getFilteredWishes();
-        els.wishStatsCounter.textContent = `${list.length} / ${state.wishes.length} хүсэл`;
-
-        if (list.length === 0) {
-          els.wishesGrid.innerHTML = '';
-          els.emptyWishesState.classList.remove('hidden');
-          return;
-        }
-
-        els.emptyWishesState.classList.add('hidden');
-        els.wishesGrid.innerHTML = list.map((wish) => {
-          const imgs = Array.isArray(wish.images) ? wish.images.slice(0, 3) : [];
-          const hasMulti = imgs.length > 1;
-
-          const galleryHtml = imgs.length > 0
-            ? `
-              <div class="relative overflow-hidden rounded-2xl border border-emerald-800/70 bg-[#051815]">
-                <div id="track-${escapeHtml(wish.id)}" data-wish-track="${escapeHtml(wish.id)}" class="swipe-track">
-                  ${imgs.map((src, idx) => `
-                    <div class="swipe-slide relative aspect-[16/10] bg-[#041411]">
-                      <img src="${src}" alt="${escapeHtml(wish.title)} — зураг ${idx + 1}" class="h-full w-full object-cover select-none" loading="lazy" />
-                      <span class="absolute bottom-2.5 right-2.5 rounded-full bg-black/65 px-2.5 py-0.5 text-[11px] font-medium text-amber-200 backdrop-blur-xs">
-                        ${idx + 1} / ${imgs.length}
-                      </span>
-                    </div>
-                  `).join('')}
-                </div>
-                ${hasMulti ? `
-                  <button type="button" data-slide-dir="prev" data-wish-id="${escapeHtml(wish.id)}" aria-label="Өмнөх зураг" class="slide-btn absolute left-2.5 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full border border-amber-200/30 bg-black/60 text-amber-100 hover:bg-black/80 transition">
-                    ‹
-                  </button>
-                  <button type="button" data-slide-dir="next" data-wish-id="${escapeHtml(wish.id)}" aria-label="Дараагийн зураг" class="slide-btn absolute right-2.5 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full border border-amber-200/30 bg-black/60 text-amber-100 hover:bg-black/80 transition">
-                    ›
-                  </button>
-                  <div class="flex items-center justify-center gap-1.5 py-2 bg-[#061b17]">
-                    ${imgs.map((_, idx) => `
-                      <button type="button" data-dot-wish="${escapeHtml(wish.id)}" data-dot-index="${idx}" aria-label="Зураг ${idx + 1}" class="slide-dot h-2 rounded-full transition-all ${idx === 0 ? 'w-5 bg-amber-300' : 'w-2 bg-emerald-700'}"></button>
-                    `).join('')}
-                  </div>
-                ` : ''}
-              </div>
-            `
-            : `
-              <div class="flex aspect-[16/9] items-center justify-center rounded-2xl border border-dashed border-emerald-800/70 bg-[#051815]/60 text-xs text-emerald-200/50">
-                Зураг оруулаагүй (1–3 зураг нэмэх боломжтой)
-              </div>
-            `;
-
-          return `
-            <article class="flex flex-col justify-between rounded-3xl border ${wish.completed ? 'border-emerald-400/45 bg-[#0a2923]' : 'border-emerald-800/75 bg-[#09231e]'} p-5 shadow-lg transition hover:border-amber-300/40">
-              <div class="space-y-3.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="rounded-full border border-amber-300/25 bg-amber-300/10 px-3 py-0.5 text-[11px] font-medium text-amber-200">
-                    ${escapeHtml(wish.category || 'Хүсэл')}
-                  </span>
-                  <button type="button" data-toggle-wish="${escapeHtml(wish.id)}" class="rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition ${
-                    wish.completed
-                      ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-200'
-                      : 'border-emerald-700/70 bg-[#051815] text-emerald-200/75 hover:border-amber-300/40'
-                  }">
-                    ${wish.completed ? '✓ Биелсэн' : 'Идэвхтэй'}
-                  </button>
-                </div>
-
-                ${galleryHtml}
-
-                <div>
-                  <h3 class="font-serif-display text-2xl font-bold leading-snug text-amber-100 ${wish.completed ? 'line-through decoration-amber-300/50 opacity-80' : ''}">
-                    ${escapeHtml(wish.title)}
-                  </h3>
-                  ${wish.timeline ? `<p class="mt-1 text-xs font-medium text-amber-300/75">Хугацаа: ${escapeHtml(wish.timeline)}</p>` : ''}
-                </div>
-
-                ${wish.feeling ? `<p class="text-sm leading-relaxed text-emerald-100/85">${escapeHtml(wish.feeling)}</p>` : ''}
-              </div>
-
-              <div class="mt-5 space-y-2.5 border-t border-emerald-800/65 pt-3.5">
-                <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-1.5">
-                    <button type="button" data-wish-google="${escapeHtml(wish.title)}" class="rounded-xl border border-emerald-700/70 bg-[#051815] px-2.5 py-1 text-[11px] text-amber-200/90 hover:border-amber-300/50">
-                      Google ↗
-                    </button>
-                    <button type="button" data-wish-yt="${escapeHtml(wish.title)}" class="rounded-xl border border-emerald-700/70 bg-[#051815] px-2.5 py-1 text-[11px] text-amber-200/90 hover:border-amber-300/50">
-                      YouTube ▶
-                    </button>
-                  </div>
-
-                  <div class="flex items-center gap-1.5">
-                    <button type="button" data-edit-wish="${escapeHtml(wish.id)}" class="rounded-xl border border-emerald-700/70 px-3 py-1 text-xs text-emerald-100 hover:border-amber-300/50 hover:text-amber-200">
-                      Засах
-                    </button>
-                    <button type="button" data-delete-wish="${escapeHtml(wish.id)}" class="rounded-xl border border-rose-500/30 px-2.5 py-1 text-xs text-rose-300 hover:bg-rose-950/40">
-                      Устгах
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join('');
-
-        // Attach scroll listeners to swipe tracks so dot indicators stay synced
-        list.forEach((wish) => {
-          const track = document.getElementById(`track-${wish.id}`);
-          if (!track || !Array.isArray(wish.images) || wish.images.length <= 1) return;
-          track.addEventListener('scroll', () => {
-            const slideWidth = track.clientWidth || 1;
-            const activeIdx = Math.round(track.scrollLeft / slideWidth);
-            const dots = track.parentElement.querySelectorAll('.slide-dot');
-            dots.forEach((dot, i) => {
-              if (i === activeIdx) {
-                dot.className = 'slide-dot h-2 w-5 rounded-full bg-amber-300 transition-all';
-              } else {
-                dot.className = 'slide-dot h-2 w-2 rounded-full bg-emerald-700 transition-all';
-              }
-            });
-          }, { passive: true });
-        });
-      }
-
-      function slideWishGallery(wishId, directionOrIndex) {
-        const track = document.getElementById(`track-${wishId}`);
-        const wish = state.wishes.find((w) => w.id === wishId);
-        if (!track || !wish || !Array.isArray(wish.images) || wish.images.length <= 1) return;
-        const count = wish.images.length;
-        const width = track.clientWidth || 1;
-        const current = Math.round(track.scrollLeft / width);
-        let nextIdx = 0;
-
-        if (typeof directionOrIndex === 'number') {
-          nextIdx = Math.max(0, Math.min(count - 1, directionOrIndex));
-        } else if (directionOrIndex === 'next') {
-          nextIdx = (current + 1) % count;
-        } else {
-          nextIdx = (current - 1 + count) % count;
-        }
-
-        track.scrollTo({ left: nextIdx * width, behavior: 'smooth' });
-      }
-
-      // 16 Lessons Filtering & Rendering
-      function getFilteredLessons() {
-        const q = state.searchQuery.trim().toLowerCase();
-        return LESSONS_16.filter((lesson) => {
-          const isRead = state.readLessons.includes(lesson.id);
-          if (state.lessonStatusFilter === 'read' && !isRead) return false;
-          if (state.lessonStatusFilter === 'unread' && isRead) return false;
-          if (q) {
-            const hay = `${lesson.id} ${lesson.tag} ${lesson.title} ${lesson.summary} ${lesson.content}`.toLowerCase();
-            if (!hay.includes(q)) return false;
-          }
-          return true;
-        });
-      }
-
-      function renderLessons() {
-        els.lessonsProgressText.textContent = `${state.readLessons.length} / ${LESSONS_16.length}`;
-        const list = getFilteredLessons();
-
-        if (list.length === 0) {
-          els.lessonsGrid.innerHTML = `
-            <div class="col-span-full rounded-3xl border border-dashed border-emerald-700/70 bg-[#08211c]/60 p-8 text-center">
-              <p class="font-serif-display text-2xl font-bold text-amber-100">Хайлтад тохирох хичээл олдсонгүй</p>
-              <p class="mt-1 text-sm text-emerald-200/70">Өөр түлхүүр үгээр хайх эсвэл шүүлтүүрээ цэвэрлэнэ үү.</p>
-            </div>
-          `;
-          return;
-        }
-
-        els.lessonsGrid.innerHTML = list.map((lesson) => {
-          const isRead = state.readLessons.includes(lesson.id);
-          return `
-            <article class="flex flex-col justify-between rounded-3xl border ${isRead ? 'border-amber-300/45 bg-[#0b2b25]' : 'border-emerald-800/75 bg-[#09231e]'} p-5 sm:p-6 shadow-lg transition hover:border-amber-300/45">
-              <div class="space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="rounded-full border border-amber-300/25 bg-amber-300/10 px-3 py-0.5 text-[11px] font-medium text-amber-200">
-                    ${escapeHtml(lesson.tag)}
-                  </span>
-                  <button type="button" data-toggle-lesson="${lesson.id}" class="rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition ${
-                    isRead
-                      ? 'border-amber-300/70 bg-amber-300/20 text-amber-100'
-                      : 'border-emerald-700/70 bg-[#051815] text-emerald-200/75 hover:border-amber-300/40'
-                  }">
-                    ${isRead ? '✓ Уншсан' : 'Уншсан гэж тэмдэглэх'}
-                  </button>
-                </div>
-
-                <h3 class="font-serif-display text-2xl font-bold leading-snug text-amber-100">
-                  ${escapeHtml(lesson.title)}
-                </h3>
-
-                <p class="text-sm leading-relaxed text-emerald-100/85">
-                  ${escapeHtml(lesson.summary)}
-                </p>
-              </div>
-
-              <div class="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-emerald-800/65 pt-3.5">
-                <button type="button" data-open-lesson="${lesson.id}" class="gold-solid-btn rounded-xl px-4 py-1.5 text-xs">
-                  Хичээл бүрэн унших
-                </button>
-
-                <div class="flex items-center gap-1.5">
-                  <button type="button" data-lesson-google="${lesson.id}" class="rounded-xl border border-emerald-700/70 bg-[#051815] px-2.5 py-1.5 text-[11px] text-amber-200/90 hover:border-amber-300/50">
-                    Google ↗
-                  </button>
-                  <button type="button" data-lesson-yt="${lesson.id}" class="rounded-xl border border-emerald-700/70 bg-[#051815] px-2.5 py-1.5 text-[11px] text-amber-200/90 hover:border-amber-300/50">
-                    YouTube ▶
-                  </button>
-                </div>
-              </div>
-            </article>
-          `;
-        }).join('');
-      }
-
-      function openLessonModal(lessonId) {
-        const lesson = LESSONS_16.find((l) => l.id === Number(lessonId));
-        if (!lesson) return;
-        state.currentLessonId = lesson.id;
-        const isRead = state.readLessons.includes(lesson.id);
-
-        els.lessonModalBadge.textContent = lesson.tag;
-        els.lessonModalTitle.textContent = lesson.title;
-        els.lessonModalBody.textContent = lesson.content;
-        els.lessonModalToggleReadBtn.textContent = isRead ? '✓ Уншсан (Цуцлах)' : 'Хичээл уншсан';
-
-        els.lessonModal.classList.remove('hidden');
-        els.lessonModal.classList.add('flex');
-      }
-
-      function closeLessonModal() {
-        els.lessonModal.classList.add('hidden');
-        els.lessonModal.classList.remove('flex');
-        state.currentLessonId = null;
-      }
-
-      function toggleLessonRead(lessonId) {
-        const num = Number(lessonId);
-        if (state.readLessons.includes(num)) {
-          state.readLessons = state.readLessons.filter((id) => id !== num);
-          showToast(`Хичээл #${num} уншаагүй төлөвт орлоо.`);
-        } else {
-          state.readLessons.push(num);
-          showToast(`Хичээл #${num} уншсан гэж тэмдэглэгдлээ!`);
-        }
-        saveReadLessons();
-        renderLessons();
-        if (state.currentLessonId === num) {
-          const isRead = state.readLessons.includes(num);
-          els.lessonModalToggleReadBtn.textContent = isRead ? '✓ Уншсан (Цуцлах)' : 'Хичээл уншсан';
-        }
-      }
-
-      // Wish Modal & Image Compression (1–3 images max)
-      function renderFormImagePreviews() {
-        const imgs = state.formImages.slice(0, 3);
-        els.wishImageCountBadge.textContent = `${imgs.length} / 3 зураг`;
-        if (imgs.length === 0) {
-          els.wishFormImagePreviews.innerHTML = '';
-          return;
-        }
-        els.wishFormImagePreviews.innerHTML = imgs.map((src, idx) => `
-          <div class="group relative aspect-[4/3] overflow-hidden rounded-xl border border-emerald-700/70 bg-[#051815]">
-            <img src="${src}" alt="Сонгосон зураг ${idx + 1}" class="h-full w-full object-cover" />
-            <button type="button" data-remove-form-img="${idx}" title="Зураг хасах" class="absolute right-1.5 top-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-black/75 text-xs text-rose-200 hover:bg-rose-600 hover:text-white">
-              ✕
-            </button>
-          </div>
-        `).join('');
-      }
-
-      function compressImageFile(file, maxWidth = 900, quality = 0.78) {
-        return new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = (ev) => {
-            const img = new Image();
-            img.onload = () => {
-              const canvas = document.createElement('canvas');
-              let w = img.width;
-              let h = img.height;
-              if (w > maxWidth) {
-                h = Math.round((h * maxWidth) / w);
-                w = maxWidth;
-              }
-              canvas.width = w;
-              canvas.height = h;
-              const ctx = canvas.getContext('2d');
-              ctx.drawImage(img, 0, 0, w, h);
-              resolve(canvas.toDataURL('image/jpeg', quality));
-            };
-            img.onerror = reject;
-            img.src = ev.target.result;
-          };
-          reader.onerror = reject;
-          reader.readAsDataURL(file);
-        });
-      }
-
-      function openWishModal(wishObj) {
-        els.wishForm.reset();
-        if (wishObj) {
-          els.wishModalTitle.textContent = 'Хүсэл засах';
-          els.wishEditId.value = wishObj.id;
-          els.wishTitleInput.value = wishObj.title || '';
-          els.wishCategoryInput.value = wishObj.category || CATEGORIES[1];
-          els.wishTimelineInput.value = wishObj.timeline || '';
-          els.wishFeelingInput.value = wishObj.feeling || '';
-          els.wishCompletedInput.checked = Boolean(wishObj.completed);
-          state.formImages = Array.isArray(wishObj.images) ? wishObj.images.slice(0, 3) : [];
-        } else {
-          els.wishModalTitle.textContent = 'Шинэ хүсэл нэмэх';
-          els.wishEditId.value = '';
-          state.formImages = [];
-        }
-        renderFormImagePreviews();
-        els.wishModal.classList.remove('hidden');
-        els.wishModal.classList.add('flex');
-      }
-
-      function closeWishModal() {
-        els.wishModal.classList.add('hidden');
-        els.wishModal.classList.remove('flex');
-        state.formImages = [];
-      }
-
-      // Navigation Section Focus
-      function applyNavFocus(navKey) {
-        state.activeNav = navKey;
-        document.querySelectorAll('.nav-tab').forEach((btn) => {
-          if (btn.dataset.nav === navKey) {
-            btn.className = 'nav-tab rounded-xl bg-amber-300/20 border border-amber-300/50 px-3 py-1.5 text-xs font-semibold text-amber-200 transition sm:text-sm';
-          } else {
-            btn.className = 'nav-tab rounded-xl border border-transparent px-3 py-1.5 text-xs font-medium text-emerald-100/75 hover:text-amber-100 transition sm:text-sm';
-          }
-        });
-
-        const secWishes = document.getElementById('sectionWishes');
-        const secLessons = document.getElementById('sectionLessons');
-        if (navKey === 'board') {
-          secWishes.classList.remove('hidden');
-          secLessons.classList.add('hidden');
-        } else if (navKey === 'lessons') {
-          secWishes.classList.add('hidden');
-          secLessons.classList.remove('hidden');
-        } else {
-          secWishes.classList.remove('hidden');
-          secLessons.classList.remove('hidden');
-        }
-      }
-
-      // JSON Export / Import
-      function exportBackupJson() {
-        const payload = {
-          app: 'Хүслийн самбар',
-          exportedAt: new Date().toISOString(),
-          declaration: state.declaration,
-          wishes: state.wishes,
-          readLessons: state.readLessons,
+    const state = {
+      files: [],
+      generatedHtml: ""
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function setStatus(msg, isWarn = false) {
+      const el = $("statusMsg");
+      el.textContent = msg;
+      el.style.color = isWarn ? "#f59e0b" : "#22c55e";
+    }
+
+    function updateStats() {
+      const totalFiles = state.files.length;
+      const totalLines = state.files.reduce((acc, f) => acc + f.content.split("\n").length, 0);
+      const totalChars = state.files.reduce((acc, f) => acc + f.content.length, 0);
+      $("statFiles").textContent = totalFiles;
+      $("statLines").textContent = totalLines.toLocaleString();
+      $("statChars").textContent = totalChars.toLocaleString();
+
+      const chips = $("fileChips");
+      chips.innerHTML = "";
+      state.files.forEach((f, idx) => {
+        const chip = document.createElement("div");
+        chip.className = "chip";
+        const lineCount = f.content.split("\n").length;
+        chip.innerHTML = `<span>${escapeHtml(f.name)} (${lineCount} мөр)</span>`;
+        const loadBtn = document.createElement("button");
+        loadBtn.textContent = "Харах";
+        loadBtn.onclick = () => {
+          $("fileName").value = f.name;
+          $("codeEditor").value = f.content;
+          setStatus(`"${f.name}" файлыг засварлах талбарт дуудлаа.`);
         };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `husliin-sambar-noots-${new Date().toISOString().slice(0, 10)}.json`;
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast('JSON нөөц файл татагдлаа.');
-      }
-
-      function importBackupJson(file) {
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          try {
-            const data = JSON.parse(ev.target.result);
-            if (typeof data.declaration === 'string' && data.declaration.trim()) {
-              state.declaration = data.declaration.trim();
-              saveDeclaration();
-              renderDeclaration();
-            }
-            if (Array.isArray(data.wishes)) {
-              state.wishes = data.wishes.map((w, idx) => ({
-                id: String(w.id || `wish-imp-${Date.now()}-${idx}`),
-                title: String(w.title || 'Хүсэл'),
-                category: String(w.category || CATEGORIES[1]),
-                timeline: String(w.timeline || ''),
-                feeling: String(w.feeling || ''),
-                completed: Boolean(w.completed),
-                createdAt: Number(w.createdAt) || Date.now() - idx * 1000,
-                images: Array.isArray(w.images) ? w.images.slice(0, 3) : [],
-              }));
-              saveWishes();
-              renderWishes();
-            }
-            if (Array.isArray(data.readLessons)) {
-              state.readLessons = data.readLessons.map(Number);
-              saveReadLessons();
-              renderLessons();
-            }
-            showToast('Нөөц өгөгдөл амжилттай сэргээгдлээ!');
-          } catch (err) {
-            console.error('JSON import error:', err);
-            showToast('JSON файл уншихад алдаа гарлаа.');
-          }
+        const delBtn = document.createElement("button");
+        delBtn.textContent = "×";
+        delBtn.onclick = () => {
+          state.files.splice(idx, 1);
+          updateStats();
+          setStatus(`"${f.name}" файлыг устгалаа.`);
         };
-        reader.readAsText(file);
+        chip.appendChild(loadBtn);
+        chip.appendChild(delBtn);
+        chips.appendChild(chip);
+      });
+      updateYmlPreview();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function addOrUpdateFile(name, content) {
+      const cleanName = (name || "").trim() || `module_${state.files.length + 1}.py`;
+      if (!content.trim()) {
+        setStatus("Хоосон код нэмэх боломжгүй байна.", true);
+        return;
+      }
+      const existingIdx = state.files.findIndex((x) => x.name.toLowerCase() === cleanName.toLowerCase());
+      if (existingIdx >= 0) {
+        state.files[existingIdx].content = content;
+        setStatus(`"${cleanName}" файлын кодыг шинэчиллээ.`);
+      } else {
+        state.files.push({ name: cleanName, content });
+        setStatus(`"${cleanName}" файлыг нэмлээ (Нийт: ${state.files.length}).`);
+      }
+      updateStats();
+    }
+
+    $("addFileBtn").onclick = () => {
+      addOrUpdateFile($("fileName").value, $("codeEditor").value);
+    };
+
+    $("clearEditorBtn").onclick = () => {
+      $("fileName").value = "";
+      $("codeEditor").value = "";
+      setStatus("Талбарыг цэвэрлэлээ.");
+    };
+
+    $("fileInput").onchange = async (e) => {
+      const fileList = Array.from(e.target.files || []);
+      for (const file of fileList) {
+        const text = await file.text();
+        addOrUpdateFile(file.name, text);
+      }
+      e.target.value = "";
+    };
+
+    $("splitPasteBtn").onclick = () => {
+      const raw = $("codeEditor").value;
+      if (!raw.trim()) {
+        setStatus("Эхлээд талбарт код хуулж оруулна уу.", true);
+        return;
+      }
+      // Match headers like === file.py === or --- file.py --- or # File: file.py
+      const markerRegex = /^(?:={2,}|-{2,}|#{1,3}\s*(?:file|файл)?\s*:?)\s*([A-Za-z0-9_.\-\/]+(?:\.[A-Za-z0-9]+)?)\s*(?:={2,}|-{2,})?\s*$/gim;
+      const matches = [...raw.matchAll(markerRegex)];
+
+      if (matches.length === 0) {
+        addOrUpdateFile($("fileName").value || `combined_code_${state.files.length + 1}.py`, raw);
+        return;
       }
 
-      // Bind All Events
-      function bindEvents() {
-        // Nav tabs
-        document.querySelectorAll('.nav-tab').forEach((btn) => {
-          btn.addEventListener('click', () => applyNavFocus(btn.dataset.nav));
-        });
+      let count = 0;
+      for (let i = 0; i < matches.length; i++) {
+        const m = matches[i];
+        const fname = m[1].trim();
+        const start = m.index + m[0].length;
+        const end = i + 1 < matches.length ? matches[i + 1].index : raw.length;
+        const body = raw.slice(start, end).trim();
+        if (body) {
+          addOrUpdateFile(fname, body);
+          count++;
+        }
+      }
+      setStatus(`${count} файлыг автоматаар ялгаж нэмлээ.`);
+    };
 
-        // Declaration actions
-        els.copyDeclarationBtn.addEventListener('click', copyDeclarationText);
-        els.editDeclarationBtn.addEventListener('click', () => {
-          els.declarationTextarea.value = state.declaration;
-          els.declarationViewBox.classList.add('hidden');
-          els.declarationEditBox.classList.remove('hidden');
-          els.declarationTextarea.focus();
-        });
-        els.cancelDeclarationBtn.addEventListener('click', () => {
-          els.declarationEditBox.classList.add('hidden');
-          els.declarationViewBox.classList.remove('hidden');
-        });
-        els.resetDeclarationBtn.addEventListener('click', () => {
-          els.declarationTextarea.value = DEFAULT_DECLARATION;
-        });
-        els.saveDeclarationBtn.addEventListener('click', () => {
-          const val = els.declarationTextarea.value.trim();
-          if (!val) return;
-          state.declaration = val;
-          saveDeclaration();
-          renderDeclaration();
-          els.declarationEditBox.classList.add('hidden');
-          els.declarationViewBox.classList.remove('hidden');
-          showToast('Тунхаг үг хадгалагдлаа!');
-        });
+    function extractSymbols(code) {
+      const defs = [];
+      const lines = code.split("\n");
+      lines.forEach((line, idx) => {
+        const pyMatch = line.match(/^\s*(?:async\s+def|def|class)\s+([A-Za-z0-9_]+)/);
+        const jsMatch = line.match(/^\s*(?:export\s+)?(?:async\s+function|function|class)\s+([A-Za-z0-9_]+)/);
+        if (pyMatch) defs.push(`${pyMatch[1]} (мөр ${idx + 1})`);
+        else if (jsMatch) defs.push(`${jsMatch[1]} (мөр ${idx + 1})`);
+      });
+      return defs;
+    }
 
-        // Search & Filters
-        els.globalSearchInput.addEventListener('input', (e) => {
-          state.searchQuery = e.target.value;
-          els.clearSearchBtn.classList.toggle('hidden', !state.searchQuery.trim());
-          renderWishes();
-          renderLessons();
-        });
+    function generateTargetHtml() {
+      const title = ($("appTitle").value || "Generated HTML App").trim();
+      const mode = $("appMode").value;
+      const files = state.files.length
+        ? state.files
+        : [{ name: "sample.py", content: $("codeEditor").value || "# Код оруулаагүй байна" }];
 
-        els.clearSearchBtn.addEventListener('click', () => {
-          state.searchQuery = '';
-          els.globalSearchInput.value = '';
-          els.clearSearchBtn.classList.add('hidden');
-          renderWishes();
-          renderLessons();
-        });
+      const serializedFiles = JSON.stringify(
+        files.map((f) => ({
+          name: f.name,
+          lines: f.content.split("\n").length,
+          symbols: extractSymbols(f.content),
+          content: f.content
+        }))
+      ).replace(/</g, "\\u003c");
 
-        els.searchGoogleBtn.addEventListener('click', () => openGoogleResearch());
-        els.searchYoutubeBtn.addEventListener('click', () => openYoutubeResearch());
-
-        els.categoryFilterChips.addEventListener('click', (e) => {
-          const chip = e.target.closest('.cat-chip');
-          if (!chip) return;
-          state.categoryFilter = chip.dataset.category;
-          renderCategoryChips();
-          renderWishes();
-        });
-
-        els.wishStatusFilter.addEventListener('change', (e) => {
-          state.wishStatusFilter = e.target.value;
-          renderWishes();
-        });
-
-        els.lessonStatusFilter.addEventListener('change', (e) => {
-          state.lessonStatusFilter = e.target.value;
-          renderLessons();
-        });
-
-        els.resetFiltersBtn.addEventListener('click', () => {
-          state.searchQuery = '';
-          state.categoryFilter = 'Бүгд';
-          state.wishStatusFilter = 'all';
-          state.lessonStatusFilter = 'all';
-          els.globalSearchInput.value = '';
-          els.clearSearchBtn.classList.add('hidden');
-          els.wishStatusFilter.value = 'all';
-          els.lessonStatusFilter.value = 'all';
-          renderCategoryChips();
-          renderWishes();
-          renderLessons();
-          showToast('Бүх шүүлтүүр цэвэрлэгдлээ.');
-        });
-
-        // Open Add Wish Modal buttons
-        document.getElementById('openAddWishBtn').addEventListener('click', () => openWishModal(null));
-        document.getElementById('inlineAddWishBtn').addEventListener('click', () => openWishModal(null));
-        document.getElementById('emptyStateAddBtn').addEventListener('click', () => openWishModal(null));
-        document.getElementById('closeWishModalBtn').addEventListener('click', closeWishModal);
-        document.getElementById('cancelWishModalBtn').addEventListener('click', closeWishModal);
-
-        // Wish images file upload (max 3 per wish)
-        els.wishImagesInput.addEventListener('change', async (e) => {
-          const files = Array.from(e.target.files || []);
-          if (!files.length) return;
-          const remaining = 3 - state.formImages.length;
-          if (remaining <= 0) {
-            showToast('Нэг хүсэлд хамгийн ихдээ 3 зураг оруулах боломжтой.');
-            e.target.value = '';
-            return;
-          }
-          const toProcess = files.slice(0, remaining);
-          if (files.length > remaining) {
-            showToast(`Хамгийн ихдээ 3 зураг тул эхний ${remaining} зургийг нэмлээ.`);
-          }
-          for (const file of toProcess) {
-            try {
-              const compressed = await compressImageFile(file);
-              state.formImages.push(compressed);
-            } catch (err) {
-              console.error('Image compression failed:', err);
-            }
-          }
-          renderFormImagePreviews();
-          e.target.value = '';
-        });
-
-        els.wishFormImagePreviews.addEventListener('click', (e) => {
-          const btn = e.target.closest('[data-remove-form-img]');
-          if (!btn) return;
-          const idx = Number(btn.dataset.removeFormImg);
-          state.formImages.splice(idx, 1);
-          renderFormImagePreviews();
-        });
-
-        // Save Wish Form
-        els.wishForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          const title = els.wishTitleInput.value.trim();
-          if (!title) return;
-
-          const editId = els.wishEditId.value;
-          const payload = {
-            title,
-            category: els.wishCategoryInput.value,
-            timeline: els.wishTimelineInput.value.trim(),
-            feeling: els.wishFeelingInput.value.trim(),
-            completed: els.wishCompletedInput.checked,
-            images: state.formImages.slice(0, 3),
-          };
-
-          if (editId) {
-            state.wishes = state.wishes.map((w) => (w.id === editId ? { ...w, ...payload } : w));
-            showToast('Хүсэл шинэчлэгдлээ!');
-          } else {
-            state.wishes.unshift({
-              id: `wish-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-              createdAt: Date.now(),
-              ...payload,
-            });
-            showToast('Шинэ хүсэл самбарт нэмэгдлээ!');
-          }
-
-          saveWishes();
-          closeWishModal();
-          renderWishes();
-        });
-
-        // Wish Card Delegation (slide controls, toggle complete, edit, delete, research)
-        els.wishesGrid.addEventListener('click', (e) => {
-          const slideBtn = e.target.closest('.slide-btn');
-          if (slideBtn) {
-            slideWishGallery(slideBtn.dataset.wishId, slideBtn.dataset.slideDir);
-            return;
-          }
-
-          const dotBtn = e.target.closest('.slide-dot');
-          if (dotBtn) {
-            slideWishGallery(dotBtn.dataset.dotWish, Number(dotBtn.dataset.dotIndex));
-            return;
-          }
-
-          const toggleBtn = e.target.closest('[data-toggle-wish]');
-          if (toggleBtn) {
-            const id = toggleBtn.dataset.toggleWish;
-            state.wishes = state.wishes.map((w) => (w.id === id ? { ...w, completed: !w.completed } : w));
-            saveWishes();
-            renderWishes();
-            showToast('Хүслийн төлөв шинэчлэгдлээ.');
-            return;
-          }
-
-          const editBtn = e.target.closest('[data-edit-wish]');
-          if (editBtn) {
-            const target = state.wishes.find((w) => w.id === editBtn.dataset.editWish);
-            if (target) openWishModal(target);
-            return;
-          }
-
-          const delBtn = e.target.closest('[data-delete-wish]');
-          if (delBtn) {
-            const id = delBtn.dataset.deleteWish;
-            state.wishes = state.wishes.filter((w) => w.id !== id);
-            saveWishes();
-            renderWishes();
-            showToast('Хүсэл устгагдлаа.');
-            return;
-          }
-
-          const gBtn = e.target.closest('[data-wish-google]');
-          if (gBtn) {
-            openGoogleResearch(gBtn.dataset.wishGoogle);
-            return;
-          }
-
-          const ytBtn = e.target.closest('[data-wish-yt]');
-          if (ytBtn) {
-            openYoutubeResearch(ytBtn.dataset.wishYt);
-          }
-        });
-
-        // Lessons Grid Delegation
-        els.lessonsGrid.addEventListener('click', (e) => {
-          const openBtn = e.target.closest('[data-open-lesson]');
-          if (openBtn) {
-            openLessonModal(openBtn.dataset.openLesson);
-            return;
-          }
-
-          const readBtn = e.target.closest('[data-toggle-lesson]');
-          if (readBtn) {
-            toggleLessonRead(readBtn.dataset.toggleLesson);
-            return;
-          }
-
-          const gBtn = e.target.closest('[data-lesson-google]');
-          if (gBtn) {
-            const l = LESSONS_16.find((item) => item.id === Number(gBtn.dataset.lessonGoogle));
-            if (l) openGoogleResearch(l.title);
-            return;
-          }
-
-          const ytBtn = e.target.closest('[data-lesson-yt]');
-          if (ytBtn) {
-            const l = LESSONS_16.find((item) => item.id === Number(ytBtn.dataset.lessonYt));
-            if (l) openYoutubeResearch(l.title);
-          }
-        });
-
-        // Lesson Modal controls
-        document.getElementById('closeLessonModalBtn').addEventListener('click', closeLessonModal);
-        els.lessonModal.addEventListener('click', (e) => {
-          if (e.target === els.lessonModal) closeLessonModal();
-        });
-        els.lessonModalToggleReadBtn.addEventListener('click', () => {
-          if (state.currentLessonId != null) {
-            toggleLessonRead(state.currentLessonId);
-          }
-        });
-        els.lessonModalGoogleBtn.addEventListener('click', () => {
-          const l = LESSONS_16.find((item) => item.id === state.currentLessonId);
-          openGoogleResearch(l ? l.title : '');
-        });
-        els.lessonModalYoutubeBtn.addEventListener('click', () => {
-          const l = LESSONS_16.find((item) => item.id === state.currentLessonId);
-          openYoutubeResearch(l ? l.title : '');
-        });
-
-        // Backup Modal controls
-        document.getElementById('openBackupModalBtn').addEventListener('click', () => {
-          els.backupModal.classList.remove('hidden');
-          els.backupModal.classList.add('flex');
-        });
-        document.getElementById('closeBackupModalBtn').addEventListener('click', () => {
-          els.backupModal.classList.add('hidden');
-          els.backupModal.classList.remove('flex');
-        });
-        els.backupModal.addEventListener('click', (e) => {
-          if (e.target === els.backupModal) {
-            els.backupModal.classList.add('hidden');
-            els.backupModal.classList.remove('flex');
-          }
-        });
-
-        document.getElementById('exportJsonBtn').addEventListener('click', exportBackupJson);
-        els.importJsonInput.addEventListener('change', (e) => {
-          if (e.target.files && e.target.files[0]) {
-            importBackupJson(e.target.files[0]);
-            e.target.value = '';
-          }
-        });
-
-        document.getElementById('restoreStarterBtn').addEventListener('click', () => {
-          state.declaration = DEFAULT_DECLARATION;
-          state.wishes = createStarterWishes();
-          saveDeclaration();
-          saveWishes();
-          renderDeclaration();
-          renderWishes();
-          showToast('Анхны тунхаг ба жишээ хүслүүд сэргээгдлээ.');
-        });
+      if (mode === "bundle") {
+        return `<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(title)}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 16px; }
+    h1 { color: #38bdf8; font-size: 1.3rem; }
+    .box { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+    pre { background: #0b1220; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <h1>${escapeHtml(title)}</h1>
+  <div id="app"></div>
+  <script>
+    const FILES = ${serializedFiles};
+    const root = document.getElementById("app");
+    FILES.forEach((f) => {
+      const div = document.createElement("div");
+      div.className = "box";
+      const h = document.createElement("h2");
+      h.textContent = f.name + " (" + f.lines + " мөр)";
+      const pre = document.createElement("pre");
+      pre.textContent = f.content;
+      div.appendChild(h);
+      div.appendChild(pre);
+      root.appendChild(div);
+    });
+  <\/script>
+</body>
+</html>`;
       }
 
-      // Initialize App
-      loadState();
-      renderDeclaration();
-      renderCategoryChips();
-      applyNavFocus('all');
-      renderWishes();
-      renderLessons();
-      bindEvents();
-    })();
+      return `<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(title)}</title>
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --code: #0b1220; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --border: #334155; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+    header { background: var(--card); padding: 16px 20px; border-bottom: 1px solid var(--border); }
+    header h1 { margin: 0; font-size: 1.2rem; color: var(--accent); }
+    header p { margin: 4px 0 0; color: var(--muted); font-size: 0.85rem; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; cursor: pointer; font-size: 0.85rem; }
+    .tab-btn.active { background: var(--accent); color: #082f49; font-weight: 700; }
+    input.search { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--code); color: var(--text); }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 10px; }
+    .syms { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .sym { background: #0f172a; border: 1px solid var(--border); padding: 4px 8px; border-radius: 6px; font-size: 0.78rem; color: #7dd3fc; }
+    pre { background: var(--code); border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow-x: auto; font-size: 0.8rem; max-height: 65vh; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>${escapeHtml(title)}</h1>
+    <p>Нийт ${files.length} файл нэгтгэгдсэн HTML апп</p>
+  </header>
+  <div class="wrap">
+    <input class="search" id="searchBox" placeholder="Функц, класс, хувьсагч эсвэл код доторх үгээр хайх..." />
+    <div class="toolbar" id="tabs"></div>
+    <div class="panel" id="viewer"></div>
+  </div>
+  <script>
+    const FILES = ${serializedFiles};
+    let activeIdx = 0;
+
+    function renderTabs() {
+      const tabs = document.getElementById("tabs");
+      tabs.innerHTML = "";
+      FILES.forEach((f, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "tab-btn" + (idx === activeIdx ? " active" : "");
+        btn.textContent = `${f.name} (${f.lines})`;
+        btn.onclick = () => {
+          activeIdx = idx;
+          renderTabs();
+          renderViewer();
+        };
+        tabs.appendChild(btn);
+      });
+    }
+
+    function renderViewer() {
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      const f = FILES[activeIdx];
+      const viewer = document.getElementById("viewer");
+      const symsHtml = f.symbols.length
+        ? `<div class="syms">${f.symbols.map(s => `<span class="sym">${s}</span>`).join("")}</div>`
+        : `<div class="meta">Функц/класс илэрсэнгүй</div>`;
+
+      const lines = f.content.split("\\n");
+      const filtered = q
+        ? lines.map((l, i) => ({ line: l, num: i + 1 })).filter(x => x.line.toLowerCase().includes(q))
+        : lines.map((l, i) => ({ line: l, num: i + 1 }));
+
+      const numberedText = filtered.map(x => `${String(x.num).padStart(4, " ")} | ${x.line}`).join("\\n");
+      viewer.innerHTML = `
+        <h2 style="margin-top:0">${f.name}</h2>
+        <div class="meta">Мөрийн тоо: ${f.lines} | Хайлтын илэрц: ${filtered.length} мөр</div>
+        ${symsHtml}
+        <pre>${numberedText.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}</pre>
+      `;
+    }
+
+    document.getElementById("searchBox").addEventListener("input", renderViewer);
+    renderTabs();
+    renderViewer();
+  <\/script>
+</body>
+</html>`;
+    }
+
+    function updateYmlPreview() {
+      const appName = ($("appTitle").value || "Custom HTML App").trim();
+      const pkgId = ($("pkgId").value || "com.custom.app").trim();
+      const artifact = ($("artifactName").value || "custom-app-apk").trim();
+      $("ymlPreview").textContent =
+`# Шинэ аппад солих 3 үндсэн утга (өөрийн шалгагдсан main.yml загвар дээр):
+APP_NAME: "${appName}"
+APP_ID: "${pkgId}"
+ARTIFACT_NAME: "${artifact}"`;
+    }
+
+    $("buildHtmlBtn").onclick = () => {
+      state.generatedHtml = generateTargetHtml();
+      $("outputPreview").textContent = state.generatedHtml;
+      setStatus("Бүрэн HTML апп амжилттай үүслээ! Одоо татаж эсвэл хуулж авч болно.");
+    };
+
+    $("downloadHtmlBtn").onclick = () => {
+      if (!state.generatedHtml) {
+        state.generatedHtml = generateTargetHtml();
+        $("outputPreview").textContent = state.generatedHtml;
+      }
+      const blob = new Blob([state.generatedHtml], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(url);
+      setStatus("index.html файл татагдлаа.");
+    };
+
+    $("copyHtmlBtn").onclick = async () => {
+      if (!state.generatedHtml) {
+        state.generatedHtml = generateTargetHtml();
+        $("outputPreview").textContent = state.generatedHtml;
+      }
+      await navigator.clipboard.writeText(state.generatedHtml);
+      setStatus("HTML кодыг санах ойд хууллаа.");
+    };
+
+    $("copyYmlBtn").onclick = async () => {
+      await navigator.clipboard.writeText($("ymlPreview").textContent);
+      setStatus("main.yml тохиргооны утгуудыг хууллаа.");
+    };
+
+    ["appTitle", "pkgId", "artifactName", "appMode"].forEach((id) => {
+      $(id).addEventListener("input", updateYmlPreview);
+      $(id).addEventListener("change", updateYmlPreview);
+    });
+
+    updateStats();
   </script>
 </body>
 </html>
