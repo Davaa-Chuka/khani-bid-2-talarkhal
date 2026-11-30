@@ -21,6 +21,8 @@
       --accent-light: #ccfbf1;
       --gold: #b45309;
       --gold-light: #fef3c7;
+      --blue: #1d4ed8;
+      --blue-light: #dbeafe;
       --shadow: 0 4px 14px rgba(15, 35, 25, 0.06);
       --radius: 16px;
     }
@@ -37,7 +39,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 48px;
+      padding-bottom: 52px;
     }
 
     .container {
@@ -209,7 +211,7 @@
       border: 1px dashed var(--border);
     }
 
-    /* Add Custom Feeling Box (Above 10 examples) */
+    /* Add Custom Feeling Box */
     .add-box {
       background: var(--card);
       border: 1.5px solid var(--border);
@@ -266,6 +268,10 @@
 
     .btn-primary.mode-no {
       background: var(--no);
+    }
+
+    .btn-primary.mode-accent {
+      background: var(--accent);
     }
 
     /* Feeling Cards List */
@@ -432,7 +438,7 @@
       background: #eef2f0;
     }
 
-    /* Section Blocks (Notes & Lessons) */
+    /* Section Blocks */
     .panel-card {
       background: var(--card);
       border: 1.5px solid var(--border);
@@ -460,6 +466,146 @@
       margin: 0 0 12px;
       font-size: 13px;
       color: var(--muted);
+    }
+
+    /* Search & Deep Study Section */
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .search-row .input-field {
+      margin-bottom: 0;
+      flex: 1;
+    }
+
+    .btn-search {
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 0 15px;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .quick-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .quick-tag {
+      border: 1px solid var(--border);
+      background: #f8faf9;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .quick-tag:hover {
+      border-color: var(--accent);
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .web-search-box {
+      background: #f0f7ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .web-search-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .web-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .web-link-btn {
+      text-decoration: none;
+      background: #ffffff;
+      color: var(--blue);
+      border: 1px solid #93c5fd;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .deep-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 10px;
+      background: #fcfdfb;
+    }
+
+    .deep-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .deep-card-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .deep-card-body {
+      margin: 6px 0 10px;
+      font-size: 13px;
+      color: #2c3b34;
+      white-space: pre-line;
+    }
+
+    .deep-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-soft {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-soft.green {
+      border-color: var(--yes-border);
+      background: var(--yes-light);
+      color: var(--yes);
     }
 
     /* My Method Notes */
@@ -659,6 +805,17 @@
       margin-bottom: 6px;
     }
 
+    .lesson-deep-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 12.8px;
+      color: #14532d;
+      white-space: pre-line;
+    }
+
     .lesson-tip {
       background: var(--gold-light);
       color: #78350f;
@@ -686,6 +843,22 @@
       background: var(--yes);
       color: #ffffff;
     }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1c2822;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      z-index: 999;
+      display: none;
+    }
   </style>
 </head>
 <body>
@@ -702,9 +875,10 @@
         </div>
       </div>
       <div class="header-actions">
-        <button type="button" class="btn-ghost" onclick="scrollToLessons()">📚 15 Хичээл &amp; Бясалгал</button>
+        <button type="button" class="btn-ghost" onclick="scrollToSearch()">🔍 Хайлт &amp; Судалгаа</button>
+        <button type="button" class="btn-ghost" onclick="scrollToLessons()">📚 15 Хичээл</button>
         <button type="button" class="btn-ghost" onclick="scrollToNotes()">✍️ Миний арга</button>
-        <button type="button" class="btn-ghost" onclick="resetAllCounts()">🔄 Тоолуур тэглэх</button>
+        <button type="button" class="btn-ghost" onclick="resetAllCounts()">🔄 Тэглэх</button>
       </div>
     </div>
 
@@ -753,18 +927,47 @@
     <!-- 10 Examples + Custom Items -->
     <div class="feelings-list" id="feelingsList"></div>
 
+    <!-- Search & Deep Study Panel -->
+    <div class="panel-card" id="searchSection">
+      <div class="panel-header">
+        <h2>🔍 Хайлт &amp; Гүнзгий судалгаа</h2>
+        <span class="note-tag">Мэдлэг тэлэх</span>
+      </div>
+      <p class="panel-sub">
+        Алганы дохио, цээжний уялдаа, соронзон мэдрэмж, карт ба цаасны арга, бясалгалын талаар дотроосоо хайж гүнзгийрүүлэн судлаарай — мөн интернэтээр шууд хайгаарай.
+      </p>
+
+      <div class="search-row">
+        <input type="text" id="studySearchInput" class="input-field" placeholder="Хайх сэдэв (жишээ: цээж алга, соронз, амьсгал, сохор сорил)..." oninput="renderSearchAndStudy()" />
+        <button type="button" class="btn-search" onclick="renderSearchAndStudy()">Хайх</button>
+      </div>
+
+      <div class="quick-tags">
+        <button type="button" class="quick-tag" onclick="setSearchQuery('цээж ба алга')">🫀 Цээж ба алга</button>
+        <button type="button" class="quick-tag" onclick="setSearchQuery('соронзон')">🧲 Соронзон</button>
+        <button type="button" class="quick-tag" onclick="setSearchQuery('амьсгал')">🌬️ Амьсгал</button>
+        <button type="button" class="quick-tag" onclick="setSearchQuery('карт')">🃏 Карт &amp; Цаас</button>
+        <button type="button" class="quick-tag" onclick="setSearchQuery('төвийг сахих')">⚖️ Төвийг сахих</button>
+        <button type="button" class="quick-tag" onclick="setSearchQuery('')">Бүх гүнзгий өгүүлэл</button>
+      </div>
+
+      <div class="web-search-box" id="webSearchBox"></div>
+      <div id="deepStudyResults"></div>
+    </div>
+
     <!-- My Discovered Methods & Notes -->
     <div class="panel-card" id="notesSection">
       <div class="panel-header">
         <h2>✍️ Миний нээсэн арга, туршлагын дэвтэр</h2>
       </div>
       <p class="panel-sub">
-        Цаас ба карттай ажиллах явцад өөрт таарсан зай, амьсгалын хэмнэл, эсвэл онцгой ажиглалтаа энд бичиж хадгалаарай.
+        Цаас ба карттай ажиллах явцад өөрт таарсан зай, амьсгалын хэмнэл, эсвэл хайлт/судалгаанаас олсон нээлтээ энд хадгалаарай.
       </p>
       <select id="noteCategory" class="input-field">
         <option value="Карт ба Цаасны арга">🃏 Карт ба Цаасны арга</option>
         <option value="Алганы дохионы нээлт">✋ Алганы дохионы нээлт</option>
         <option value="Бясалгал ба Амьсгал">🧘 Бясалгал ба Амьсгал</option>
+        <option value="Гүнзгий судалгааны тэмдэглэл">🔍 Гүнзгий судалгааны тэмдэглэл</option>
         <option value="Туршилтын үр дүн">📊 Туршилтын үр дүн</option>
       </select>
       <textarea id="noteInput" class="input-field" rows="3" placeholder="Жишээ: Картнаас 7 см зайд гараа бариад 3 амьсгал авахад алганы голд зөөлөн дулаан татаж байвал Тийм дохио хамгийн тод ирдэг..."></textarea>
@@ -779,7 +982,7 @@
         <span class="note-tag" id="lessonProgressBadge">0 / 15 судалсан</span>
       </div>
       <p class="panel-sub">
-        Цаасан дээр асуулт бичиж «Тийм / Үгүй» картаар алганы мэдрэмжээ унших техник, дасгал, бясалгалын бүрэн хөтөлбөр.
+        Хичээл бүрд гүнзгий тайлбар болон тухайн чиглэлээр шууд интернэт хайлт хийх боломж багтсан.
       </p>
 
       <!-- Interactive 60s Breathing & Focus Timer -->
@@ -805,6 +1008,8 @@
       <div id="lessonsContainer"></div>
     </div>
   </div>
+
+  <div class="toast-msg" id="toastMsg"></div>
 
   <script>
     const DEFAULT_FEELINGS = {
@@ -834,6 +1039,44 @@
       ]
     };
 
+    const DEEP_STUDY_ARTICLES = [
+      {
+        id: "ds1",
+        title: "Цээж ба алганы дохиог хослуулах «Дотоод луужин» — Гүнзгий задлал",
+        keywords: "цээж алга дотоод луужин зүрх амьсгал тийм үгүй давхцал зөрүү",
+        webQuery: "зүрхний төв ба гарын алганы энерги мэдрэмж бясалгал",
+        body: "Яагаад цээж ба алгыг зэрэг шалгадаг вэ?\n• Алга дангаараа орчны дулаан, хөдөлгөөн эсвэл хүслийн төсөөллөөс болж хариу өгч болдог.\n• Цээж болон зүрхний орчим нь дотоод тайван байдал эсвэл болгоомжлолын суурь төлөвийг илэрхийлдэг.\n• Хэрэв цээж уужирч, амьсгал зөөлрөөд алга дулаацах/татах дохио давхцвал — энэ нь хамгийн тогтвортой «Тийм» дохио.\n• Хэрэв алга дулаан мөртлөө цээж давчдах, эсвэл цээж тайван мөртлөө алга хүйтэрч түлхвэл — зөрүүтэй дохио тул яаралгүй хойшлуулж, нөхцөл байдлыг дахин нягтална."
+      },
+      {
+        id: "ds2",
+        title: "Алганы соронзон болон дулааны мэдрэмжийг нарийн ялгах нь",
+        keywords: "соронз соронзон дулаан бүлээн хүйтэн түлхэх татах",
+        webQuery: "гарын алганы мэдрэмж био соронз татах түлхэх дасгал",
+        body: "Алганы төвд олон тооны мэдрэлийн төгсгөл ба судасны сүлжээ байдаг тул хэмнэлт хөдөлгөөн, анхаарал төвлөрүүлэлтэд хурдан хариу үйлдэл үзүүлдэг.\n• «Татах» мэдрэмж нь зөөлөн, өөрийн эрхгүй ойртох мэт хөнгөн шинжтэй байдаг.\n• «Түлхэх» мэдрэмж нь гар ба картны хооронд зөөлөн эсэргүүцэл, хаалт байгаа мэт мэдрэгддэг.\n• Хэт чанга барих тусам булчингийн ядаргаа нь дохиог дардаг тул 5–10 см зайд сул тавих нь чухал."
+      },
+      {
+        id: "ds3",
+        title: "«Тийм / Үгүй» карт ба цаасны сохор сорил (Blind Test) хэрхэн зөв хийх вэ?",
+        keywords: "карт цаас сохор сорил асуулт калибровк үнэн худал",
+        webQuery: "yes no card intuition training blind test method",
+        body: "Оюун ухааны урьдчилсан таамаглалыг хасахын тулд сохор сорилыг зөв дарааллаар хийнэ:\n1. Ижил цаасан дээр «ТИЙМ» ба «ҮГҮЙ» гэж бичээд доош харуулан холино.\n2. Асуултаа тодорхой, ганц утгатайгаар цаасан дээр бичнэ.\n3. Аль карт аль нь болохыг харалгүй ээлжлэн дээр нь алгаа барьж эхний 3–5 секундийн дохиог ажиглана.\n4. Дараа нь картыг эргүүлж ямар мэдрэмж ямар хариутай таарсныг апп дээрээ бүртгэнэ."
+      },
+      {
+        id: "ds4",
+        title: "Төвийг сахих төлөв ба сэтгэл хөдлөлийн дохиог ялгах арга",
+        keywords: "төвийг сахих сэтгэл хөдлөл айдас хүсэл совин тайван",
+        webQuery: "emotional neutrality intuition vs emotion mindfulness practice",
+        body: "Сэтгэл хөдлөл хүчтэй үед мэдрэмж унших нь будлиан үүсгэдэг.\n• Сэтгэл хөдлөл / Хүсэл: «Заавал Тийм гараасай» эсвэл «Үгүй байвал яана» гэсэн дотоод шахалт, түгшүүр дагалдана.\n• Төвийг сахих төлөв: Хариу ямар ч байсан хүлээн авахад бэлэн, амьсгал жигд, анхаарал ажиглагчийн байрлалд байна.\n• Эхлээд 60 секундийн амьсгалын цагаар тайвшраад дараа нь асуултаа шалгаарай."
+      },
+      {
+        id: "ds5",
+        title: "Амьсгалын хэмнэл ба мэдрэлийн системийн зохицуулалт",
+        keywords: "амьсгал бясалгал 60 секунд тайвшрах хэмнэл",
+        webQuery: "slow breathing nervous system calm vagus nerve practice",
+        body: "Удаан, жигд амьсгал нь бие махбодыг стрессийн горимоос тайван ажиглалтын горимд шилжүүлдэг.\n• Амьсгал авахдаа яарахгүй, гаргахдаа бүр илүү удаан, зөөлөн гаргах нь төвлөрлийг тогтворжуулдаг.\n• Дохио бүрхэг эсвэл сарниад байвал 3–5 гүн амьсгал авч, алгаа сэгсрээд дахин эхэлнэ."
+      }
+    ];
+
     const LESSONS_DATA = [
       {
         num: 1,
@@ -846,6 +1089,8 @@
           "Нэг цэг ширтэн 4 секунд хамраараа гүн амьсгал авч, 6 секунд амаараа зөөлөн гаргана.",
           "Энэ хэмнэлээр 9 удаа амьсгалахдаа анхаарлаа зөвхөн хоёр алганы төв цэг дээр төвлөрүүлнэ."
         ],
+        deepNote: "Гүнзгий тайлбар: Эхний 3 амьсгалаар гадна талын бодлуудыг түр орхиж, 4–6 дахь амьсгалаар мөр, бугуйг суллаж, 7–9 дэх амьсгалаар алганы төв дэх зөөлөн илч эсвэл ирвэгнэлтийг ажиглана.",
+        webQuery: "9 breaths mindfulness palm awareness meditation",
         tip: "9 дэх амьсгал дуусахад алганы голд зөөлөн бүлээн эсвэл ирвэгнэх мэдрэмж төрсөн байвал таны мэдрэгч бэлэн болсны шинж."
       },
       {
@@ -859,6 +1104,8 @@
           "Алгаа 15 см орчим холдуулан өөд өөдөөс нь харуулж барина.",
           "Алгаа маш удаанаар ойртуулж, холдуулахдаа дунд нь зөөлөн бөмбөлөг шахагдаж буй мэт эсэргүүцлийг мэдэрнэ."
         ],
+        deepNote: "Гүнзгий тайлбар: Хэт хурдан хөдөлгөвөл зөвхөн агаарын урсгал мэдрэгдэнэ. Маш удаан (10–15 сек-д нэг удаа) ойртуулж холдуулахад зөөлөн уян хатан эсэргүүцэл мэдрэгдвэл яг зөв хэмнэлд оржээ.",
+        webQuery: "energy ball between palms exercise sensation",
         tip: "Энэ соронзон мэдрэмжийг таньж авсны дараа карт дээр гар барихад дохиог ялгахад хамаагүй хялбар болдог."
       },
       {
@@ -872,6 +1119,8 @@
           "Зөв жишээ: «Өнөөдөр би энэ уулзалтад орох нь надад зөв шийдвэр мөн үү?»",
           "Асуултаа жижиг цаасан дээр гаргацтай бичээд өмнөө тавина."
         ],
+        deepNote: "Гүнзгий тайлбар: «Уу / үү» эсвэл «мөн үү?» гэж төгссөн тодорхой өгүүлбэрээр бичих нь хамгийн цэвэр хариулт өгдөг. Үгүйсгэсэн давхар асуулт («Би явахгүй байх нь буруу биш үү?») ихэвчлэн эргэлзээ төрүүлдэг.",
+        webQuery: "how to ask clear yes no questions intuition",
         tip: "Нэг цаасан дээр зөвхөн НЭГ асуулт бичээрэй. Хоёр утгатай асуулт дохиог хольж будлиулдаг."
       },
       {
@@ -885,6 +1134,8 @@
           "Бичгийг нь доош харуулан ширээн дээр сайтар хольж, аль нь аль болохыг мэдэхгүй болгоно.",
           "Асуултаа бодоод хоёр карт дээр ээлжлэн алгаа барьж мэдэрсний дараа картыг эргүүлж шалгана."
         ],
+        deepNote: "Гүнзгий тайлбар: Сохор сорил нь өөрийгөө шалгах хамгийн шударга арга. Хэрэв таамагласан хариулттай таарахгүй бол буруутгалгүйгээр яагаад зөрснийг (яарсан уу, эсвэл ядарсан уу) тэмдэглэж сурна.",
+        webQuery: "blind test intuition cards practice method",
         tip: "Картыг эргүүлж хармагцаа ямар мэдрэмж төрснийг шууд энэ аппын тоолуур дээр дарж бүртгээрэй."
       },
       {
@@ -898,6 +1149,8 @@
           "Алгаа цаас эсвэл картнаас 5–10 см дээр, тэгшхэн барина.",
           "Хуруунуудаа хэт тэнийлгэхгүй, өөрийнх нь жам ёсны зөөлөн нумтай байлгана."
         ],
+        deepNote: "Гүнзгий тайлбар: Хэрэв тохойг өлгөөд барихад гар чичрээд байвал тохойгоо зөөлөн дэр эсвэл ширээний ирмэг дээр сул түшиж болно; гол нь алга ба бугуй хөшүүн биш байна.",
+        webQuery: "hand posture palm sensitivity distance exercise",
         tip: "Хэрэв 5 см зайд дохио сул байвал алгаа аажмаар 2 см-ээс 12 см хүртэл дээш доош хөдөлгөж өөрийн «мэдрэмжийн цэг»-ийг олоорой."
       },
       {
@@ -911,6 +1164,8 @@
           "Дараа нь өөр хүний нэр эсвэл «Өнөөдөр өвөл болж байна» гэх мэт илт худал өгүүлбэр бичиж алгаа барина.",
           "Хоёр тохиолдолд алганд ямар ялгаа гарсныг харьцуулан тогтооно."
         ],
+        deepNote: "Гүнзгий тайлбар: Хүн бүрийн биеийн хариу үйлдэл бага зэрэг өөр байж болно. Зарим хүнд «Тийм» үед бүлээн татах бол заримд нь зөөлөн лугших мэдрэмж илүү тод ирдэг тул өөрийн загварыг эхлээд тодорхойлно.",
+        webQuery: "calibration true false baseline body signal test",
         tip: "Өдөр бүр дасгал эхлэхийн өмнө 2 минутын калибровк хийх нь алдааг 2 дахин бууруулдаг."
       },
       {
@@ -924,6 +1179,8 @@
           "Эхний 3–5 секундийн дотор алганд төрсөн анхны өөрчлөлтийг (дулаан, таталт, хоосрол) тэмдэглэнэ.",
           "5 секунд өнгөрмөгц гараа авч, 10 секундээс илүү удаан хүчээр барихгүй."
         ],
+        deepNote: "Гүнзгий тайлбар: Анхны дохио маш богино, товч байдаг. Удаан зогсоод байвал «Яагаад юу ч болохгүй байна?» гэж бодож эхлээд анхны мэдрэмжийг бүрхэгдүүлчихдэг.",
+        webQuery: "first impression subtle body cue mindfulness",
         tip: "Эхний 3 секундэд төрсөн дохио бол зөн совингийнх; 10 секундийн дараа төрсөн нь ихэвчлэн бодлынх байдаг."
       },
       {
@@ -937,6 +1194,8 @@
           "Мөр, эрүү, гэдэсний булчингаа суллана.",
           "Зөвхөн ажиглагчийн байр сууринаас алгаа карт дээр тавина."
         ],
+        deepNote: "Гүнзгий тайлбар: Хүсэл мөрөөдөл ба зөн совин хоёр өөр. Бидний хүсэж буй зүйл үргэлж одоогийн хамгийн зөв алхам байдаггүй тул хүслээ түр ажиглагч болгон тавих нь үнэн дохиог хамгаална.",
+        webQuery: "non attachment neutrality mindfulness decision making",
         tip: "Сэтгэл хэт хөдөлсөн, уурласан эсвэл яарсан үедээ хэзээ ч картаар мэдрэмж шалгаж болохгүй."
       },
       {
@@ -950,6 +1209,8 @@
           "Амьсгал авахдаа зүрхнээс алга руу дулаан гэрэл урсаж байна гэж төсөөлнө.",
           "Цээж уужрах ба алга бүлээцэх хоёр давхцаж байвал баттай «Тийм» дохио болно."
         ],
+        deepNote: "Гүнзгий тайлбар: Энэ аргын гол үнэ цэнэ нь «давхцал ба зөрүүг» ялгахад оршдог. Зүрхний төвд тайван амар амгалан мэдрэгдээд, зүүн алга зөөлөн дулаацах буюу татагдах нь нэгдсэн дохио болно. Харин аль нэг нь түгшүүр/эсэргүүцэл өгвөл дохио бүрэн цэвэр биш гэсэн үг.",
+        webQuery: "heart center palm meditation inner compass",
         tip: "Хэрэв алга дулаан атлаа цээж давчдаж байвал түр зогсоод дахин амьсгалж төвлөрөөрэй."
       },
       {
@@ -963,6 +1224,8 @@
           "Нүдээ аниад аягануудад хүрэлгүйгээр 5 см дээрээс алгаа барьж аль нь бүлээн болохыг таана.",
           "Өдөрт 5 удаа давтаж алганы дулаан мэдрэх чадварыг хөгжүүлнэ."
         ],
+        deepNote: "Гүнзгий тайлбар: Хүрэлгүйгээр дулаан/хүйтний ялгааг мэдрэх нь алганы гадаргуугийн нарийн мэдрэмжийг сэргээдэг. Эхлээд аягануудын байрлалыг сольж холин турших нь улам үр дүнтэй.",
+        webQuery: "hand temperature perception exercise without touching",
         tip: "Энэ дасгалыг 7 хоног хийхэд цаасан дээрх бичгийн эрчим хүчний ялгааг мэдрэх чадвар эрс сайжирна."
       },
       {
@@ -976,6 +1239,8 @@
           "Алгаа хооронд нь 3 удаа зөөлөн алгадах эсвэл хүйтэн усаар зайлна.",
           "Гүн амьсгал гаргаад дараагийн шинэ цаасаа авна."
         ],
+        deepNote: "Гүнзгий тайлбар: Заримдаа өмнөх асуулт дээр төрсөн дулаан эсвэл хүйтэн мэдрэмж хэдэн секунд үлдчихсэн байдаг. Гараа сул сэгсэрч, амьсгал гаргах нь «шинэ хуудас» нээхэд тусална.",
+        webQuery: "shaking out hands grounding reset exercise",
         tip: "Асуулт бүрийн хооронд гараа сэгсэрч цэвэрлэх нь өмнөх мэдрэмжийг тэглэх хамгийн хурдан арга."
       },
       {
@@ -989,6 +1254,8 @@
           "Жинхэнэ совин: Амьсгал тайван, алганд тодорхой бөгөөд зөөлөн нэг чиглэлийн дохио (бүлээн, таталт эсвэл цэвэр хоосрол) ирдэг.",
           "Яарсан үед ирсэн дохиог шууд шийдвэр болгохгүй түр хойшлуулна."
         ],
+        deepNote: "Гүнзгий тайлбар: Айдас ихэвчлэн «Одоо л аврагд, яар!» гэсэн түгшүүртэй уриа дагуулдаг бол тайван дохио нь чимээгүй, тодорхой, яаралгүй байдаг.",
+        webQuery: "intuition vs fear body signs calm clarity",
         tip: "Жинхэнэ мэдрэмж хэзээ ч таныг сандрааж, яаруулдаггүй — үргэлж тайван тодорхой байдаг."
       },
       {
@@ -1002,6 +1269,8 @@
           "Гурав, дөрөв дэх удаагаа асуухад алга бадайрах, хоосрох эсвэл холилдсон дохио өгч эхэлдэг.",
           "Хэрэв дохио тодорхойгүй бол тэр өдөртөө орхиод маргааш өглөө дахин шалгана."
         ],
+        deepNote: "Гүнзгий тайлбар: Нэг асуултыг хэт олон дахин шалгах нь өөрийн дохионд итгэхгүй байгаагийн дохио юм. Ийм үед асуултаа түр хаагаад «Миний арга» дэвтэрт ямар төлөвтэй байснаа бичих нь илүү ашигтай.",
+        webQuery: "overthinking decision fatigue mindfulness",
         tip: "Анхны цэвэр хариултад хүндэтгэлтэй хандах тусам таны алганы дохио улам тод, үнэн болж хөгждөг."
       },
       {
@@ -1015,6 +1284,8 @@
           "Дараагийн 3 минут: 100% үнэн ба худал 2 баримтаар калибровк хийх.",
           "Сүүлийн 5 минут: 3–5 энгийн асуулт дээр «Тийм / Үгүй» сохор карт ажиллуулж апп дээр бүртгэх."
         ],
+        deepNote: "Гүнзгий тайлбар: Дасгал хийх цагаа өдрийн ижил цагт (жишээ нь оройн тайван үед эсвэл өглөөний эхэнд) тогтоовол тархи болон бие тэр цагт амархан төвлөрдөг болдог.",
+        webQuery: "daily 10 minute mindfulness routine habit building",
         tip: "Өдөр бүр 10 минут хийх нь долоо хоногт нэг удаа 1 цаг суухаас хамаагүй илүү үр дүнтэй."
       },
       {
@@ -1028,11 +1299,13 @@
           "Дараа нь цаасан дээр асуултаа бичиж алганы дохиогоо шалгана.",
           "Логик ба алганы мэдрэмж хоёр нэг зүгт зааж байвал зоригтой алхам хийнэ; зөрж байвал шалтгааныг нь дахин нягтална."
         ],
+        deepNote: "Гүнзгий тайлбар: Тэнцвэртэй шийдвэр нь бодит мэдээлэл ба дотоод мэдрэмжийн уялдаа дээр тогтдог. Аль нэгийг нь дангаар нь шүтэлгүй хоёуланг нь сонсож сурах нь хамгийн найдвартай хандлага юм.",
+        webQuery: "combining logic and intuition decision making",
         tip: "Энэ аппын тоолуурт 50-аас дээш тэмдэглэл цугларахад та өөрийнхөө хамгийн үнэн зөв «Тийм» ба «Үгүй» дохиог бүрэн таньсан байх болно."
       }
     ];
 
-    const STORAGE_KEY = "medremj_oilgoh_app_v3";
+    const STORAGE_KEY = "medremj_oilgoh_app_v4";
 
     let state = {
       mode: "yes",
@@ -1040,13 +1313,23 @@
       custom: { yes: [], no: [] },
       notes: [],
       doneLessons: [],
-      openLessons: [1],
+      openLessons: [9],
       lessonFilter: "all"
     };
 
+    function showToast(message) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = message;
+      el.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.style.display = "none";
+      }, 2400);
+    }
+
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("medremj_oilgoh_app_v3");
         if (raw) {
           const parsed = JSON.parse(raw);
           state = Object.assign({}, state, parsed);
@@ -1056,7 +1339,7 @@
           if (!Array.isArray(state.custom.no)) state.custom.no = [];
           if (!Array.isArray(state.notes)) state.notes = [];
           if (!Array.isArray(state.doneLessons)) state.doneLessons = [];
-          if (!Array.isArray(state.openLessons)) state.openLessons = [1];
+          if (!Array.isArray(state.openLessons)) state.openLessons = [9];
         }
       } catch (e) {
         console.error(e);
@@ -1130,6 +1413,7 @@
       descEl.value = "";
       saveState();
       renderAll();
+      showToast("Мэдрэмж жагсаалтад нэмэгдлээ");
     }
 
     function resetAllCounts() {
@@ -1196,7 +1480,6 @@
         `;
       }).join("");
 
-      // Calculate totals
       const yesItems = getItemsForMode("yes");
       const noItems = getItemsForMode("no");
 
@@ -1243,6 +1526,95 @@
       }
     }
 
+    // Search & Deep Study
+    function setSearchQuery(q) {
+      document.getElementById("studySearchInput").value = q;
+      renderSearchAndStudy();
+    }
+
+    function buildWebSearchLinks(queryText) {
+      const baseTopic = queryText && queryText.trim()
+        ? `${queryText.trim()} алганы мэдрэмж бясалгал дасгал`
+        : "алганы мэдрэмж зүрхний төв бясалгал дасгал";
+      const enc = encodeURIComponent(baseTopic);
+      return {
+        label: baseTopic,
+        googleUrl: `https://www.google.com/search?q=${enc}`,
+        wikiUrl: `https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(queryText.trim() || "intuition mindfulness breathing")}`,
+        ytUrl: `https://www.youtube.com/results?search_query=${enc}`
+      };
+    }
+
+    function saveStudyToNotes(title, bodyText) {
+      const now = new Date();
+      const dateStr = now.getFullYear() + "." +
+        String(now.getMonth() + 1).padStart(2, "0") + "." +
+        String(now.getDate()).padStart(2, "0") + " " +
+        String(now.getHours()).padStart(2, "0") + ":" +
+        String(now.getMinutes()).padStart(2, "0");
+
+      state.notes.unshift({
+        id: "note_" + Date.now(),
+        category: "Гүнзгий судалгааны тэмдэглэл",
+        text: `[${title}]\n${bodyText}`,
+        date: dateStr
+      });
+
+      saveState();
+      renderNotes();
+      showToast("Судалгааны тэмдэглэл «Миний арга» дэвтэрт хадгалагдлаа");
+    }
+
+    function renderSearchAndStudy() {
+      const inputEl = document.getElementById("studySearchInput");
+      const rawQuery = inputEl ? inputEl.value.trim().toLowerCase() : "";
+      const webBox = document.getElementById("webSearchBox");
+      const resultsEl = document.getElementById("deepStudyResults");
+
+      const links = buildWebSearchLinks(rawQuery);
+      webBox.innerHTML = `
+        <div class="web-search-title">🌐 Энэ чиглэлээр шууд интернэт хайлт хийх: «${escapeHtml(links.label)}»</div>
+        <div class="web-links">
+          <a class="web-link-btn" href="${links.googleUrl}" target="_blank" rel="noopener noreferrer">🔎 Google хайлт</a>
+          <a class="web-link-btn" href="${links.ytUrl}" target="_blank" rel="noopener noreferrer">▶️ YouTube бичлэг хайх</a>
+          <a class="web-link-btn" href="${links.wikiUrl}" target="_blank" rel="noopener noreferrer">📖 Википедиа хайх</a>
+        </div>
+      `;
+
+      const matches = DEEP_STUDY_ARTICLES.filter(art => {
+        if (!rawQuery) return true;
+        const hay = `${art.title} ${art.keywords} ${art.body}`.toLowerCase();
+        return hay.includes(rawQuery);
+      });
+
+      if (!matches.length) {
+        resultsEl.innerHTML = `
+          <div class="deep-card">
+            <p class="deep-card-body" style="margin:0;">
+              «${escapeHtml(rawQuery)}» үгээр апп доторх бэлэн өгүүлэл олдсонгүй. Дээрх <b>Google хайлт</b> эсвэл <b>YouTube бичлэг хайх</b> товчоор шууд интернэтээс судлах боломжтой.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      resultsEl.innerHTML = matches.map(art => {
+        const artWeb = buildWebSearchLinks(art.webQuery);
+        return `
+          <div class="deep-card">
+            <div class="deep-card-head">
+              <h3 class="deep-card-title">${escapeHtml(art.title)}</h3>
+            </div>
+            <div class="deep-card-body">${escapeHtml(art.body)}</div>
+            <div class="deep-actions">
+              <a class="btn-soft" href="${artWeb.googleUrl}" target="_blank" rel="noopener noreferrer">🌐 Энэ сэдвээр хайх</a>
+              <button type="button" class="btn-soft green" onclick='saveStudyToNotes(${JSON.stringify(art.title)}, ${JSON.stringify(art.body)})'>💾 Дэвтэрт хадгалах</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
     // Method Notes
     function saveMethodNote() {
       const catEl = document.getElementById("noteCategory");
@@ -1270,6 +1642,7 @@
       textEl.value = "";
       saveState();
       renderNotes();
+      showToast("Тэмдэглэл хадгалагдлаа");
     }
 
     function deleteNote(id) {
@@ -1337,6 +1710,7 @@
       container.innerHTML = filtered.map(lesson => {
         const isDone = state.doneLessons.includes(lesson.num);
         const isOpen = state.openLessons.includes(lesson.num);
+        const lessonSearch = buildWebSearchLinks(lesson.webQuery || lesson.title);
         return `
           <div class="lesson-item ${isDone ? 'done' : ''} ${isOpen ? 'open' : ''}">
             <div class="lesson-head" onclick="toggleLessonOpen(${lesson.num})">
@@ -1354,7 +1728,12 @@
               <ol class="lesson-steps">
                 ${lesson.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}
               </ol>
+              ${lesson.deepNote ? `<div class="lesson-deep-box">${escapeHtml(lesson.deepNote)}</div>` : ''}
               <div class="lesson-tip">💡 Багшийн зөвлөмж: ${escapeHtml(lesson.tip)}</div>
+              <div class="deep-actions" style="margin-top: 10px;">
+                <a class="btn-soft" href="${lessonSearch.googleUrl}" target="_blank" rel="noopener noreferrer">🔍 Энэ хичээлээр хайх</a>
+                <button type="button" class="btn-soft green" onclick='saveStudyToNotes(${JSON.stringify(lesson.title)}, ${JSON.stringify(lesson.deepNote || lesson.intro)})'>💾 Дэвтэрт хадгалах</button>
+              </div>
               <button type="button" class="btn-done" onclick="toggleLessonDone(event, ${lesson.num})">
                 ${isDone ? '✓ Судалсан хичээл (Цуцлах)' : 'Хичээлийг судалсан гэж тэмдэглэх'}
               </button>
@@ -1421,6 +1800,10 @@
       updateTimerUI();
     }
 
+    function scrollToSearch() {
+      document.getElementById("searchSection").scrollIntoView({ behavior: "smooth" });
+    }
+
     function scrollToLessons() {
       document.getElementById("lessonsSection").scrollIntoView({ behavior: "smooth" });
     }
@@ -1439,6 +1822,7 @@
 
     function renderAll() {
       renderFeelingsAndSummary();
+      renderSearchAndStudy();
       renderNotes();
       renderLessons();
     }
