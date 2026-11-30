@@ -1,1036 +1,1834 @@
 <!DOCTYPE html>
 <html lang="mn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Мэдрэмжээ ойлгох нь</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-        @keyframes plusFloat {
-            0% { opacity: 1; transform: translateY(0) scale(0.95); }
-            100% { opacity: 0; transform: translateY(-28px) scale(1.1); }
-        }
-        .plus-float {
-            animation: plusFloat 0.65s ease-out forwards;
-            pointer-events: none;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Мэдрэмжээ ойлгох нь</title>
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #1c2822;
+      --muted: #5a6b62;
+      --border: #dce5df;
+      --yes: #15803d;
+      --yes-light: #dcfce7;
+      --yes-border: #86efac;
+      --no: #b91c1c;
+      --no-light: #fee2e2;
+      --no-border: #fca5a5;
+      --accent: #0f766e;
+      --accent-light: #ccfbf1;
+      --gold: #b45309;
+      --gold-light: #fef3c7;
+      --blue: #1d4ed8;
+      --blue-light: #dbeafe;
+      --shadow: 0 4px 14px rgba(15, 35, 25, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 52px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #0f5132 0%, #157347 100%);
+      color: #ffffff;
+      padding: 22px 18px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .palm-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    .header p {
+      margin: 8px 0 0;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ghost:active {
+      transform: scale(0.97);
+    }
+
+    /* Mode Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 14px 10px;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: var(--shadow);
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn span.sub {
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .tab-btn.active-yes {
+      background: var(--yes);
+      color: #ffffff;
+      border-color: var(--yes);
+    }
+
+    .tab-btn.active-no {
+      background: var(--no);
+      color: #ffffff;
+      border-color: var(--no);
+    }
+
+    /* Summary Compass Card */
+    .compass-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .compass-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .compass-bar {
+      height: 10px;
+      background: #e5ece8;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 8px;
+    }
+
+    .compass-yes-fill {
+      background: var(--yes);
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .compass-no-fill {
+      background: var(--no);
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .compass-top-signal {
+      font-size: 13px;
+      color: var(--text);
+      background: #f8faf9;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+    }
+
+    /* Add Custom Feeling Box */
+    .add-box {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .add-box h2 {
+      margin: 0 0 4px;
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+
+    .add-box p {
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      font-family: inherit;
+      margin-bottom: 9px;
+      background: #fbfdfc;
+      color: var(--text);
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .btn-primary.mode-yes {
+      background: var(--yes);
+    }
+
+    .btn-primary.mode-no {
+      background: var(--no);
+    }
+
+    .btn-primary.mode-accent {
+      background: var(--accent);
+    }
+
+    /* Feeling Cards List */
+    .section-label {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      margin: 14px 2px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .feelings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .feeling-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.08s ease, border-color 0.15s ease;
+    }
+
+    .feeling-card:active {
+      transform: scale(0.985);
+    }
+
+    .feeling-card.yes-card:hover,
+    .feeling-card.yes-card.has-count {
+      border-color: var(--yes-border);
+    }
+
+    .feeling-card.no-card:hover,
+    .feeling-card.no-card.has-count {
+      border-color: var(--no-border);
+    }
+
+    .feeling-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .num-pill {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .yes-card .num-pill {
+      background: var(--yes-light);
+      color: var(--yes);
+    }
+
+    .no-card .num-pill {
+      background: var(--no-light);
+      color: var(--no);
+    }
+
+    .feeling-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .custom-badge {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--gold-light);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .feeling-desc {
+      font-size: 12.8px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .feeling-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .count-box {
+      min-width: 54px;
+      padding: 6px 8px;
+      border-radius: 12px;
+      text-align: center;
+      background: #f3f6f4;
+      border: 1px solid var(--border);
+    }
+
+    .yes-card.has-count .count-box {
+      background: var(--yes-light);
+      border-color: var(--yes-border);
+      color: var(--yes);
+    }
+
+    .no-card.has-count .count-box {
+      background: var(--no-light);
+      border-color: var(--no-border);
+      color: var(--no);
+    }
+
+    .count-num {
+      display: block;
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .count-unit {
+      font-size: 10.5px;
+      font-weight: 600;
+      opacity: 0.8;
+    }
+
+    .mini-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-btn:active {
+      background: #eef2f0;
+    }
+
+    /* Section Blocks */
+    .panel-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+
+    .panel-sub {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Search & Deep Study Section */
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .search-row .input-field {
+      margin-bottom: 0;
+      flex: 1;
+    }
+
+    .btn-search {
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13.5px;
+      padding: 0 15px;
+      border-radius: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .quick-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .quick-tag {
+      border: 1px solid var(--border);
+      background: #f8faf9;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .quick-tag:hover {
+      border-color: var(--accent);
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .web-search-box {
+      background: #f0f7ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .web-search-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+
+    .web-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .web-link-btn {
+      text-decoration: none;
+      background: #ffffff;
+      color: var(--blue);
+      border: 1px solid #93c5fd;
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .deep-card {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 10px;
+      background: #fcfdfb;
+    }
+
+    .deep-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .deep-card-title {
+      margin: 0;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .deep-card-body {
+      margin: 6px 0 10px;
+      font-size: 13px;
+      color: #2c3b34;
+      white-space: pre-line;
+    }
+
+    .deep-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-soft {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-soft.green {
+      border-color: var(--yes-border);
+      background: var(--yes-light);
+      color: var(--yes);
+    }
+
+    /* My Method Notes */
+    .note-item {
+      background: #f8faf9;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-top: 10px;
+    }
+
+    .note-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .note-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+
+    .note-date {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .note-text {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      white-space: pre-wrap;
+    }
+
+    /* Breathing Timer */
+    .timer-box {
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 100%);
+      border: 1.5px solid #99f6e4;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+
+    .timer-display {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--accent);
+      margin: 4px 0;
+    }
+
+    .timer-guide {
+      font-size: 13px;
+      font-weight: 700;
+      color: #115e59;
+      min-height: 20px;
+      margin-bottom: 10px;
+    }
+
+    .timer-btns {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-timer {
+      border: none;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-timer.secondary {
+      background: #ffffff;
+      color: var(--accent);
+      border: 1px solid #99f6e4;
+    }
+
+    /* Lessons Filter & Accordion */
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: #f8faf9;
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .lesson-item {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .lesson-item.done {
+      border-color: #86efac;
+      background: #fcfffd;
+    }
+
+    .lesson-head {
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .lesson-head-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lesson-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .lesson-item.done .lesson-num {
+      background: var(--yes);
+      color: #ffffff;
+    }
+
+    .lesson-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .lesson-cat {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .lesson-body {
+      display: none;
+      padding: 0 14px 14px;
+      border-top: 1px dashed var(--border);
+      font-size: 13.5px;
+      color: #26352e;
+    }
+
+    .lesson-item.open .lesson-body {
+      display: block;
+    }
+
+    .lesson-body p {
+      margin: 10px 0;
+    }
+
+    .lesson-steps {
+      margin: 8px 0;
+      padding-left: 18px;
+    }
+
+    .lesson-steps li {
+      margin-bottom: 6px;
+    }
+
+    .lesson-deep-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      font-size: 12.8px;
+      color: #14532d;
+      white-space: pre-line;
+    }
+
+    .lesson-tip {
+      background: var(--gold-light);
+      color: #78350f;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .btn-done {
+      margin-top: 10px;
+      width: 100%;
+      padding: 9px;
+      border-radius: 10px;
+      border: 1.5px solid var(--yes);
+      background: #ffffff;
+      color: var(--yes);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .lesson-item.done .btn-done {
+      background: var(--yes);
+      color: #ffffff;
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1c2822;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      z-index: 999;
+      display: none;
+    }
+  </style>
 </head>
-<body class="bg-stone-50 text-slate-800 min-h-screen flex flex-col">
-
-    <!-- 1. Толгой хэсэг -->
-    <header class="bg-white border-b border-stone-200 sticky top-0 z-30 shadow-xs">
-        <div class="max-w-4xl mx-auto px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div class="flex items-start sm:items-center gap-3">
-                <div class="w-11 h-11 rounded-2xl bg-teal-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/>
-                        <path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/>
-                        <path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/>
-                        <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
-                    </svg>
-                </div>
-                <div>
-                    <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-tight">Мэдрэмжээ ойлгох нь</h1>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-                        Алгандаа мэдрэгдэх дохиог цаасан дээрх асуулт ба «Тийм / Үгүй» картаар шалгаж, тоолон өөрийн үнэн зөв мэдрэмжийг таньж суралцаарай.
-                    </p>
-                </div>
-            </div>
-            <button id="btn-reset-open" type="button" class="self-end sm:self-center shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition cursor-pointer">
-                Тэглэх
-            </button>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <div class="header-top">
+        <div class="header-title-wrap">
+          <div class="palm-badge">✋</div>
+          <div>
+            <h1>Мэдрэмжээ ойлгох нь</h1>
+            <p>Алганы дохиогоор «Тийм / Зөв» ба «Үгүй / Буруу» мэдрэмжийг таньж сурах дасгал</p>
+          </div>
         </div>
-    </header>
-
-    <!-- Үндсэн хэсэг -->
-    <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 space-y-6">
-
-        <!-- 2. Горимын табууд: Тийм / Зөв ба Үгүй / Буруу -->
-        <section aria-label="Мэдрэмжийн горим">
-            <div class="grid grid-cols-2 gap-3 p-1.5 bg-stone-200/80 rounded-2xl">
-                <button id="tab-yes" type="button" onclick="selectMode('yes')"
-                    class="py-3 px-4 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-pointer bg-emerald-600 text-white shadow-sm">
-                    <span>Тийм / Зөв</span>
-                    <span id="badge-yes" class="text-xs px-2 py-0.5 rounded-full bg-white/25 font-extrabold">0 удаа</span>
-                </button>
-                <button id="tab-no" type="button" onclick="selectMode('no')"
-                    class="py-3 px-4 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-pointer text-slate-700 hover:bg-white/70">
-                    <span>Үгүй / Буруу</span>
-                    <span id="badge-no" class="text-xs px-2 py-0.5 rounded-full bg-stone-300 text-slate-800 font-extrabold">0 удаа</span>
-                </button>
-            </div>
-        </section>
-
-        <!-- Идэвхтэй горимын хайрцаг -->
-        <section id="mode-panel" class="rounded-3xl p-4 sm:p-6 bg-emerald-50/70 border border-emerald-200 space-y-5">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                    <h2 id="mode-title" class="text-lg sm:text-xl font-extrabold text-emerald-950">
-                        «Тийм / Зөв» мэдрэмжийн жишээнүүд
-                    </h2>
-                    <p id="mode-desc" class="text-xs sm:text-sm text-emerald-900/75 mt-0.5">
-                        Карт эргүүлэхэд «ТИЙМ» таарсан бол алганд төрсөн мэдрэмжийг дарж +1 тоолно уу.
-                    </p>
-                </div>
-                <span id="mode-item-count" class="text-xs font-bold px-3 py-1.5 rounded-full bg-white text-slate-700 border border-stone-200 self-start sm:self-center">
-                    10 жишээ
-                </span>
-            </div>
-
-            <!-- 3. Өөрийн мэдрэмж бичиж хадгалах хэсэг (10 жишээний ДЭЭР) -->
-            <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200/90 shadow-2xs">
-                <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mb-1">
-                    Өөр мэдрэмж төрсөн үү? Өөрийн үгээр нэмэх
-                </h3>
-                <p class="text-xs text-slate-500 mb-3">
-                    Бичсэн мэдрэмж одоогийн сонгосон горимын (<span id="custom-mode-label" class="font-bold text-emerald-700">Тийм / Зөв</span>) 10 жишээний дээр карт болж нэмэгдэнэ.
-                </p>
-                <form id="custom-form" class="flex flex-col sm:flex-row gap-2.5">
-                    <input id="custom-title" type="text" maxlength="60" required
-                        placeholder="Мэдрэмжийн нэр (жишээ: Алганы төв бүлээцэх)..."
-                        class="flex-1 px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-300 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
-                    <input id="custom-desc" type="text" maxlength="90"
-                        placeholder="Тайлбар (заавал биш)..."
-                        class="flex-1 px-3.5 py-2.5 rounded-xl bg-stone-50 border border-stone-300 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
-                    <button id="btn-add-custom" type="submit"
-                        class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition cursor-pointer shrink-0">
-                        + Хадгалах
-                    </button>
-                </form>
-            </div>
-
-            <!-- 4. Дарахад бэлэн картууд (Өөрийн нэмсэн + 10 бэлэн жишээ) -->
-            <div id="cards-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <!-- JS-ээр зурна -->
-            </div>
-        </section>
-
-        <!-- 5. Үндсэн дохионы харьцуулалт -->
-        <section class="bg-white rounded-3xl p-5 sm:p-6 border border-stone-200 shadow-2xs space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                    <h2 class="text-lg font-extrabold text-slate-900">Үндсэн дохионы харьцуулалт</h2>
-                    <p class="text-xs sm:text-sm text-slate-500">
-                        Нийт дарсан тоо, эзлэх хувь болон хамгийн олон удаа мэдрэгдсэн дохионууд.
-                    </p>
-                </div>
-                <span id="summary-total-badge" class="text-xs font-bold px-3 py-1.5 rounded-full bg-stone-100 text-slate-700 self-start sm:self-center">
-                    Нийт: 0 удаа
-                </span>
-            </div>
-
-            <!-- Хувийн үзүүлэлт -->
-            <div class="space-y-1.5">
-                <div class="flex justify-between text-xs font-bold">
-                    <span id="pct-yes-text" class="text-emerald-700">Тийм / Зөв: 0 (0%)</span>
-                    <span id="pct-no-text" class="text-rose-700">Үгүй / Буруу: 0 (0%)</span>
-                </div>
-                <div class="w-full h-3 rounded-full bg-stone-200 overflow-hidden flex">
-                    <div id="bar-yes" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
-                    <div id="bar-no" class="bg-rose-500 h-full transition-all duration-300" style="width: 0%"></div>
-                </div>
-            </div>
-
-            <!-- Шилдэг мэдрэмжүүд -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-                <div class="rounded-2xl p-4 bg-emerald-50/70 border border-emerald-200">
-                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-emerald-900 mb-2">
-                        Хамгийн их мэдрэгдсэн «Тийм / Зөв» дохио
-                    </h3>
-                    <div id="top-yes-list" class="space-y-1.5 text-xs text-slate-700">
-                        <p class="text-slate-400 italic">Тэмдэглэл хараахан алга байна.</p>
-                    </div>
-                </div>
-                <div class="rounded-2xl p-4 bg-rose-50/70 border border-rose-200">
-                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-rose-900 mb-2">
-                        Хамгийн их мэдрэгдсэн «Үгүй / Буруу» дохио
-                    </h3>
-                    <div id="top-no-list" class="space-y-1.5 text-xs text-slate-700">
-                        <p class="text-slate-400 italic">Тэмдэглэл хараахан алга байна.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 6. Миний нээсэн арга, туршлага -->
-        <section class="bg-white rounded-3xl p-5 sm:p-6 border border-amber-200 shadow-2xs space-y-4">
-            <div>
-                <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Миний нээсэн арга, туршлага</h2>
-                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-                    Цаасан дээр асуулт бичиж, «Тийм / Үгүй» картаар шалгах явцад өөрийн олж мэдсэн арга, зуршил, тэмдэглэлээ энд хадгалаарай.
-                </p>
-            </div>
-
-            <form id="method-form" class="bg-amber-50/70 rounded-2xl p-4 border border-amber-200/80 space-y-3">
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                    <input id="method-title" type="text" maxlength="80" required
-                        placeholder="Гарчиг (жишээ: Картыг 7 см зайд барихад тод байна)..."
-                        class="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
-                    <select id="method-category"
-                        class="px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
-                        <option value="Амьсгал & Бэлтгэл">Амьсгал & Бэлтгэл</option>
-                        <option value="Карт & Зай">Карт & Зай</option>
-                        <option value="Сэтгэл зүй">Сэтгэл зүй</option>
-                        <option value="Миний арга">Миний арга</option>
-                    </select>
-                </div>
-                <textarea id="method-notes" rows="3" maxlength="800" required
-                    placeholder="Өөрийн мэдсэн арга, яаж хийвэл илүү тодорхой мэдрэгдэж байгааг дэлгэрэнгүй бичнэ үү..."
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
-                <div class="flex justify-end">
-                    <button type="submit"
-                        class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm transition cursor-pointer">
-                        Тэмдэглэл хадгалах
-                    </button>
-                </div>
-            </form>
-
-            <div id="methods-list" class="space-y-2.5">
-                <!-- JS-ээр зурна -->
-            </div>
-        </section>
-
-        <!-- 7 & 8. 60 сек Амьсгал/Төвлөрлийн цаг + Багшийн 15 бүрэн хичээл -->
-        <section class="bg-slate-900 text-stone-100 rounded-3xl p-5 sm:p-7 shadow-lg space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
-                <div>
-                    <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/30 mb-2">
-                        Багшийн 15 бүрэн хичээл • Техник, Дасгал, Бясалгал
-                    </span>
-                    <h2 class="text-xl sm:text-2xl font-extrabold text-white">
-                        Цаас ба «Тийм / Үгүй» картаар алганы мэдрэмж унших сургалт
-                    </h2>
-                    <p class="text-xs sm:text-sm text-slate-300 mt-1">
-                        Хэрэглэгч та цаасан дээр асуултаа бичиж, «Тийм / Үгүй» карт ашиглан алганы дохиог уншиж сурахад шаардлагатай бүх бясалгал, дасгал, дүрмийг энд багтаалаа.
-                    </p>
-                </div>
-
-                <!-- Явцын самбар -->
-                <div class="bg-white/10 border border-white/15 rounded-2xl px-4 py-3 shrink-0 min-w-[175px]">
-                    <div class="flex justify-between text-xs font-bold mb-1.5">
-                        <span class="text-slate-300">Судалсан явц:</span>
-                        <span id="progress-label" class="text-amber-300">0 / 15</span>
-                    </div>
-                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-                        <div id="progress-bar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 7. Интерактив 60 секундийн амьсгал ба төвлөрлийн цаг -->
-            <div class="bg-slate-800/90 border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div class="space-y-1">
-                    <div class="flex items-center gap-2 flex-wrap">
-                        <h3 class="text-sm sm:text-base font-extrabold text-white">60 секундийн Амьсгал ба Төвлөрлийн цаг</h3>
-                        <span id="breath-phase-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300">
-                            Бэлэн
-                        </span>
-                        <span id="breath-count-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300">
-                            Амьсгал: 0 удаа
-                        </span>
-                    </div>
-                    <p id="breath-guide" class="text-xs text-slate-300">
-                        4 секунд хамраар амьсгал авч, 6 секунд амаар зөөлөн гаргана (1 мөчлөг = 10 сек). Алгандаа анхаарлаа төвлөрүүлээрэй.
-                    </p>
-                </div>
-                <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
-                    <div id="timer-display" class="px-3.5 py-2 rounded-xl bg-slate-950 border border-white/15 font-mono text-lg font-extrabold text-amber-300">
-                        01:00
-                    </div>
-                    <button id="btn-timer-start" type="button" onclick="toggleTimer()"
-                        class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition cursor-pointer">
-                        Эхлүүлэх
-                    </button>
-                    <button type="button" onclick="resetTimer()"
-                        class="px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition cursor-pointer">
-                        Шинэчлэх
-                    </button>
-                </div>
-            </div>
-
-            <!-- Сэдвийн шүүлтүүр -->
-            <div class="flex flex-wrap gap-2" id="lesson-filters">
-                <button type="button" data-topic="all" onclick="filterLessons('all')"
-                    class="topic-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-600 text-white cursor-pointer">
-                    Бүгд (15)
-                </button>
-                <button type="button" data-topic="meditation" onclick="filterLessons('meditation')"
-                    class="topic-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 text-slate-200 cursor-pointer">
-                    Бясалгал & Амьсгал
-                </button>
-                <button type="button" data-topic="palm" onclick="filterLessons('palm')"
-                    class="topic-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 text-slate-200 cursor-pointer">
-                    Алганы дасгал
-                </button>
-                <button type="button" data-topic="card" onclick="filterLessons('card')"
-                    class="topic-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 text-slate-200 cursor-pointer">
-                    Цаас & Карт
-                </button>
-                <button type="button" data-topic="mindset" onclick="filterLessons('mindset')"
-                    class="topic-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 text-slate-200 cursor-pointer">
-                    Сэтгэл зүй & Дүрэм
-                </button>
-            </div>
-
-            <!-- 15 Хичээлийн жагсаалт -->
-            <div id="lessons-container" class="space-y-3">
-                <!-- JS-ээр зурна -->
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Тэглэх баталгаажуулах цонх -->
-    <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-xl space-y-4">
-            <h3 class="text-lg font-extrabold text-slate-900 text-center">Тоолуурыг тэглэх үү?</h3>
-            <p class="text-xs sm:text-sm text-slate-500 text-center">
-                Та зөвхөн дарсан тоог 0 болгох эсвэл нэмсэн мэдрэмжүүдийг цэвэрлэж анхны 10 жишээнд оруулж болно.
-            </p>
-            <div class="space-y-2">
-                <button type="button" onclick="resetCountsOnly()"
-                    class="w-full py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm cursor-pointer">
-                    Зөвхөн тоолуурыг 0 болгох
-                </button>
-                <button type="button" onclick="resetSensationsFull()"
-                    class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm cursor-pointer">
-                    Мэдрэмжүүдийг анхны байдалд оруулах
-                </button>
-                <button type="button" onclick="closeResetModal()"
-                    class="w-full py-2.5 px-4 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-700 font-bold text-sm cursor-pointer">
-                    Болих
-                </button>
-            </div>
-        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-ghost" onclick="scrollToSearch()">🔍 Хайлт &amp; Судалгаа</button>
+        <button type="button" class="btn-ghost" onclick="scrollToLessons()">📚 15 Хичээл</button>
+        <button type="button" class="btn-ghost" onclick="scrollToNotes()">✍️ Миний арга</button>
+        <button type="button" class="btn-ghost" onclick="resetAllCounts()">🔄 Тэглэх</button>
+      </div>
     </div>
 
-    <!-- Мэдэгдлийн зурвас -->
-    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-semibold shadow-lg"></div>
+    <!-- Mode Switch Tabs -->
+    <div class="tabs">
+      <button type="button" id="tabYes" class="tab-btn active-yes" onclick="switchMode('yes')">
+        <span>✅ Тийм / Зөв</span>
+        <span class="sub" id="tabYesCount">Нийт: 0 удаа</span>
+      </button>
+      <button type="button" id="tabNo" class="tab-btn" onclick="switchMode('no')">
+        <span>❌ Үгүй / Буруу</span>
+        <span class="sub" id="tabNoCount">Нийт: 0 удаа</span>
+      </button>
+    </div>
 
-    <script>
-        const STORAGE_KEY = 'medremj_oilgoh_ni_v3';
+    <!-- Compass Summary -->
+    <div class="compass-card">
+      <div class="compass-header">
+        <span>🧭 Алганы дохионы харьцуулалт</span>
+        <span id="compassRatio">0% / 0%</span>
+      </div>
+      <div class="compass-bar">
+        <div id="yesFill" class="compass-yes-fill" style="width: 50%"></div>
+        <div id="noFill" class="compass-no-fill" style="width: 50%"></div>
+      </div>
+      <div class="compass-top-signal" id="topSignalText">
+        Алганд төрсөн мэдрэмжийн карт дээр дарж өөрийн үндсэн дохиог тодорхойлоорой.
+      </div>
+    </div>
 
-        // 10 бэлэн жишээ: Тийм / Зөв
-        const BUILTIN_YES = [
-            { id: 'y1', title: 'Дулаан урсгал', desc: 'Алганы голд зөөлөн, таатай дулаан урсах мэдрэмж', count: 0, custom: false },
-            { id: 'y2', title: 'Алганы төвд чичирхийлэл / ирвэгнэх', desc: 'Алганы голд нарийн чичирхийлэл эсвэл зөөлөн ирвэгнэл мэдрэгдэх', count: 0, custom: false },
-            { id: 'y3', title: 'Зөөлөн соронзон таталт', desc: 'Алга карт руу зөөлөн татагдах эсвэл соронзон мэт ойртох', count: 0, custom: false },
-            { id: 'y4', title: 'Тайван хүндийн мэдрэмж', desc: 'Сандралгүй, төвлөрсөн, тогтвортой хөнгөн жин мэдрэгдэх', count: 0, custom: false },
-            { id: 'y5', title: 'Алга тэлэх / нээгдэх мэт', desc: 'Алга суларч, өргөсөж нээгдэж байгаа мэт мэдрэмж', count: 0, custom: false },
-            { id: 'y6', title: 'Зөөлөн лугшилт', desc: 'Алганы төвд тайван, жигд судасны лугшилт мэдрэгдэх', count: 0, custom: false },
-            { id: 'y7', title: 'Төв хэсэгт гэрэл/эрчим хурах', desc: 'Алганы яг дунд цэгт энерги төвлөрч хуримтлагдах', count: 0, custom: false },
-            { id: 'y8', title: 'Амьсгалтай зэрэгцэн зөөлрөх', desc: 'Амьсгал гаргах бүрт алга улам зөөлөрч тайвшрах', count: 0, custom: false },
-            { id: 'y9', title: 'Хөнгөн чийглэг/бүлээн долгион', desc: 'Алгаар зөөлөн бүлээн долгион гүйх шиг мэдрэмж', count: 0, custom: false },
-            { id: 'y10', title: 'Тогтвортой амар амгалан', desc: 'Эргэлзээ арилж, дотор уужирч тайван болох дохио', count: 0, custom: false }
-        ];
+    <!-- Add Custom Feeling (Placed ABOVE the 10 examples) -->
+    <div class="add-box">
+      <h2 id="addBoxTitle">➕ Өөр мэдрэмж төрсөн үү? Өөрийн үгээр хадгалах</h2>
+      <p id="addBoxSub">Хадгалмагц доорх «Тийм / Зөв» жагсаалтын хамгийн эхэнд товч болж нэмэгдэнэ.</p>
+      <input type="text" id="customTitleInput" class="input-field" placeholder="Мэдрэмжийн нэр (жишээ: Алганы гол бүлээн оргих)..." />
+      <input type="text" id="customDescInput" class="input-field" placeholder="Тайлбар (заавал биш)..." />
+      <button type="button" id="addCustomBtn" class="btn-primary mode-yes" onclick="addCustomFeeling()">+ Жагсаалтад нэмэх</button>
+    </div>
 
-        // 10 бэлэн жишээ: Үгүй / Буруу
-        const BUILTIN_NO = [
-            { id: 'n1', title: 'Хүйтэн / сэрүүн жин', desc: 'Алга гэнэт сэрүү татах эсвэл хүйтэн жин дарах мэт болох', count: 0, custom: false },
-            { id: 'n2', title: 'Хоосрох / мэдрэмж алга болох', desc: 'Алганд ямар ч холбоо мэдрэгдэхгүй хоосон болох', count: 0, custom: false },
-            { id: 'n3', title: 'Түлхэлт / няцаах мэдрэмж', desc: 'Карт дээр алга барихад зөөлөн түлхэх, холдуулах мэт болох', count: 0, custom: false },
-            { id: 'n4', title: 'Алга чангарах / хөших', desc: 'Алганы булчин агшиж чангарах, хөшүүн болох', count: 0, custom: false },
-            { id: 'n5', title: 'Эвгүй хатгалт / жижиг цочрол', desc: 'Хуруу эсвэл алганд жижиг хатгалт, огцом цочрол мэдрэгдэх', count: 0, custom: false },
-            { id: 'n6', title: 'Агших / хумигдах мэдрэмж', desc: 'Алга өөрийн эрхгүй хумигдаж агших дохио', count: 0, custom: false },
-            { id: 'n7', title: 'Хэт хүнд / дарах мэдрэмж', desc: 'Гар хүндэрч, доош татаж дарамтлах мэт мэдрэгдэх', count: 0, custom: false },
-            { id: 'n8', title: 'Тархай бутархай / тогтворгүй дохио', desc: 'Мэдрэмж тогтворгүй, үсэрч тархай бутархай болох', count: 0, custom: false },
-            { id: 'n9', title: 'Хуурайших / хөшүүн болох', desc: 'Алга хуурайшиж, эвгүй ширүүн, хөшүүн болох', count: 0, custom: false },
-            { id: 'n10', title: 'Түгшүүр / дотор эвгүйрхэх', desc: 'Алганы дохиотой зэрэгцэн дотор тавгүйрхэх, болгоомжлох мэдрэмж', count: 0, custom: false }
-        ];
+    <!-- List Title -->
+    <div class="section-label">
+      <span id="listSectionTitle">✅ «ТИЙМ / ЗӨВ» МЭДРЭМЖИЙН ЖИШЭЭНҮҮД</span>
+      <span id="listCountLabel">10 жишээ</span>
+    </div>
 
-        // Багшийн 15 бүрэн хичээл
-        const LESSONS = [
-            {
-                num: 1, topic: 'meditation', topicLabel: 'Бясалгал & Амьсгал',
-                title: 'Гүн амьсгалын бясалгалаар оюун санааг тайвшруулах нь',
-                desc: 'Карт барихаас өмнө тархины яарсан бодлыг намжааж, алганы мэдрэхүйд суваг нээх анхны бясалгал.',
-                steps: [
-                    'Сандал дээр нуруугаа цэх, хөлөө шалан дээр тэгш тавьж сууна.',
-                    '4 секунд хамраар гүн амьсгал авч, 6 секунд амаар удаан, зөөлөн гаргана.',
-                    'Амьсгал гаргах бүрт мөр, гар, хурууны булчинг суллаж, анхаарлыг алганы төвд авчирна.',
-                    'Дээрх 60 секундийн цагийг ашиглан дор хаяж 5–6 удаа тайван амьсгална.'
-                ],
-                note: 'Яаран карт баривал өөрийн бодол мэдрэмжтэй холилдоно.'
-            },
-            {
-                num: 2, topic: 'palm', topicLabel: 'Алганы дасгал',
-                title: 'Алганы мэдрэгчийг сэрээх «Дулаан бөмбөлөг» дасгал',
-                desc: 'Алганы мэдрэлийн төгсгөлүүд болон дулаан-хүйтний мэдрэмжийг идэвхжүүлэх биеийн дасгал.',
-                steps: [
-                    'Хоёр алгаа 15 секунд зөөлөн үрж бүлээцүүлнэ.',
-                    'Алгаа салгаад өөд өөдөөс нь 10–12 см зайтай барьж, хооронд нь дулаан бөмбөлөг байна гэж төсөөлнө.',
-                    'Алгаа аажмаар 4 см ойртуулж, буцаагаад 15 см холдуулан таталцал/түлхэлтийг ажиглана.',
-                    '1 минут хийсний дараа алганы төв хэрхэн амьд, мэдрэмтгий болсныг тэмдэглэнэ.'
-                ],
-                note: 'Алга хэт хүйтэн эсвэл хөшүүн үед энэ дасгалаар заавал халааж эхлээрэй.'
-            },
-            {
-                num: 3, topic: 'card', topicLabel: 'Цаас & Карт',
-                title: 'Цаасан дээр асуулт бичих зөв зарчим',
-                desc: 'Асуултыг цаасан дээр тодорхой бичиж, «Тийм / Үгүй» хариултад тохируулах арга.',
-                steps: [
-                    'Шалгах гэж буй асуултаа цаасан дээр тод, гаргацтай бичнэ (зөвхөн дотроо бодох биш цаасан дээр буулгах нь анхаарлыг төвлөрүүлдэг).',
-                    'Асуултыг зөвхөн «Тийм» эсвэл «Үгүй» гэж хариулагдахаар богино, тодорхой бичнэ.',
-                    'Сайн жишээ: «Энэ санал миний одоогийн зорилгод нийцэх үү?»',
-                    'Зайлсхийх жишээ: «Би яах ёстой вэ?» (Хариулт нь тодорхой бус).'
-                ],
-                note: 'Нэг цаасан дээр нэг асуулт бичиж, давхар асуулт бүү холь.'
-            },
-            {
-                num: 4, topic: 'card', topicLabel: 'Цаас & Карт',
-                title: '«Тийм / Үгүй» карт бэлтгэх ба Сохор холилт',
-                desc: 'Тархины таамаглалыг хааж, жинхэнэ мэдрэмжийг шалгах үндсэн техник.',
-                steps: [
-                    'Ижил хэмжээтэй хоёр цаасан дээр нэгийг нь «ТИЙМ», нөгөөг нь «ҮГҮЙ» гэж бичнэ (ар тал нь ялгагдахгүй байх ёстой).',
-                    'Хоёр картыг доош харуулан ширээн дээр тавиад, харахгүйгээр байрыг нь хэд хэдэн удаа холино.',
-                    'Цаасан дээрх асуултаа уншаад эхний карт дээр, дараа нь хоёр дахь карт дээр алгаа барьж мэдрэмжээ харьцуулна.',
-                    'Дараа нь картыг эргүүлж «ТИЙМ» дээр ямар мэдрэмж, «ҮГҮЙ» дээр ямар мэдрэмж төрснийг апп дээр дарж тоолно.'
-                ],
-                note: 'Аль карт хаана байгааг мэдэхгүй байх нь хуурамч хүлээлтээс хамгаална.'
-            },
-            {
-                num: 5, topic: 'palm', topicLabel: 'Алганы дасгал',
-                title: 'Картнаас алга барих зай ба Гарын байрлал',
-                desc: 'Хамгийн цэвэр дохиог хүлээн авах зайн тохируулга.',
-                steps: [
-                    'Карт дээр алгаа шууд шүргүүлэхгүй, дээгүүр нь 5–10 см өндөрт барина.',
-                    'Хуруунуудаа хэт тэнийлгэхгүй, хэт атгахгүй, байгалийн зөөлөн хэлбэртэй байлгана.',
-                    'Бугуй, тохойгоо чангалахгүй; гар чилэхгүй байх тав тухтай зайг өөртөө тааруулна.'
-                ],
-                note: 'Өөрт хамгийн тод мэдрэгддэг зайг олбол «Миний нээсэн арга» хэсэгт бичиж хадгалаарай.'
-            },
-            {
-                num: 6, topic: 'palm', topicLabel: 'Алганы дасгал',
-                title: 'Эхний 3–5 секундийн цэвэр хариуг барих',
-                desc: 'Оюун ухаан эргэлзэж эхлэхээс өмнөх хамгийн анхны биеийн дохиог таних.',
-                steps: [
-                    'Карт дээр алгаа байрлуулсан эхний 3–5 секундэд алганд ямар өөрчлөлт гарсныг анзаарна.',
-                    'Хэт удаан (20–30 секунд) барихад гар чилж, тархи бодол хөөж эхэлдэг.',
-                    'Эхний мэдрэмжийг хурдан тэмдэглэж, дараагийн карт руу шилжинэ.'
-                ],
-                note: 'Анхны мэдрэмж ихэнхдээ хамгийн цэвэр бөгөөд тодорхой байдаг.'
-            },
-            {
-                num: 7, topic: 'card', topicLabel: 'Цаас & Карт',
-                title: 'Суурь тааруулалт (Калибровк): Мэддэг баримтаар шалгах',
-                desc: 'Хариултыг нь 100% мэддэг асуултуудаар өөрийн «Тийм» ба «Үгүй» дохиог баталгаажуулах дасгал.',
-                steps: [
-                    '«ТИЙМ» ба «ҮГҮЙ» картыг доош харуулж холино.',
-                    'Хариултыг нь гарцаагүй мэддэг үнэн асуулт бичнэ (жишээ: «Би өнөөдөр энэ аппыг ашиглаж байна уу?»).',
-                    'Карт дээр алгаа бариад эргүүлж шалгана. «ТИЙМ» карт дээр төрсөн мэдрэмжийг «Тийм / Зөв» хэсэгт дарна.',
-                    'Дараа нь гарцаагүй худал асуулт бичиж, «ҮГҮЙ» карт дээрх мэдрэмжийг «Үгүй / Буруу» хэсэгт дарна.'
-                ],
-                note: 'Шинэ асуулт шалгахын өмнө 2–3 мэддэг баримтаар өөрийгөө тааруулах нь маш сайн бэлтгэл болдог.'
-            },
-            {
-                num: 8, topic: 'mindset', topicLabel: 'Сэтгэл зүй & Дүрэм',
-                title: 'Хүсэл ба Айдсаас ангид төвийг сахих',
-                desc: '«Тийм гараасай» эсвэл «Үгүй битгий гараасай» гэсэн хүслээс болж дохио будилдахаас сэргийлэх.',
-                steps: [
-                    'Хэрэв та тодорхой нэг хариуг маш их хүсвэл сэтгэл татагдаж хуурамч дулаан, эсвэл эсрэгээрээ сандрал төрж болно.',
-                    'Асуултаа уншихдаа «Ямар ч хариу гарсан би тайван хүлээж авна» гэж өөртөө сануулна.',
-                    'Төвийг сахисан тайван төлөвт орсны дараа алганыхаа дохиог ажиглана.'
-                ],
-                note: 'Тайван ажиглагчийн байр суурь бол зөв мэдрэмжийн үндэс юм.'
-            },
-            {
-                num: 9, topic: 'palm', topicLabel: 'Алганы дасгал',
-                title: 'Зүүн ба Баруун алганы мэдрэмжийг харьцуулах дасгал',
-                desc: 'Аль алга тань илүү тод дохио өгч байгааг мэдэж сурах.',
-                steps: [
-                    'Нэг ижил асуулт болон карт дээр эхлээд зүүн алгаа, дараа нь баруун алгаа 5–7 см зайд барина.',
-                    'Аль алганд нь илүү тодорхой дулаан, хүйтэн, ирвэгнэл эсвэл түлхэлт мэдрэгдэж байгааг харьцуулна.',
-                    'Хоёр алгаа зэрэг эсвэл илүү мэдрэмтгий ганц алгаа ашиглах аль арга танд тохиромжтойг тогтооно.'
-                ],
-                note: 'Хүн бүрийн гарын мэдрэмж өөр тул өөртөө тохирох гарыг олоорой.'
-            },
-            {
-                num: 10, topic: 'meditation', topicLabel: 'Бясалгал & Амьсгал',
-                title: 'Алга ба Биеийн төвийн уялдааг мэдрэх бясалгал',
-                desc: 'Алганы мэдрэмжийг цээж, амьсгалын тайван байдалтай холбож унших.',
-                steps: [
-                    'Алгаа карт дээр барихдаа амьсгалаа жигд байлгана.',
-                    '«Тийм / Зөв» дохио үед алга зөөлөрч, дотор уужрах мэт тайван урсгал мэдрэгддэг.',
-                    '«Үгүй / Буруу» дохио үед алга хөрөх, чангарах эсвэл дохио суларч хоосрох байдал ажиглагдаж болно.'
-                ],
-                note: 'Өөрийн биед давтагдан гарч буй дохиог тоогоор баталгаажуулж аваарай.'
-            },
-            {
-                num: 11, topic: 'mindset', topicLabel: 'Сэтгэл зүй & Дүрэм',
-                title: 'Нэг асуултыг дахин дахин шалгахгүй байх дүрэм',
-                desc: 'Хүлээн зөвшөөрөхөд хэцүү хариу гарсан үед олон дахин давтан шалгах нь яагаад будилуулдаг вэ?',
-                steps: [
-                    'Нэг асуултаа 3–5 удаа дараалан шалгахад тархи ядарч, таамаглал болон хүсэл холилдож эхэлдэг.',
-                    'Нэг асуултыг тухайн үедээ нэг удаа цэвэр төвлөрч шалгаад, хариуг нь тэмдэглэнэ.',
-                    'Хэрэв үнэхээр тодорхой мэдрэмж төрөөгүй бол хүчлэхгүйгээр дараа тайван үед дахин оролдоно.'
-                ],
-                note: 'Тоолуурын тоо олшрох тусам аль мэдрэмж таных болох нь тодорно.'
-            },
-            {
-                num: 12, topic: 'card', topicLabel: 'Цаас & Карт',
-                title: 'Асуултын дараа картыг эргүүлж тоолон бүртгэх арга',
-                desc: 'Апп дээрх тоолуурыг зөв хөтөлж, өөрийн суурь дохиог тодруулах дадал.',
-                steps: [
-                    'Мэдэрч дууссаны дараа картыг эргүүлж «ТИЙМ» эсвэл «ҮГҮЙ» болохыг харна.',
-                    'Тухайн карт дээр алганд яг ямар мэдрэмж төрсөн бэ гэдгийг санана.',
-                    'Харгалзах горимыг сонгоод («Тийм / Зөв» эсвэл «Үгүй / Буруу») тэр мэдрэмж дээр дарж +1 нэмнэ.',
-                    'Шинэ мэдрэмж төрсөн бол дээд хэсгийн «Өөр мэдрэмж төрсөн үү?» талбарт бичиж хадгална.'
-                ],
-                note: 'Санамсаргүй дарсан бол карт дээрх «-1» товчоор шууд засч болно.'
-            },
-            {
-                num: 13, topic: 'palm', topicLabel: 'Алганы дасгал',
-                title: 'Дасгалын дараа алгыг цэвэрлэж, суллах дасгал',
-                desc: 'Хэд хэдэн асуулт шалгасны дараа алганд үлдсэн мэдрэмжийг цэвэрлэх.',
-                steps: [
-                    'Гараа доош унжуулж, бугуй болон хурууг 5–10 секунд зөөлөн сэгсэрнэ.',
-                    'Алгаа хоёр удаа хөнгөн үрж, гүн амьсгал авч гаргана.',
-                    'Ингэснээр өмнөх асуултын үлдэгдэл мэдрэмж арилж, дараагийн асуултад цэвэрхэн орно.'
-                ],
-                note: 'Асуулт бүрийн хооронд богино завсарлага авах нь маш чухал.'
-            },
-            {
-                num: 14, topic: 'mindset', topicLabel: 'Сэтгэл зүй & Дүрэм',
-                title: 'Мэдрэмж ба Бодит байдлыг уялдуулан дүгнэх',
-                desc: 'Зөн совингийн мэдрэмжийг амьдралын бодит нөхцөл байдалтай ухаалгаар холбох.',
-                steps: [
-                    'Алганы дохиог шийдвэр гаргахад туслах толь болгон ашиглана.',
-                    'Чухал шийдвэрийн өмнө бодит баримт, нөхцөл байдлаа бас харгалзан үзнэ.',
-                    'Цаг хугацааны явцад «Үндсэн дохионы харьцуулалт» хэсгээс өөрийн хамгийн тогтвортой мэдрэмжүүдийг ажиглана.'
-                ],
-                note: 'Тогтвортой давтагдаж буй мэдрэмж л таны найдвартай дохио болдог.'
-            },
-            {
-                num: 15, topic: 'meditation', topicLabel: 'Бясалгал & Амьсгал',
-                title: 'Өдөр тутмын богино дасгалаар мэдрэмжээ хөгжүүлэх нь',
-                desc: 'Өдөрт хэдхэн минут зарцуулж, алганы мэдрэмжээ тогтмол таньж сурах төгсгөлийн хичээл.',
-                steps: [
-                    'Өдөрт 1 удаа 3–5 минут суугаад 60 сек амьсгал авч, алгаа зөөлөн бүлээцүүлнэ.',
-                    'Цаасан дээр 2–3 асуулт бичиж, «Тийм / Үгүй» картаар алганы мэдрэмжээ шалгана.',
-                    'Дарсан тоогоо харж, өөрт төрсөн шинэ арга барилыг тэмдэглэлдээ хадгална.'
-                ],
-                note: 'Бага багаар, тогтмол хийх нь хамгийн хурдан бөгөөд бат бөх үр дүн өгдөг.'
-            }
-        ];
+    <!-- 10 Examples + Custom Items -->
+    <div class="feelings-list" id="feelingsList"></div>
 
-        // Апп-ийн төлөв
-        let state = {
-            mode: 'yes', // 'yes' | 'no'
-            yesItems: BUILTIN_YES.map(x => ({ ...x })),
-            noItems: BUILTIN_NO.map(x => ({ ...x })),
-            methods: [],
-            completedLessons: [],
-            lessonTopic: 'all',
-            expandedLesson: 1
-        };
+    <!-- Search & Deep Study Panel -->
+    <div class="panel-card" id="searchSection">
+      <div class="panel-header">
+        <h2>🔍 Хайлт &amp; Гүнзгий судалгаа</h2>
+        <span class="note-tag">Мэдлэг тэлэх</span>
+      </div>
+      <p class="panel-sub">
+        Алганы дохио, цээжний уялдаа, соронзон мэдрэмж, карт ба цаасны арга, бясалгалын талаар дотроосоо хайж гүнзгийрүүлэн судлаарай — мөн интернэтээр шууд хайгаарай.
+      </p>
 
-        // 60 сек таймерийн төлөв
-        let timerRemaining = 60;
-        let timerId = null;
-        let breathCycles = 0;
+      <div class="search-row">
+        <input type="text" id="studySearchInput" class="input-field" placeholder="Хайх сэдэв (жишээ: цээж алга, соронз, амьсгал, сохор сорил)..." oninput="renderSearchAndStudy()" />
+        <button type="button" class="btn-search" onclick="renderSearchAndStudy()">Хайх</button>
+      </div>
 
-        function loadSavedState() {
-            try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (!raw) return;
-                const parsed = JSON.parse(raw);
-                if (parsed.mode === 'yes' || parsed.mode === 'no') state.mode = parsed.mode;
-                if (Array.isArray(parsed.yesItems) && parsed.yesItems.length > 0) state.yesItems = parsed.yesItems;
-                if (Array.isArray(parsed.noItems) && parsed.noItems.length > 0) state.noItems = parsed.noItems;
-                if (Array.isArray(parsed.methods)) state.methods = parsed.methods;
-                if (Array.isArray(parsed.completedLessons)) state.completedLessons = parsed.completedLessons;
-                if (typeof parsed.lessonTopic === 'string') state.lessonTopic = parsed.lessonTopic;
-                if (typeof parsed.expandedLesson === 'number' || parsed.expandedLesson === null) {
-                    state.expandedLesson = parsed.expandedLesson;
-                }
-            } catch (err) {
-                console.error('Load error:', err);
-            }
+      <div class="quick-tags">
+        <button type="button" class="quick-tag" onclick="setSearchQuery('цээж ба алга')">🫀 Цээж ба алга</button>
+        <button type="button" class="quick-tag" onclick="setSearchQuery('соронзон')">🧲 Соронзон</button>
+        <button type="button" class="quick-tag" onclick="setSearchQuery('амьсгал')">🌬️ Амьсгал</button>
+        <button type="button" class="quick-tag" onclick="setSearchQuery('карт')">🃏 Карт &amp; Цаас</button>
+        <button type="button" class="quick-tag" onclick="setSearchQuery('төвийг сахих')">⚖️ Төвийг сахих</button>
+        <button type="button" class="quick-tag" onclick="setSearchQuery('')">Бүх гүнзгий өгүүлэл</button>
+      </div>
+
+      <div class="web-search-box" id="webSearchBox"></div>
+      <div id="deepStudyResults"></div>
+    </div>
+
+    <!-- My Discovered Methods & Notes -->
+    <div class="panel-card" id="notesSection">
+      <div class="panel-header">
+        <h2>✍️ Миний нээсэн арга, туршлагын дэвтэр</h2>
+      </div>
+      <p class="panel-sub">
+        Цаас ба карттай ажиллах явцад өөрт таарсан зай, амьсгалын хэмнэл, эсвэл хайлт/судалгаанаас олсон нээлтээ энд хадгалаарай.
+      </p>
+      <select id="noteCategory" class="input-field">
+        <option value="Карт ба Цаасны арга">🃏 Карт ба Цаасны арга</option>
+        <option value="Алганы дохионы нээлт">✋ Алганы дохионы нээлт</option>
+        <option value="Бясалгал ба Амьсгал">🧘 Бясалгал ба Амьсгал</option>
+        <option value="Гүнзгий судалгааны тэмдэглэл">🔍 Гүнзгий судалгааны тэмдэглэл</option>
+        <option value="Туршилтын үр дүн">📊 Туршилтын үр дүн</option>
+      </select>
+      <textarea id="noteInput" class="input-field" rows="3" placeholder="Жишээ: Картнаас 7 см зайд гараа бариад 3 амьсгал авахад алганы голд зөөлөн дулаан татаж байвал Тийм дохио хамгийн тод ирдэг..."></textarea>
+      <button type="button" class="btn-primary mode-yes" onclick="saveMethodNote()">💾 Миний аргыг хадгалах</button>
+      <div id="notesList"></div>
+    </div>
+
+    <!-- Teacher's 15 Full Lessons -->
+    <div class="panel-card" id="lessonsSection">
+      <div class="panel-header">
+        <h2>🎓 Багшийн 15 бүрэн хичээл</h2>
+        <span class="note-tag" id="lessonProgressBadge">0 / 15 судалсан</span>
+      </div>
+      <p class="panel-sub">
+        Хичээл бүрд гүнзгий тайлбар болон тухайн чиглэлээр шууд интернэт хайлт хийх боломж багтсан.
+      </p>
+
+      <!-- Interactive 60s Breathing & Focus Timer -->
+      <div class="timer-box">
+        <div style="font-size: 12.5px; font-weight: 800; color: #0f766e;">⏱️ 60 СЕКУНДИЙН ТӨВЛӨРӨЛ БА АМЬСГАЛЫН ДАСГАЛ</div>
+        <div class="timer-display" id="timerDisplay">01:00</div>
+        <div class="timer-guide" id="timerGuide">Эхлэх товчийг дарж 9 удаагийн тайван амьсгал аваарай</div>
+        <div class="timer-btns">
+          <button type="button" class="btn-timer" id="timerStartBtn" onclick="toggleTimer()">▶ Эхлүүлэх</button>
+          <button type="button" class="btn-timer secondary" onclick="resetTimer()">↺ Шинэчлэх</button>
+        </div>
+      </div>
+
+      <!-- Category Filter -->
+      <div class="filter-row" id="lessonFilters">
+        <button type="button" class="filter-chip active" onclick="filterLessons('all', this)">Бүгд (15)</button>
+        <button type="button" class="filter-chip" onclick="filterLessons('meditation', this)">🧘 Бясалгал</button>
+        <button type="button" class="filter-chip" onclick="filterLessons('palm', this)">✋ Алганы дасгал</button>
+        <button type="button" class="filter-chip" onclick="filterLessons('cards', this)">🃏 Цаас &amp; Карт</button>
+        <button type="button" class="filter-chip" onclick="filterLessons('mindset', this)">🧠 Анхаарах зүйлс</button>
+      </div>
+
+      <div id="lessonsContainer"></div>
+    </div>
+  </div>
+
+  <div class="toast-msg" id="toastMsg"></div>
+
+  <script>
+    const DEFAULT_FEELINGS = {
+      yes: [
+        { id: "y1", title: "Алганы гол зөөлөн бүлээн оргих", desc: "Алганы төв хэсгээс дулаан илч зөөлөн тэлж мэдрэгдэх" },
+        { id: "y2", title: "Соронз мэт доош татах мэдрэмж", desc: "Карт эсвэл цаас руу алга өөрийн эрхгүй зөөлөн татагдах" },
+        { id: "y3", title: "Жигд, тайван лугшилт мэдрэгдэх", desc: "Алганы голд зүрхний цохилт мэт зөөлөн хэмнэл мэдрэгдэх" },
+        { id: "y4", title: "Хурууны өндөг зөөлөн ирвэгнэх", desc: "Хурууны үзүүрүүдээр нарийн жижиг долгион гүйх" },
+        { id: "y5", title: "Алга тэлж, уужирч нээгдэх", desc: "Гарын алга чөлөөтэй болж, хөнгөн тэлэх мэт санагдах" },
+        { id: "y6", title: "Зөөлөн бөмбөлөг тулах мэт мэдрэмж", desc: "Алга ба карт хоёрын дунд зөөлөн дулаан дэр байгаа мэт болох" },
+        { id: "y7", title: "Алга хөнгөрч дээш хөвөх мэт болох", desc: "Гар ямар ч хүндрэлгүй, хөвж байгаа мэт хөнгөн мэдрэгдэх" },
+        { id: "y8", title: "Цээж ба алга зэрэг уужрах", desc: "Алганд дулаан төрөхтэй зэрэгцэн амьсгал уужирч тайвшрах" },
+        { id: "y9", title: "Алганы арьс зөөлөрч чийглэг оргих", desc: "Алганы төв хэсэгт амьд, зөөлөн дулаан чийг мэдрэгдэх" },
+        { id: "y10", title: "Тогтвортой нэг цэгийн төвлөрөл", desc: "Дохио сарнихгүй, алганы голд тод бөгөөд тайван тогтох" }
+      ],
+      no: [
+        { id: "n1", title: "Алга хүйт даах / сэрүүн татах", desc: "Алганы гол эсвэл хуруунууд гэнэт хүйтэн оргих" },
+        { id: "n2", title: "Түлхэх / эсэргүүцэх мэдрэмж", desc: "Карт руу ойртуулахад үл үзэгдэх хана тулж түлхэх мэт болох" },
+        { id: "n3", title: "Хоосрох / мэдрэмж гэнэт тасрах", desc: "Өмнө нь байсан дулаан, лугшилт гэнэт алга болж хоосон болох" },
+        { id: "n4", title: "Алга ба хуруунууд чангарах", desc: "Гарын алга өөрийн эрхгүй атирах, татах эсвэл хатуурах" },
+        { id: "n5", title: "Жигд бус чичиргээ / хатгуулах", desc: "Зүүгээр хатгах мэт эсвэл тогтворгүй огцом чичирхийлэл төрөх" },
+        { id: "n6", title: "Гар хүндэрч доош унжих", desc: "Алганд тугалга зүүсэн мэт хүнд, мохоо мэдрэмж дарах" },
+        { id: "n7", title: "Бугуй болон алга бадайрах", desc: "Мэдрэмж дүлийрч, алга модон мэт хөшүүн болох" },
+        { id: "n8", title: "Халуу оргиж төөнөх / тавгүйтэх", desc: "Зөөлөн дулаан биш, харин хуурай халуун эсвэл хорсох мэдрэмж" },
+        { id: "n9", title: "Дохио сарниж тогтохгүй байх", desc: "Алганы мэдрэмж ийш тийш зугтаж, төвлөрөх боломжгүй болох" },
+        { id: "n10", title: "Цээж давчдахтай зэрэгцэн алга татах", desc: "Дотоод түгшүүр төрж, алганы мэдрэгч хаагдах" }
+      ]
+    };
+
+    const DEEP_STUDY_ARTICLES = [
+      {
+        id: "ds1",
+        title: "Цээж ба алганы дохиог хослуулах «Дотоод луужин» — Гүнзгий задлал",
+        keywords: "цээж алга дотоод луужин зүрх амьсгал тийм үгүй давхцал зөрүү",
+        webQuery: "зүрхний төв ба гарын алганы энерги мэдрэмж бясалгал",
+        body: "Яагаад цээж ба алгыг зэрэг шалгадаг вэ?\n• Алга дангаараа орчны дулаан, хөдөлгөөн эсвэл хүслийн төсөөллөөс болж хариу өгч болдог.\n• Цээж болон зүрхний орчим нь дотоод тайван байдал эсвэл болгоомжлолын суурь төлөвийг илэрхийлдэг.\n• Хэрэв цээж уужирч, амьсгал зөөлрөөд алга дулаацах/татах дохио давхцвал — энэ нь хамгийн тогтвортой «Тийм» дохио.\n• Хэрэв алга дулаан мөртлөө цээж давчдах, эсвэл цээж тайван мөртлөө алга хүйтэрч түлхвэл — зөрүүтэй дохио тул яаралгүй хойшлуулж, нөхцөл байдлыг дахин нягтална."
+      },
+      {
+        id: "ds2",
+        title: "Алганы соронзон болон дулааны мэдрэмжийг нарийн ялгах нь",
+        keywords: "соронз соронзон дулаан бүлээн хүйтэн түлхэх татах",
+        webQuery: "гарын алганы мэдрэмж био соронз татах түлхэх дасгал",
+        body: "Алганы төвд олон тооны мэдрэлийн төгсгөл ба судасны сүлжээ байдаг тул хэмнэлт хөдөлгөөн, анхаарал төвлөрүүлэлтэд хурдан хариу үйлдэл үзүүлдэг.\n• «Татах» мэдрэмж нь зөөлөн, өөрийн эрхгүй ойртох мэт хөнгөн шинжтэй байдаг.\n• «Түлхэх» мэдрэмж нь гар ба картны хооронд зөөлөн эсэргүүцэл, хаалт байгаа мэт мэдрэгддэг.\n• Хэт чанга барих тусам булчингийн ядаргаа нь дохиог дардаг тул 5–10 см зайд сул тавих нь чухал."
+      },
+      {
+        id: "ds3",
+        title: "«Тийм / Үгүй» карт ба цаасны сохор сорил (Blind Test) хэрхэн зөв хийх вэ?",
+        keywords: "карт цаас сохор сорил асуулт калибровк үнэн худал",
+        webQuery: "yes no card intuition training blind test method",
+        body: "Оюун ухааны урьдчилсан таамаглалыг хасахын тулд сохор сорилыг зөв дарааллаар хийнэ:\n1. Ижил цаасан дээр «ТИЙМ» ба «ҮГҮЙ» гэж бичээд доош харуулан холино.\n2. Асуултаа тодорхой, ганц утгатайгаар цаасан дээр бичнэ.\n3. Аль карт аль нь болохыг харалгүй ээлжлэн дээр нь алгаа барьж эхний 3–5 секундийн дохиог ажиглана.\n4. Дараа нь картыг эргүүлж ямар мэдрэмж ямар хариутай таарсныг апп дээрээ бүртгэнэ."
+      },
+      {
+        id: "ds4",
+        title: "Төвийг сахих төлөв ба сэтгэл хөдлөлийн дохиог ялгах арга",
+        keywords: "төвийг сахих сэтгэл хөдлөл айдас хүсэл совин тайван",
+        webQuery: "emotional neutrality intuition vs emotion mindfulness practice",
+        body: "Сэтгэл хөдлөл хүчтэй үед мэдрэмж унших нь будлиан үүсгэдэг.\n• Сэтгэл хөдлөл / Хүсэл: «Заавал Тийм гараасай» эсвэл «Үгүй байвал яана» гэсэн дотоод шахалт, түгшүүр дагалдана.\n• Төвийг сахих төлөв: Хариу ямар ч байсан хүлээн авахад бэлэн, амьсгал жигд, анхаарал ажиглагчийн байрлалд байна.\n• Эхлээд 60 секундийн амьсгалын цагаар тайвшраад дараа нь асуултаа шалгаарай."
+      },
+      {
+        id: "ds5",
+        title: "Амьсгалын хэмнэл ба мэдрэлийн системийн зохицуулалт",
+        keywords: "амьсгал бясалгал 60 секунд тайвшрах хэмнэл",
+        webQuery: "slow breathing nervous system calm vagus nerve practice",
+        body: "Удаан, жигд амьсгал нь бие махбодыг стрессийн горимоос тайван ажиглалтын горимд шилжүүлдэг.\n• Амьсгал авахдаа яарахгүй, гаргахдаа бүр илүү удаан, зөөлөн гаргах нь төвлөрлийг тогтворжуулдаг.\n• Дохио бүрхэг эсвэл сарниад байвал 3–5 гүн амьсгал авч, алгаа сэгсрээд дахин эхэлнэ."
+      }
+    ];
+
+    const LESSONS_DATA = [
+      {
+        num: 1,
+        cat: "meditation",
+        catLabel: "🧘 Бясалгал",
+        title: "9 удаагийн гүн амьсгалаар алганы мэдрэгчийг сэрээх бясалгал",
+        intro: "Алганы мэдрэмж уншихын өмнө бодол санааг намжааж, цусан хангамж ба мэдрэлийн үзүүрүүдийг сэрээх үндсэн бясалгал.",
+        steps: [
+          "Нуруугаа цэх суугаад хоёр алгаа өвдөг дээрээ дээш харуулан тавина.",
+          "Нэг цэг ширтэн 4 секунд хамраараа гүн амьсгал авч, 6 секунд амаараа зөөлөн гаргана.",
+          "Энэ хэмнэлээр 9 удаа амьсгалахдаа анхаарлаа зөвхөн хоёр алганы төв цэг дээр төвлөрүүлнэ."
+        ],
+        deepNote: "Гүнзгий тайлбар: Эхний 3 амьсгалаар гадна талын бодлуудыг түр орхиж, 4–6 дахь амьсгалаар мөр, бугуйг суллаж, 7–9 дэх амьсгалаар алганы төв дэх зөөлөн илч эсвэл ирвэгнэлтийг ажиглана.",
+        webQuery: "9 breaths mindfulness palm awareness meditation",
+        tip: "9 дэх амьсгал дуусахад алганы голд зөөлөн бүлээн эсвэл ирвэгнэх мэдрэмж төрсөн байвал таны мэдрэгч бэлэн болсны шинж."
+      },
+      {
+        num: 2,
+        cat: "palm",
+        catLabel: "✋ Алганы дасгал",
+        title: "Алга үрж соронзон бөмбөлөг мэдрэх дасгал",
+        intro: "Алга хоорондын био-соронзон орныг мэдэрч сурах хамгийн хялбар бөгөөд үр дүнтэй суурь дасгал.",
+        steps: [
+          "Хоёр алгаа 10–15 секунд хурдан үрж дулаацуулна.",
+          "Алгаа 15 см орчим холдуулан өөд өөдөөс нь харуулж барина.",
+          "Алгаа маш удаанаар ойртуулж, холдуулахдаа дунд нь зөөлөн бөмбөлөг шахагдаж буй мэт эсэргүүцлийг мэдэрнэ."
+        ],
+        deepNote: "Гүнзгий тайлбар: Хэт хурдан хөдөлгөвөл зөвхөн агаарын урсгал мэдрэгдэнэ. Маш удаан (10–15 сек-д нэг удаа) ойртуулж холдуулахад зөөлөн уян хатан эсэргүүцэл мэдрэгдвэл яг зөв хэмнэлд оржээ.",
+        webQuery: "energy ball between palms exercise sensation",
+        tip: "Энэ соронзон мэдрэмжийг таньж авсны дараа карт дээр гар барихад дохиог ялгахад хамаагүй хялбар болдог."
+      },
+      {
+        num: 3,
+        cat: "cards",
+        catLabel: "🃏 Цаас & Карт",
+        title: "Цаасан дээр асуулт зөв томьёолох дүрэм",
+        intro: "Бүрхэг асуултад алга бүрхэг дохио өгдөг. Хариулт нь зөвхөн ТИЙМ эсвэл ҮГҮЙ байх ёстой.",
+        steps: [
+          "Буруу жишээ: «Миний ажил ямар болох бол?» (Тийм/Үгүй гэж хариулах боломжгүй).",
+          "Зөв жишээ: «Өнөөдөр би энэ уулзалтад орох нь надад зөв шийдвэр мөн үү?»",
+          "Асуултаа жижиг цаасан дээр гаргацтай бичээд өмнөө тавина."
+        ],
+        deepNote: "Гүнзгий тайлбар: «Уу / үү» эсвэл «мөн үү?» гэж төгссөн тодорхой өгүүлбэрээр бичих нь хамгийн цэвэр хариулт өгдөг. Үгүйсгэсэн давхар асуулт («Би явахгүй байх нь буруу биш үү?») ихэвчлэн эргэлзээ төрүүлдэг.",
+        webQuery: "how to ask clear yes no questions intuition",
+        tip: "Нэг цаасан дээр зөвхөн НЭГ асуулт бичээрэй. Хоёр утгатай асуулт дохиог хольж будлиулдаг."
+      },
+      {
+        num: 4,
+        cat: "cards",
+        catLabel: "🃏 Цаас & Карт",
+        title: "«ТИЙМ / ҮГҮЙ» карт бэлтгэх ба Сохор сорил (Blind Test)",
+        intro: "Оюун ухаан таамаглаж нөлөөлөхөөс сэргийлж, картыг доош харуулан хольж мэдрэх арга.",
+        steps: [
+          "Ижил хэмжээтэй, ижил цаасаар 2 карт хийж нэг дээр нь «ТИЙМ», нөгөө дээр нь «ҮГҮЙ» гэж бичнэ.",
+          "Бичгийг нь доош харуулан ширээн дээр сайтар хольж, аль нь аль болохыг мэдэхгүй болгоно.",
+          "Асуултаа бодоод хоёр карт дээр ээлжлэн алгаа барьж мэдэрсний дараа картыг эргүүлж шалгана."
+        ],
+        deepNote: "Гүнзгий тайлбар: Сохор сорил нь өөрийгөө шалгах хамгийн шударга арга. Хэрэв таамагласан хариулттай таарахгүй бол буруутгалгүйгээр яагаад зөрснийг (яарсан уу, эсвэл ядарсан уу) тэмдэглэж сурна.",
+        webQuery: "blind test intuition cards practice method",
+        tip: "Картыг эргүүлж хармагцаа ямар мэдрэмж төрснийг шууд энэ аппын тоолуур дээр дарж бүртгээрэй."
+      },
+      {
+        num: 5,
+        cat: "palm",
+        catLabel: "✋ Алганы дасгал",
+        title: "Картнаас 5–10 см өндөрт алгаа барих зөв байрлал",
+        intro: "Гар хэт чангарвал мэдрэгч хаагдана. Гар хөвж буй мэт сул байх ёстой.",
+        steps: [
+          "Тохойгоо ширээнд тулахгүйгээр мөрөө сул тавина.",
+          "Алгаа цаас эсвэл картнаас 5–10 см дээр, тэгшхэн барина.",
+          "Хуруунуудаа хэт тэнийлгэхгүй, өөрийнх нь жам ёсны зөөлөн нумтай байлгана."
+        ],
+        deepNote: "Гүнзгий тайлбар: Хэрэв тохойг өлгөөд барихад гар чичрээд байвал тохойгоо зөөлөн дэр эсвэл ширээний ирмэг дээр сул түшиж болно; гол нь алга ба бугуй хөшүүн биш байна.",
+        webQuery: "hand posture palm sensitivity distance exercise",
+        tip: "Хэрэв 5 см зайд дохио сул байвал алгаа аажмаар 2 см-ээс 12 см хүртэл дээш доош хөдөлгөж өөрийн «мэдрэмжийн цэг»-ийг олоорой."
+      },
+      {
+        num: 6,
+        cat: "cards",
+        catLabel: "🃏 Цаас & Карт",
+        title: "100% үнэн ба худал баримтаар өөрийгөө тааруулах (Калибровк)",
+        intro: "Чухал шийдвэр гаргахын өмнө тухайн өдрийн «Тийм» ба «Үгүй» дохиогоо шалгаж баталгаажуулах дасгал.",
+        steps: [
+          "Цаасан дээр өөрийн нэрээ бичээд (100% үнэн) дээр нь алгаа барьж «Тийм» дохиог мэдэрнэ.",
+          "Дараа нь өөр хүний нэр эсвэл «Өнөөдөр өвөл болж байна» гэх мэт илт худал өгүүлбэр бичиж алгаа барина.",
+          "Хоёр тохиолдолд алганд ямар ялгаа гарсныг харьцуулан тогтооно."
+        ],
+        deepNote: "Гүнзгий тайлбар: Хүн бүрийн биеийн хариу үйлдэл бага зэрэг өөр байж болно. Зарим хүнд «Тийм» үед бүлээн татах бол заримд нь зөөлөн лугших мэдрэмж илүү тод ирдэг тул өөрийн загварыг эхлээд тодорхойлно.",
+        webQuery: "calibration true false baseline body signal test",
+        tip: "Өдөр бүр дасгал эхлэхийн өмнө 2 минутын калибровк хийх нь алдааг 2 дахин бууруулдаг."
+      },
+      {
+        num: 7,
+        cat: "palm",
+        catLabel: "✋ Алганы дасгал",
+        title: "Эхний 3–5 секундийн «Цэвэр дохио»-г барих",
+        intro: "Удаан барих тусам тархи бодож эхэлдэг тул хамгийн эхний цэвэр мэдрэмжийг барьж сурах нь чухал.",
+        steps: [
+          "Алгаа карт дээр аваачмагц дотроо 1-ээс 5 хүртэл удаан тоолно.",
+          "Эхний 3–5 секундийн дотор алганд төрсөн анхны өөрчлөлтийг (дулаан, таталт, хоосрол) тэмдэглэнэ.",
+          "5 секунд өнгөрмөгц гараа авч, 10 секундээс илүү удаан хүчээр барихгүй."
+        ],
+        deepNote: "Гүнзгий тайлбар: Анхны дохио маш богино, товч байдаг. Удаан зогсоод байвал «Яагаад юу ч болохгүй байна?» гэж бодож эхлээд анхны мэдрэмжийг бүрхэгдүүлчихдэг.",
+        webQuery: "first impression subtle body cue mindfulness",
+        tip: "Эхний 3 секундэд төрсөн дохио бол зөн совингийнх; 10 секундийн дараа төрсөн нь ихэвчлэн бодлынх байдаг."
+      },
+      {
+        num: 8,
+        cat: "mindset",
+        catLabel: "🧠 Анхаарах зүйлс",
+        title: "«Төвийг сахих» бэлтгэл — Хүсэл ба айдсаа хойш тавих",
+        intro: "Хэрэв та «Тийм гараасай» гэж хэт хүсэж байвал алга хуурамч дулаан дохио өгөх магадлалтай.",
+        steps: [
+          "Асуултаа асуухын өмнө дотроо: «Хариулт нь Тийм ч бай, Үгүй ч бай би тайван хүлээж авна» гэж хэлнэ.",
+          "Мөр, эрүү, гэдэсний булчингаа суллана.",
+          "Зөвхөн ажиглагчийн байр сууринаас алгаа карт дээр тавина."
+        ],
+        deepNote: "Гүнзгий тайлбар: Хүсэл мөрөөдөл ба зөн совин хоёр өөр. Бидний хүсэж буй зүйл үргэлж одоогийн хамгийн зөв алхам байдаггүй тул хүслээ түр ажиглагч болгон тавих нь үнэн дохиог хамгаална.",
+        webQuery: "non attachment neutrality mindfulness decision making",
+        tip: "Сэтгэл хэт хөдөлсөн, уурласан эсвэл яарсан үедээ хэзээ ч картаар мэдрэмж шалгаж болохгүй."
+      },
+      {
+        num: 9,
+        cat: "meditation",
+        catLabel: "🧘 Бясалгал",
+        title: "Цээж ба алганы дохиог хослуулах «Дотоод луужин» бясалгал",
+        intro: "Алганы мэдрэмжийг зүрх, цээжний мэдрэмжтэй холбож баталгаажуулах гүнзгий дасгал.",
+        steps: [
+          "Баруун алгаа зүрхний тушаа цээжин дээрээ, зүүн алгаа асуулттай цаасан дээр барина.",
+          "Амьсгал авахдаа зүрхнээс алга руу дулаан гэрэл урсаж байна гэж төсөөлнө.",
+          "Цээж уужрах ба алга бүлээцэх хоёр давхцаж байвал баттай «Тийм» дохио болно."
+        ],
+        deepNote: "Гүнзгий тайлбар: Энэ аргын гол үнэ цэнэ нь «давхцал ба зөрүүг» ялгахад оршдог. Зүрхний төвд тайван амар амгалан мэдрэгдээд, зүүн алга зөөлөн дулаацах буюу татагдах нь нэгдсэн дохио болно. Харин аль нэг нь түгшүүр/эсэргүүцэл өгвөл дохио бүрэн цэвэр биш гэсэн үг.",
+        webQuery: "heart center palm meditation inner compass",
+        tip: "Хэрэв алга дулаан атлаа цээж давчдаж байвал түр зогсоод дахин амьсгалж төвлөрөөрэй."
+      },
+      {
+        num: 10,
+        cat: "palm",
+        catLabel: "✋ Алганы дасгал",
+        title: "Халуун ба хүйтэн аяганы мэдрэмжийг нүдээ аньж таних дасгал",
+        intro: "Алганы мэдрэгч эсүүдийг нарийн ялгааг мэдэрдэг болгож хурцлах мэдрэхүйн дасгал.",
+        steps: [
+          "Нэг аяганд бүлээн ус, нөгөө аяганд хүйтэн ус хийж ширээн дээр тавина.",
+          "Нүдээ аниад аягануудад хүрэлгүйгээр 5 см дээрээс алгаа барьж аль нь бүлээн болохыг таана.",
+          "Өдөрт 5 удаа давтаж алганы дулаан мэдрэх чадварыг хөгжүүлнэ."
+        ],
+        deepNote: "Гүнзгий тайлбар: Хүрэлгүйгээр дулаан/хүйтний ялгааг мэдрэх нь алганы гадаргуугийн нарийн мэдрэмжийг сэргээдэг. Эхлээд аягануудын байрлалыг сольж холин турших нь улам үр дүнтэй.",
+        webQuery: "hand temperature perception exercise without touching",
+        tip: "Энэ дасгалыг 7 хоног хийхэд цаасан дээрх бичгийн эрчим хүчний ялгааг мэдрэх чадвар эрс сайжирна."
+      },
+      {
+        num: 11,
+        cat: "meditation",
+        catLabel: "🧘 Бясалгал",
+        title: "Карт шалгасны дараа алгаа цэвэрлэж эрчим сэргээх",
+        intro: "Нэг асуултын дохио дараагийн асуулт руу наалдаж үлдэхээс сэргийлэх цэвэрлэгээний техник.",
+        steps: [
+          "Нэг асуулт шалгаж дуусмагц хоёр гараа зөөлөн сэгсэрнэ.",
+          "Алгаа хооронд нь 3 удаа зөөлөн алгадах эсвэл хүйтэн усаар зайлна.",
+          "Гүн амьсгал гаргаад дараагийн шинэ цаасаа авна."
+        ],
+        deepNote: "Гүнзгий тайлбар: Заримдаа өмнөх асуулт дээр төрсөн дулаан эсвэл хүйтэн мэдрэмж хэдэн секунд үлдчихсэн байдаг. Гараа сул сэгсэрч, амьсгал гаргах нь «шинэ хуудас» нээхэд тусална.",
+        webQuery: "shaking out hands grounding reset exercise",
+        tip: "Асуулт бүрийн хооронд гараа сэгсэрч цэвэрлэх нь өмнөх мэдрэмжийг тэглэх хамгийн хурдан арга."
+      },
+      {
+        num: 12,
+        cat: "mindset",
+        catLabel: "🧠 Анхаарах зүйлс",
+        title: "Сэтгэл хөдлөлийн хуурамч дохиог жинхэнэ совингоос ялгах",
+        intro: "Айдас ба совин хоёр биед өөр өөрөөр мэдрэгддэг. Тэдгээрийг ялгаж сурах түлхүүр.",
+        steps: [
+          "Айдас/Сэтгэл хөдлөл: Амьсгал түргэсэх, алга хөлрөх, зүрх дэлсэх, яарах мэдрэмж дагалддаг.",
+          "Жинхэнэ совин: Амьсгал тайван, алганд тодорхой бөгөөд зөөлөн нэг чиглэлийн дохио (бүлээн, таталт эсвэл цэвэр хоосрол) ирдэг.",
+          "Яарсан үед ирсэн дохиог шууд шийдвэр болгохгүй түр хойшлуулна."
+        ],
+        deepNote: "Гүнзгий тайлбар: Айдас ихэвчлэн «Одоо л аврагд, яар!» гэсэн түгшүүртэй уриа дагуулдаг бол тайван дохио нь чимээгүй, тодорхой, яаралгүй байдаг.",
+        webQuery: "intuition vs fear body signs calm clarity",
+        tip: "Жинхэнэ мэдрэмж хэзээ ч таныг сандрааж, яаруулдаггүй — үргэлж тайван тодорхой байдаг."
+      },
+      {
+        num: 13,
+        cat: "mindset",
+        catLabel: "🧠 Анхаарах зүйлс",
+        title: "Нэг асуултыг олон дахин асуухаас сэргийлэх дүрэм",
+        intro: "Хариулт таалагдахгүй бол дахин дахин карт татах нь мэдрэмжийн сувгийг хаадаг.",
+        steps: [
+          "Нэг асуултыг тухайн өдөрт зөвхөн 1 удаа (эсвэл баталгаажуулах 1 сохор сорилоор) асууна.",
+          "Гурав, дөрөв дэх удаагаа асуухад алга бадайрах, хоосрох эсвэл холилдсон дохио өгч эхэлдэг.",
+          "Хэрэв дохио тодорхойгүй бол тэр өдөртөө орхиод маргааш өглөө дахин шалгана."
+        ],
+        deepNote: "Гүнзгий тайлбар: Нэг асуултыг хэт олон дахин шалгах нь өөрийн дохионд итгэхгүй байгаагийн дохио юм. Ийм үед асуултаа түр хаагаад «Миний арга» дэвтэрт ямар төлөвтэй байснаа бичих нь илүү ашигтай.",
+        webQuery: "overthinking decision fatigue mindfulness",
+        tip: "Анхны цэвэр хариултад хүндэтгэлтэй хандах тусам таны алганы дохио улам тод, үнэн болж хөгждөг."
+      },
+      {
+        num: 14,
+        cat: "cards",
+        catLabel: "🃏 Цаас & Карт",
+        title: "Өдөр тутмын 10 минутын дасгалын хуваарь",
+        intro: "Тогтмол давталт нь алганы мэдрэмжийг унших чадварыг зуршил болгоно.",
+        steps: [
+          "Эхний 2 минут: 9 удаагийн гүн амьсгал ба алга үрэх дасгал.",
+          "Дараагийн 3 минут: 100% үнэн ба худал 2 баримтаар калибровк хийх.",
+          "Сүүлийн 5 минут: 3–5 энгийн асуулт дээр «Тийм / Үгүй» сохор карт ажиллуулж апп дээр бүртгэх."
+        ],
+        deepNote: "Гүнзгий тайлбар: Дасгал хийх цагаа өдрийн ижил цагт (жишээ нь оройн тайван үед эсвэл өглөөний эхэнд) тогтоовол тархи болон бие тэр цагт амархан төвлөрдөг болдог.",
+        webQuery: "daily 10 minute mindfulness routine habit building",
+        tip: "Өдөр бүр 10 минут хийх нь долоо хоногт нэг удаа 1 цаг суухаас хамаагүй илүү үр дүнтэй."
+      },
+      {
+        num: 15,
+        cat: "mindset",
+        catLabel: "🧠 Анхаарах зүйлс",
+        title: "Мэдрэмж ба логик ухааныг хослуулж зөв шийдвэр гаргах",
+        intro: "Алганы мэдрэмж бол таны дотоод луужин; харин бодит баримт, эрүүл ухаан бол таны зам.",
+        steps: [
+          "Эхлээд тухайн асуудлын бодит баримт, эрсдэл, ашиг тусыг эрүүл ухаанаар харна.",
+          "Дараа нь цаасан дээр асуултаа бичиж алганы дохиогоо шалгана.",
+          "Логик ба алганы мэдрэмж хоёр нэг зүгт зааж байвал зоригтой алхам хийнэ; зөрж байвал шалтгааныг нь дахин нягтална."
+        ],
+        deepNote: "Гүнзгий тайлбар: Тэнцвэртэй шийдвэр нь бодит мэдээлэл ба дотоод мэдрэмжийн уялдаа дээр тогтдог. Аль нэгийг нь дангаар нь шүтэлгүй хоёуланг нь сонсож сурах нь хамгийн найдвартай хандлага юм.",
+        webQuery: "combining logic and intuition decision making",
+        tip: "Энэ аппын тоолуурт 50-аас дээш тэмдэглэл цугларахад та өөрийнхөө хамгийн үнэн зөв «Тийм» ба «Үгүй» дохиог бүрэн таньсан байх болно."
+      }
+    ];
+
+    const STORAGE_KEY = "medremj_oilgoh_app_v4";
+
+    let state = {
+      mode: "yes",
+      counts: {},
+      custom: { yes: [], no: [] },
+      notes: [],
+      doneLessons: [],
+      openLessons: [9],
+      lessonFilter: "all"
+    };
+
+    function showToast(message) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = message;
+      el.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.style.display = "none";
+      }, 2400);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("medremj_oilgoh_app_v3");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = Object.assign({}, state, parsed);
+          if (!state.counts) state.counts = {};
+          if (!state.custom) state.custom = { yes: [], no: [] };
+          if (!Array.isArray(state.custom.yes)) state.custom.yes = [];
+          if (!Array.isArray(state.custom.no)) state.custom.no = [];
+          if (!Array.isArray(state.notes)) state.notes = [];
+          if (!Array.isArray(state.doneLessons)) state.doneLessons = [];
+          if (!Array.isArray(state.openLessons)) state.openLessons = [9];
         }
+      } catch (e) {
+        console.error(e);
+      }
+    }
 
-        function persistState() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            } catch (err) {
-                console.error('Save error:', err);
-            }
-        }
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error(e);
+      }
+    }
 
-        let toastTimer = null;
-        function notify(msg) {
-            const el = document.getElementById('toast');
-            el.textContent = msg;
-            el.classList.remove('hidden');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                el.classList.add('hidden');
-            }, 2200);
-        }
+    function switchMode(newMode) {
+      state.mode = newMode;
+      saveState();
+      renderAll();
+    }
 
-        function escapeText(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-        }
+    function getItemsForMode(mode) {
+      const customItems = (state.custom[mode] || []).map(item => ({ ...item, isCustom: true }));
+      const baseItems = (DEFAULT_FEELINGS[mode] || []).map(item => ({ ...item, isCustom: false }));
+      return [...customItems, ...baseItems];
+    }
 
-        // Горим солих: 'yes' эсвэл 'no'
-        function selectMode(newMode) {
-            if (newMode !== 'yes' && newMode !== 'no') return;
-            state.mode = newMode;
-            persistState();
-            renderAll();
-        }
+    function incrementFeeling(id) {
+      state.counts[id] = (state.counts[id] || 0) + 1;
+      saveState();
+      renderAll();
+    }
 
-        // Карт дээр дарж +1 нэмэх
-        function incrementItem(id, btnEl) {
-            const list = state.mode === 'yes' ? state.yesItems : state.noItems;
-            const item = list.find(x => x.id === id);
-            if (!item) return;
-            item.count = (item.count || 0) + 1;
-            persistState();
-
-            if (btnEl) {
-                const badge = document.createElement('span');
-                badge.textContent = '+1';
-                badge.className = 'plus-float absolute right-4 top-2 text-sm font-extrabold text-emerald-700';
-                btnEl.style.position = 'relative';
-                btnEl.appendChild(badge);
-                setTimeout(() => badge.remove(), 700);
-            }
-
-            renderBadgesAndCardsOnly();
-            renderSummary();
-        }
-
-        // Санамсаргүй дарсан тоог -1 болгох
-        function decrementItem(event, id) {
-            event.stopPropagation();
-            const list = state.mode === 'yes' ? state.yesItems : state.noItems;
-            const item = list.find(x => x.id === id);
-            if (!item || (item.count || 0) <= 0) return;
-            item.count -= 1;
-            persistState();
-            renderBadgesAndCardsOnly();
-            renderSummary();
-            notify('1 тоо хасагдлаа (-1)');
-        }
-
-        // Өөрийн шинэ мэдрэмж нэмэх
-        document.getElementById('custom-form').addEventListener('submit', function (e) {
-            e.preventDefault();
-            const titleInput = document.getElementById('custom-title');
-            const descInput = document.getElementById('custom-desc');
-            const title = titleInput.value.trim();
-            const desc = descInput.value.trim();
-            if (!title) return;
-
-            const newItem = {
-                id: 'custom-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-                title: title,
-                desc: desc || (state.mode === 'yes' ? 'Миний нэмсэн «Тийм / Зөв» мэдрэмж' : 'Миний нэмсэн «Үгүй / Буруу» мэдрэмж'),
-                count: 1,
-                custom: true
-            };
-
-            if (state.mode === 'yes') {
-                state.yesItems.unshift(newItem);
-            } else {
-                state.noItems.unshift(newItem);
-            }
-
-            titleInput.value = '';
-            descInput.value = '';
-            persistState();
-            renderAll();
-            notify('Шинэ мэдрэмж нэмэгдлээ (+1)');
-        });
-
-        function renderModeStyle() {
-            const isYes = state.mode === 'yes';
-            const tabYes = document.getElementById('tab-yes');
-            const tabNo = document.getElementById('tab-no');
-            const panel = document.getElementById('mode-panel');
-            const modeTitle = document.getElementById('mode-title');
-            const modeDesc = document.getElementById('mode-desc');
-            const customModeLabel = document.getElementById('custom-mode-label');
-            const btnAdd = document.getElementById('btn-add-custom');
-
-            if (isYes) {
-                tabYes.className = 'py-3 px-4 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-pointer bg-emerald-600 text-white shadow-sm';
-                tabNo.className = 'py-3 px-4 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-pointer text-slate-700 hover:bg-white/70';
-                panel.className = 'rounded-3xl p-4 sm:p-6 bg-emerald-50/70 border border-emerald-200 space-y-5';
-                modeTitle.className = 'text-lg sm:text-xl font-extrabold text-emerald-950';
-                modeTitle.textContent = '«Тийм / Зөв» мэдрэмжийн жишээнүүд';
-                modeDesc.className = 'text-xs sm:text-sm text-emerald-900/75 mt-0.5';
-                modeDesc.textContent = 'Карт эргүүлэхэд «ТИЙМ» таарсан бол алганд төрсөн мэдрэмжийг дарж +1 тоолно уу.';
-                customModeLabel.className = 'font-bold text-emerald-700';
-                customModeLabel.textContent = 'Тийм / Зөв';
-                btnAdd.className = 'px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition cursor-pointer shrink-0';
-            } else {
-                tabNo.className = 'py-3 px-4 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-pointer bg-rose-600 text-white shadow-sm';
-                tabYes.className = 'py-3 px-4 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition cursor-pointer text-slate-700 hover:bg-white/70';
-                panel.className = 'rounded-3xl p-4 sm:p-6 bg-rose-50/70 border border-rose-200 space-y-5';
-                modeTitle.className = 'text-lg sm:text-xl font-extrabold text-rose-950';
-                modeTitle.textContent = '«Үгүй / Буруу» мэдрэмжийн жишээнүүд';
-                modeDesc.className = 'text-xs sm:text-sm text-rose-900/75 mt-0.5';
-                modeDesc.textContent = 'Карт эргүүлэхэд «ҮГҮЙ» таарсан бол алганд төрсөн мэдрэмжийг дарж +1 тоолно уу.';
-                customModeLabel.className = 'font-bold text-rose-700';
-                customModeLabel.textContent = 'Үгүй / Буруу';
-                btnAdd.className = 'px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition cursor-pointer shrink-0';
-            }
-        }
-
-        function renderBadgesAndCardsOnly() {
-            const yesTotal = state.yesItems.reduce((sum, x) => sum + (x.count || 0), 0);
-            const noTotal = state.noItems.reduce((sum, x) => sum + (x.count || 0), 0);
-            document.getElementById('badge-yes').textContent = `${yesTotal} удаа`;
-            document.getElementById('badge-no').textContent = `${noTotal} удаа`;
-
-            const isYes = state.mode === 'yes';
-            const list = isYes ? state.yesItems : state.noItems;
-            const customCount = list.filter(x => x.custom).length;
-            const builtinCount = list.filter(x => !x.custom).length;
-            document.getElementById('mode-item-count').textContent = customCount > 0
-                ? `${builtinCount} бэлэн жишээ + ${customCount} минийх`
-                : `${builtinCount} бэлэн жишээ`;
-
-            let builtinIndex = 0;
-            const container = document.getElementById('cards-list');
-            container.innerHTML = list.map(item => {
-                const labelNum = item.custom ? 'Миний' : String(++builtinIndex);
-                const countVal = item.count || 0;
-                const badgeStyle = item.custom
-                    ? 'bg-amber-100 text-amber-800 border-amber-300'
-                    : (isYes
-                        ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
-                        : 'bg-rose-100 text-rose-800 border-rose-200');
-                const hoverBorder = isYes ? 'hover:border-emerald-400' : 'hover:border-rose-400';
-
-                return `
-                    <div role="button" tabindex="0" onclick="incrementItem('${item.id}', this)"
-                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();incrementItem('${item.id}', this);}"
-                        class="bg-white rounded-2xl p-4 border border-stone-200 ${hoverBorder} shadow-2xs transition flex items-center justify-between gap-3 cursor-pointer select-none">
-                        <div class="flex items-start gap-3 min-w-0">
-                            <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold border shrink-0 mt-0.5 ${badgeStyle}">
-                                ${escapeText(labelNum)}
-                            </span>
-                            <div class="min-w-0">
-                                <div class="text-sm font-extrabold text-slate-900 leading-snug">${escapeText(item.title)}</div>
-                                <div class="text-xs text-slate-500 mt-0.5 leading-snug">${escapeText(item.desc)}</div>
-                            </div>
-                        </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" onclick="decrementItem(event, '${item.id}')" title="1 тоо хасах"
-                                class="w-7 h-7 rounded-lg bg-stone-100 hover:bg-stone-200 text-slate-600 text-xs font-extrabold flex items-center justify-center transition cursor-pointer ${countVal <= 0 ? 'opacity-35 pointer-events-none' : ''}">
-                                -1
-                            </button>
-                            <div class="min-w-[54px] px-2.5 py-1.5 rounded-xl bg-stone-100 text-center">
-                                <div class="text-base font-extrabold text-slate-900 leading-none">${countVal}</div>
-                                <div class="text-[10px] font-semibold text-slate-500 mt-0.5">удаа</div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function renderSummary() {
-            const yesTotal = state.yesItems.reduce((sum, x) => sum + (x.count || 0), 0);
-            const noTotal = state.noItems.reduce((sum, x) => sum + (x.count || 0), 0);
-            const grandTotal = yesTotal + noTotal;
-
-            const yesPct = grandTotal > 0 ? Math.round((yesTotal / grandTotal) * 100) : 0;
-            const noPct = grandTotal > 0 ? (100 - yesPct) : 0;
-
-            document.getElementById('summary-total-badge').textContent = `Нийт: ${grandTotal} удаа`;
-            document.getElementById('pct-yes-text').textContent = `Тийм / Зөв: ${yesTotal} (${yesPct}%)`;
-            document.getElementById('pct-no-text').textContent = `Үгүй / Буруу: ${noTotal} (${noPct}%)`;
-            document.getElementById('bar-yes').style.width = `${grandTotal > 0 ? yesPct : 0}%`;
-            document.getElementById('bar-no').style.width = `${grandTotal > 0 ? noPct : 0}%`;
-
-            const topYes = [...state.yesItems].filter(x => (x.count || 0) > 0).sort((a, b) => b.count - a.count).slice(0, 3);
-            const topNo = [...state.noItems].filter(x => (x.count || 0) > 0).sort((a, b) => b.count - a.count).slice(0, 3);
-
-            document.getElementById('top-yes-list').innerHTML = topYes.length
-                ? topYes.map((x, idx) => `<div class="flex justify-between items-center bg-white px-3 py-2 rounded-xl border border-emerald-200/80"><span class="font-bold text-slate-800">${idx + 1}. ${escapeText(x.title)}</span><span class="font-extrabold text-emerald-700">${x.count} удаа</span></div>`).join('')
-                : '<p class="text-slate-400 italic">«Тийм / Зөв» мэдрэмж хараахан дарагдаагүй байна.</p>';
-
-            document.getElementById('top-no-list').innerHTML = topNo.length
-                ? topNo.map((x, idx) => `<div class="flex justify-between items-center bg-white px-3 py-2 rounded-xl border border-rose-200/80"><span class="font-bold text-slate-800">${idx + 1}. ${escapeText(x.title)}</span><span class="font-extrabold text-rose-700">${x.count} удаа</span></div>`).join('')
-                : '<p class="text-slate-400 italic">«Үгүй / Буруу» мэдрэмж хараахан дарагдаагүй байна.</p>';
-        }
-
-        // Миний нээсэн арга, туршлага
-        document.getElementById('method-form').addEventListener('submit', function (e) {
-            e.preventDefault();
-            const title = document.getElementById('method-title').value.trim();
-            const category = document.getElementById('method-category').value;
-            const notes = document.getElementById('method-notes').value.trim();
-            if (!title || !notes) return;
-
-            state.methods.unshift({
-                id: 'm-' + Date.now(),
-                title,
-                category,
-                notes,
-                createdAt: new Date().toLocaleDateString('mn-MN')
-            });
-
-            document.getElementById('method-title').value = '';
-            document.getElementById('method-notes').value = '';
-            persistState();
-            renderMethods();
-            notify('Арга барилын тэмдэглэл хадгалагдлаа');
-        });
-
-        function deleteMethod(id) {
-            state.methods = state.methods.filter(m => m.id !== id);
-            persistState();
-            renderMethods();
-            notify('Тэмдэглэл устгагдлаа');
-        }
-
-        function renderMethods() {
-            const listEl = document.getElementById('methods-list');
-            if (!state.methods.length) {
-                listEl.innerHTML = '<p class="text-xs text-slate-400 italic">Та өөрийн нээсэн арга, туршлагаа хараахан бичиж хадгалаагүй байна.</p>';
-                return;
-            }
-            listEl.innerHTML = state.methods.map(m => `
-                <div class="rounded-2xl p-4 bg-stone-50 border border-stone-200 flex items-start justify-between gap-3">
-                    <div class="min-w-0">
-                        <div class="flex items-center gap-2 flex-wrap mb-1">
-                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">${escapeText(m.category)}</span>
-                            <span class="text-[11px] text-slate-400">${escapeText(m.createdAt || '')}</span>
-                        </div>
-                        <h4 class="text-sm font-extrabold text-slate-900">${escapeText(m.title)}</h4>
-                        <p class="text-xs sm:text-sm text-slate-600 mt-1 whitespace-pre-line leading-relaxed">${escapeText(m.notes)}</p>
-                    </div>
-                    <button type="button" onclick="deleteMethod('${m.id}')"
-                        class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-rose-600 hover:bg-rose-50 transition cursor-pointer shrink-0">
-                        Устгах
-                    </button>
-                </div>
-            `).join('');
-        }
-
-        // 60 сек амьсгал ба төвлөрлийн цаг
-        function renderTimerUI() {
-            const mins = String(Math.floor(timerRemaining / 60)).padStart(2, '0');
-            const secs = String(timerRemaining % 60).padStart(2, '0');
-            document.getElementById('timer-display').textContent = `${mins}:${secs}`;
-            document.getElementById('breath-count-badge').textContent = `Амьсгал: ${breathCycles} удаа`;
-
-            const badge = document.getElementById('breath-phase-badge');
-            const guide = document.getElementById('breath-guide');
-
-            if (!timerId && timerRemaining === 60) {
-                badge.textContent = 'Бэлэн';
-                guide.textContent = '4 секунд хамраар амьсгал авч, 6 секунд амаар зөөлөн гаргана (1 мөчлөг = 10 сек). Алгандаа анхаарлаа төвлөрүүлээрэй.';
-                return;
-            }
-            if (timerRemaining === 0) {
-                badge.textContent = 'Дууслаа ✓';
-                guide.textContent = '60 секундийн бэлтгэл дууслаа. Одоо цаасан дээрх асуултаа уншиж, картаа мэдэрч болно.';
-                return;
-            }
-
-            const elapsed = 60 - timerRemaining;
-            const posInCycle = elapsed % 10;
-            if (posInCycle < 4) {
-                badge.textContent = 'Амьсгал ав (4 сек)';
-                guide.textContent = `Хамраараа тайван амьсгал авч байна... (${posInCycle + 1}/4 сек)`;
-            } else {
-                badge.textContent = 'Зөөлөн гарга (6 сек)';
-                guide.textContent = `Амаар зөөлөн гаргаж, алгаа суллаж байна... (${posInCycle - 3}/6 сек)`;
-            }
-        }
-
-        function toggleTimer() {
-            const btn = document.getElementById('btn-timer-start');
-            if (timerId) {
-                clearInterval(timerId);
-                timerId = null;
-                btn.textContent = 'Үргэлжлүүлэх';
-                renderTimerUI();
-            } else {
-                if (timerRemaining === 0) {
-                    timerRemaining = 60;
-                    breathCycles = 0;
-                }
-                btn.textContent = 'Түр зогсоох';
-                renderTimerUI();
-                timerId = setInterval(() => {
-                    timerRemaining -= 1;
-                    const elapsed = 60 - timerRemaining;
-                    if (elapsed > 0 && elapsed % 10 === 0) {
-                        breathCycles += 1;
-                    }
-                    renderTimerUI();
-                    if (timerRemaining <= 0) {
-                        clearInterval(timerId);
-                        timerId = null;
-                        btn.textContent = 'Дахин эхлүүлэх';
-                        notify('60 секундийн амьсгалын дасгал дууслаа');
-                    }
-                }, 1000);
-            }
-        }
-
-        function resetTimer() {
-            if (timerId) {
-                clearInterval(timerId);
-                timerId = null;
-            }
-            timerRemaining = 60;
-            breathCycles = 0;
-            document.getElementById('btn-timer-start').textContent = 'Эхлүүлэх';
-            renderTimerUI();
-        }
-
-        // 15 хичээлийн систем
-        function filterLessons(topic) {
-            state.lessonTopic = topic;
-            persistState();
-            document.querySelectorAll('.topic-btn').forEach(btn => {
-                if (btn.dataset.topic === topic) {
-                    btn.className = 'topic-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-600 text-white cursor-pointer';
-                } else {
-                    btn.className = 'topic-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 text-slate-200 cursor-pointer';
-                }
-            });
-            renderLessons();
-        }
-
-        function toggleLessonOpen(num) {
-            state.expandedLesson = (state.expandedLesson === num) ? null : num;
-            persistState();
-            renderLessons();
-        }
-
-        function toggleLessonStudied(event, num) {
-            event.stopPropagation();
-            const idx = state.completedLessons.indexOf(num);
-            if (idx === -1) {
-                state.completedLessons.push(num);
-                notify(`Хичээл ${num} судалсан ✓`);
-            } else {
-                state.completedLessons.splice(idx, 1);
-                notify(`Хичээл ${num} цуцлагдлаа`);
-            }
-            persistState();
-            renderLessons();
-        }
-
-        function renderLessons() {
-            const doneCount = state.completedLessons.length;
-            const pct = Math.round((doneCount / LESSONS.length) * 100);
-            document.getElementById('progress-label').textContent = `${doneCount} / 15`;
-            document.getElementById('progress-bar').style.width = `${pct}%`;
-
-            const list = state.lessonTopic === 'all'
-                ? LESSONS
-                : LESSONS.filter(l => l.topic === state.lessonTopic);
-
-            document.getElementById('lessons-container').innerHTML = list.map(lesson => {
-                const isOpen = state.expandedLesson === lesson.num;
-                const isDone = state.completedLessons.includes(lesson.num);
-
-                return `
-                    <div class="rounded-2xl border ${isOpen ? 'bg-white/10 border-teal-400/50' : 'bg-white/5 border-white/10 hover:bg-white/[0.08]'} overflow-hidden transition">
-                        <div role="button" tabindex="0" onclick="toggleLessonOpen(${lesson.num})"
-                            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleLessonOpen(${lesson.num});}"
-                            class="p-4 flex items-start justify-between gap-3 cursor-pointer select-none">
-                            <div class="flex items-start gap-3 min-w-0">
-                                <span class="w-7 h-7 rounded-lg text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5 ${isDone ? 'bg-emerald-400 text-slate-950' : 'bg-white/15 text-white'}">
-                                    ${isDone ? '✓' : lesson.num}
-                                </span>
-                                <div class="min-w-0">
-                                    <div class="flex items-center gap-2 flex-wrap mb-1">
-                                        <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-teal-500/20 text-teal-300">
-                                            ${escapeText(lesson.topicLabel)}
-                                        </span>
-                                        ${isDone ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Судалсан ✓</span>' : ''}
-                                    </div>
-                                    <h3 class="text-sm sm:text-base font-extrabold text-white">${lesson.num}. ${escapeText(lesson.title)}</h3>
-                                    <p class="text-xs text-slate-300 mt-0.5">${escapeText(lesson.desc)}</p>
-                                </div>
-                            </div>
-                            <span class="text-xs font-bold text-slate-300 shrink-0 px-2 py-1 rounded bg-white/5">
-                                ${isOpen ? 'Хураах' : 'Нээх'}
-                            </span>
-                        </div>
-                        ${isOpen ? `
-                            <div class="px-4 pb-4 pt-2 border-t border-white/10 space-y-3 bg-slate-950/40">
-                                <ol class="list-decimal list-inside space-y-1.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
-                                    ${lesson.steps.map(s => `<li>${escapeText(s)}</li>`).join('')}
-                                </ol>
-                                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-white/10">
-                                    <p class="text-xs text-amber-200">Анхаарах зүйл: ${escapeText(lesson.note)}</p>
-                                    <button type="button" onclick="toggleLessonStudied(event, ${lesson.num})"
-                                        class="px-4 py-2 rounded-xl text-xs font-extrabold cursor-pointer shrink-0 ${isDone ? 'bg-emerald-400 text-slate-950' : 'bg-white/15 hover:bg-white/25 text-white'}">
-                                        ${isDone ? 'Судалсан ✓' : 'Судалсан гэж тэмдэглэх'}
-                                    </button>
-                                </div>
-                            </div>
-                        ` : ''}
-                    </div>
-                `;
-            }).join('');
-        }
-
-        // Тэглэх цонх
-        document.getElementById('btn-reset-open').addEventListener('click', function () {
-            const modal = document.getElementById('reset-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        });
-
-        function closeResetModal() {
-            const modal = document.getElementById('reset-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function resetCountsOnly() {
-            state.yesItems.forEach(x => { x.count = 0; });
-            state.noItems.forEach(x => { x.count = 0; });
-            persistState();
-            closeResetModal();
-            renderAll();
-            notify('Бүх тоолуур 0 боллоо');
-        }
-
-        function resetSensationsFull() {
-            state.yesItems = BUILTIN_YES.map(x => ({ ...x }));
-            state.noItems = BUILTIN_NO.map(x => ({ ...x }));
-            persistState();
-            closeResetModal();
-            renderAll();
-            notify('Мэдрэмжүүд анхны 10 жишээнд орлоо');
-        }
-
-        function renderAll() {
-            renderModeStyle();
-            renderBadgesAndCardsOnly();
-            renderSummary();
-            renderMethods();
-            renderLessons();
-            renderTimerUI();
-        }
-
-        loadSavedState();
+    function decrementFeeling(event, id) {
+      event.stopPropagation();
+      if ((state.counts[id] || 0) > 0) {
+        state.counts[id] -= 1;
+        saveState();
         renderAll();
-    </script>
+      }
+    }
+
+    function deleteCustomFeeling(event, id) {
+      event.stopPropagation();
+      const mode = state.mode;
+      state.custom[mode] = (state.custom[mode] || []).filter(item => item.id !== id);
+      delete state.counts[id];
+      saveState();
+      renderAll();
+    }
+
+    function addCustomFeeling() {
+      const titleEl = document.getElementById("customTitleInput");
+      const descEl = document.getElementById("customDescInput");
+      const title = titleEl.value.trim();
+      const desc = descEl.value.trim();
+
+      if (!title) {
+        titleEl.focus();
+        return;
+      }
+
+      const newItem = {
+        id: "c_" + Date.now(),
+        title: title,
+        desc: desc || "Миний алганд төрсөн онцгой мэдрэмж"
+      };
+
+      state.custom[state.mode].unshift(newItem);
+      state.counts[newItem.id] = 1;
+      titleEl.value = "";
+      descEl.value = "";
+      saveState();
+      renderAll();
+      showToast("Мэдрэмж жагсаалтад нэмэгдлээ");
+    }
+
+    function resetAllCounts() {
+      if (confirm("Бүх тоолуурыг 0 болгож тэглэх үү? (Таны нэмсэн мэдрэмж ба тэмдэглэлүүд устахгүй)")) {
+        state.counts = {};
+        saveState();
+        renderAll();
+      }
+    }
+
+    function renderFeelingsAndSummary() {
+      const mode = state.mode;
+      const tabYes = document.getElementById("tabYes");
+      const tabNo = document.getElementById("tabNo");
+      const addBoxTitle = document.getElementById("addBoxTitle");
+      const addBoxSub = document.getElementById("addBoxSub");
+      const addCustomBtn = document.getElementById("addCustomBtn");
+      const listSectionTitle = document.getElementById("listSectionTitle");
+      const listCountLabel = document.getElementById("listCountLabel");
+      const listEl = document.getElementById("feelingsList");
+
+      tabYes.className = "tab-btn" + (mode === "yes" ? " active-yes" : "");
+      tabNo.className = "tab-btn" + (mode === "no" ? " active-no" : "");
+
+      if (mode === "yes") {
+        addBoxTitle.textContent = "➕ Өөр «Тийм / Зөв» мэдрэмж төрсөн үү? Бичиж хадгалах";
+        addBoxSub.textContent = "Хадгалмагц доорх «Тийм / Зөв» жагсаалтын хамгийн эхэнд товч болж нэмэгдэнэ.";
+        addCustomBtn.className = "btn-primary mode-yes";
+        listSectionTitle.textContent = "✅ «ТИЙМ / ЗӨВ» МЭДРЭМЖИЙН ЖИШЭЭНҮҮД";
+      } else {
+        addBoxTitle.textContent = "➕ Өөр «Үгүй / Буруу» мэдрэмж төрсөн үү? Бичиж хадгалах";
+        addBoxSub.textContent = "Хадгалмагц доорх «Үгүй / Буруу» жагсаалтын хамгийн эхэнд товч болж нэмэгдэнэ.";
+        addCustomBtn.className = "btn-primary mode-no";
+        listSectionTitle.textContent = "❌ «ҮГҮЙ / БУРУУ» МЭДРЭМЖИЙН ЖИШЭЭНҮҮД";
+      }
+
+      const items = getItemsForMode(mode);
+      listCountLabel.textContent = items.length + " жишээ";
+
+      listEl.innerHTML = items.map((item, idx) => {
+        const count = state.counts[item.id] || 0;
+        const cardClass = (mode === "yes" ? "yes-card" : "no-card") + (count > 0 ? " has-count" : "");
+        return `
+          <div class="feeling-card ${cardClass}" onclick="incrementFeeling('${item.id}')">
+            <div class="feeling-left">
+              <div class="num-pill">${idx + 1}</div>
+              <div>
+                <div class="feeling-title">
+                  <span>${escapeHtml(item.title)}</span>
+                  ${item.isCustom ? '<span class="custom-badge">Миний нэмсэн</span>' : ''}
+                </div>
+                <p class="feeling-desc">${escapeHtml(item.desc)}</p>
+              </div>
+            </div>
+            <div class="feeling-right">
+              ${count > 0 ? `<button type="button" class="mini-btn" title="1 хасах" onclick="decrementFeeling(event, '${item.id}')">-1</button>` : ''}
+              ${item.isCustom ? `<button type="button" class="mini-btn" title="Устгах" onclick="deleteCustomFeeling(event, '${item.id}')">✕</button>` : ''}
+              <div class="count-box">
+                <span class="count-num">${count}</span>
+                <span class="count-unit">удаа</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const yesItems = getItemsForMode("yes");
+      const noItems = getItemsForMode("no");
+
+      let yesTotal = 0;
+      let topYes = null;
+      yesItems.forEach(it => {
+        const c = state.counts[it.id] || 0;
+        yesTotal += c;
+        if (c > 0 && (!topYes || c > topYes.count)) {
+          topYes = { title: it.title, count: c };
+        }
+      });
+
+      let noTotal = 0;
+      let topNo = null;
+      noItems.forEach(it => {
+        const c = state.counts[it.id] || 0;
+        noTotal += c;
+        if (c > 0 && (!topNo || c > topNo.count)) {
+          topNo = { title: it.title, count: c };
+        }
+      });
+
+      document.getElementById("tabYesCount").textContent = "Нийт: " + yesTotal + " удаа";
+      document.getElementById("tabNoCount").textContent = "Нийт: " + noTotal + " удаа";
+
+      const grandTotal = yesTotal + noTotal;
+      if (grandTotal === 0) {
+        document.getElementById("compassRatio").textContent = "0% / 0%";
+        document.getElementById("yesFill").style.width = "50%";
+        document.getElementById("noFill").style.width = "50%";
+        document.getElementById("topSignalText").innerHTML = "Алганд төрсөн мэдрэмжийн карт дээр дарж өөрийн үндсэн дохиог тодорхойлоорой.";
+      } else {
+        const yesPct = Math.round((yesTotal / grandTotal) * 100);
+        const noPct = 100 - yesPct;
+        document.getElementById("compassRatio").textContent = `Тийм ${yesPct}% / Үгүй ${noPct}%`;
+        document.getElementById("yesFill").style.width = yesPct + "%";
+        document.getElementById("noFill").style.width = noPct + "%";
+
+        let summaryParts = [];
+        if (topYes) summaryParts.push(`✅ <b>Тийм дохио:</b> «${escapeHtml(topYes.title)}» (${topYes.count} удаа)`);
+        if (topNo) summaryParts.push(`❌ <b>Үгүй дохио:</b> «${escapeHtml(topNo.title)}» (${topNo.count} удаа)`);
+        document.getElementById("topSignalText").innerHTML = summaryParts.join("<br>");
+      }
+    }
+
+    // Search & Deep Study
+    function setSearchQuery(q) {
+      document.getElementById("studySearchInput").value = q;
+      renderSearchAndStudy();
+    }
+
+    function buildWebSearchLinks(queryText) {
+      const baseTopic = queryText && queryText.trim()
+        ? `${queryText.trim()} алганы мэдрэмж бясалгал дасгал`
+        : "алганы мэдрэмж зүрхний төв бясалгал дасгал";
+      const enc = encodeURIComponent(baseTopic);
+      return {
+        label: baseTopic,
+        googleUrl: `https://www.google.com/search?q=${enc}`,
+        wikiUrl: `https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(queryText.trim() || "intuition mindfulness breathing")}`,
+        ytUrl: `https://www.youtube.com/results?search_query=${enc}`
+      };
+    }
+
+    function saveStudyToNotes(title, bodyText) {
+      const now = new Date();
+      const dateStr = now.getFullYear() + "." +
+        String(now.getMonth() + 1).padStart(2, "0") + "." +
+        String(now.getDate()).padStart(2, "0") + " " +
+        String(now.getHours()).padStart(2, "0") + ":" +
+        String(now.getMinutes()).padStart(2, "0");
+
+      state.notes.unshift({
+        id: "note_" + Date.now(),
+        category: "Гүнзгий судалгааны тэмдэглэл",
+        text: `[${title}]\n${bodyText}`,
+        date: dateStr
+      });
+
+      saveState();
+      renderNotes();
+      showToast("Судалгааны тэмдэглэл «Миний арга» дэвтэрт хадгалагдлаа");
+    }
+
+    function renderSearchAndStudy() {
+      const inputEl = document.getElementById("studySearchInput");
+      const rawQuery = inputEl ? inputEl.value.trim().toLowerCase() : "";
+      const webBox = document.getElementById("webSearchBox");
+      const resultsEl = document.getElementById("deepStudyResults");
+
+      const links = buildWebSearchLinks(rawQuery);
+      webBox.innerHTML = `
+        <div class="web-search-title">🌐 Энэ чиглэлээр шууд интернэт хайлт хийх: «${escapeHtml(links.label)}»</div>
+        <div class="web-links">
+          <a class="web-link-btn" href="${links.googleUrl}" target="_blank" rel="noopener noreferrer">🔎 Google хайлт</a>
+          <a class="web-link-btn" href="${links.ytUrl}" target="_blank" rel="noopener noreferrer">▶️ YouTube бичлэг хайх</a>
+          <a class="web-link-btn" href="${links.wikiUrl}" target="_blank" rel="noopener noreferrer">📖 Википедиа хайх</a>
+        </div>
+      `;
+
+      const matches = DEEP_STUDY_ARTICLES.filter(art => {
+        if (!rawQuery) return true;
+        const hay = `${art.title} ${art.keywords} ${art.body}`.toLowerCase();
+        return hay.includes(rawQuery);
+      });
+
+      if (!matches.length) {
+        resultsEl.innerHTML = `
+          <div class="deep-card">
+            <p class="deep-card-body" style="margin:0;">
+              «${escapeHtml(rawQuery)}» үгээр апп доторх бэлэн өгүүлэл олдсонгүй. Дээрх <b>Google хайлт</b> эсвэл <b>YouTube бичлэг хайх</b> товчоор шууд интернэтээс судлах боломжтой.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      resultsEl.innerHTML = matches.map(art => {
+        const artWeb = buildWebSearchLinks(art.webQuery);
+        return `
+          <div class="deep-card">
+            <div class="deep-card-head">
+              <h3 class="deep-card-title">${escapeHtml(art.title)}</h3>
+            </div>
+            <div class="deep-card-body">${escapeHtml(art.body)}</div>
+            <div class="deep-actions">
+              <a class="btn-soft" href="${artWeb.googleUrl}" target="_blank" rel="noopener noreferrer">🌐 Энэ сэдвээр хайх</a>
+              <button type="button" class="btn-soft green" onclick='saveStudyToNotes(${JSON.stringify(art.title)}, ${JSON.stringify(art.body)})'>💾 Дэвтэрт хадгалах</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Method Notes
+    function saveMethodNote() {
+      const catEl = document.getElementById("noteCategory");
+      const textEl = document.getElementById("noteInput");
+      const text = textEl.value.trim();
+      if (!text) {
+        textEl.focus();
+        return;
+      }
+
+      const now = new Date();
+      const dateStr = now.getFullYear() + "." +
+        String(now.getMonth() + 1).padStart(2, "0") + "." +
+        String(now.getDate()).padStart(2, "0") + " " +
+        String(now.getHours()).padStart(2, "0") + ":" +
+        String(now.getMinutes()).padStart(2, "0");
+
+      state.notes.unshift({
+        id: "note_" + Date.now(),
+        category: catEl.value,
+        text: text,
+        date: dateStr
+      });
+
+      textEl.value = "";
+      saveState();
+      renderNotes();
+      showToast("Тэмдэглэл хадгалагдлаа");
+    }
+
+    function deleteNote(id) {
+      state.notes = state.notes.filter(n => n.id !== id);
+      saveState();
+      renderNotes();
+    }
+
+    function renderNotes() {
+      const listEl = document.getElementById("notesList");
+      if (!state.notes.length) {
+        listEl.innerHTML = "";
+        return;
+      }
+      listEl.innerHTML = state.notes.map(note => `
+        <div class="note-item">
+          <div class="note-top">
+            <span class="note-tag">${escapeHtml(note.category)}</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="note-date">${escapeHtml(note.date)}</span>
+              <button type="button" class="mini-btn" style="width:24px;height:24px;font-size:11px;" onclick="deleteNote('${note.id}')">✕</button>
+            </div>
+          </div>
+          <p class="note-text">${escapeHtml(note.text)}</p>
+        </div>
+      `).join("");
+    }
+
+    // Lessons
+    function filterLessons(cat, btnEl) {
+      state.lessonFilter = cat;
+      document.querySelectorAll(".filter-chip").forEach(el => el.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderLessons();
+    }
+
+    function toggleLessonOpen(num) {
+      if (state.openLessons.includes(num)) {
+        state.openLessons = state.openLessons.filter(n => n !== num);
+      } else {
+        state.openLessons.push(num);
+      }
+      saveState();
+      renderLessons();
+    }
+
+    function toggleLessonDone(event, num) {
+      event.stopPropagation();
+      if (state.doneLessons.includes(num)) {
+        state.doneLessons = state.doneLessons.filter(n => n !== num);
+      } else {
+        state.doneLessons.push(num);
+      }
+      saveState();
+      renderLessons();
+    }
+
+    function renderLessons() {
+      const container = document.getElementById("lessonsContainer");
+      const badge = document.getElementById("lessonProgressBadge");
+      badge.textContent = `${state.doneLessons.length} / ${LESSONS_DATA.length} судалсан`;
+
+      const filtered = LESSONS_DATA.filter(l => state.lessonFilter === "all" || l.cat === state.lessonFilter);
+
+      container.innerHTML = filtered.map(lesson => {
+        const isDone = state.doneLessons.includes(lesson.num);
+        const isOpen = state.openLessons.includes(lesson.num);
+        const lessonSearch = buildWebSearchLinks(lesson.webQuery || lesson.title);
+        return `
+          <div class="lesson-item ${isDone ? 'done' : ''} ${isOpen ? 'open' : ''}">
+            <div class="lesson-head" onclick="toggleLessonOpen(${lesson.num})">
+              <div class="lesson-head-left">
+                <div class="lesson-num">${isDone ? '✓' : lesson.num}</div>
+                <div>
+                  <div class="lesson-title">${escapeHtml(lesson.title)}</div>
+                  <div class="lesson-cat">${escapeHtml(lesson.catLabel)}</div>
+                </div>
+              </div>
+              <div style="font-size: 13px; color: var(--muted); font-weight: 800;">${isOpen ? '▲' : '▼'}</div>
+            </div>
+            <div class="lesson-body">
+              <p>${escapeHtml(lesson.intro)}</p>
+              <ol class="lesson-steps">
+                ${lesson.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}
+              </ol>
+              ${lesson.deepNote ? `<div class="lesson-deep-box">${escapeHtml(lesson.deepNote)}</div>` : ''}
+              <div class="lesson-tip">💡 Багшийн зөвлөмж: ${escapeHtml(lesson.tip)}</div>
+              <div class="deep-actions" style="margin-top: 10px;">
+                <a class="btn-soft" href="${lessonSearch.googleUrl}" target="_blank" rel="noopener noreferrer">🔍 Энэ хичээлээр хайх</a>
+                <button type="button" class="btn-soft green" onclick='saveStudyToNotes(${JSON.stringify(lesson.title)}, ${JSON.stringify(lesson.deepNote || lesson.intro)})'>💾 Дэвтэрт хадгалах</button>
+              </div>
+              <button type="button" class="btn-done" onclick="toggleLessonDone(event, ${lesson.num})">
+                ${isDone ? '✓ Судалсан хичээл (Цуцлах)' : 'Хичээлийг судалсан гэж тэмдэглэх'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // 60s Timer
+    let timerSeconds = 60;
+    let timerInterval = null;
+
+    function updateTimerUI() {
+      const mins = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+      const secs = String(timerSeconds % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${mins}:${secs}`;
+
+      const guideEl = document.getElementById("timerGuide");
+      if (!timerInterval && timerSeconds === 60) {
+        guideEl.textContent = "Эхлэх товчийг дарж 9 удаагийн тайван амьсгал аваарай";
+      } else if (timerSeconds === 0) {
+        guideEl.textContent = "✨ Төвлөрөл дууслаа! Одоо алгаа карт дээр барьж мэдрээрэй.";
+      } else {
+        const cycle = (60 - timerSeconds) % 10;
+        if (cycle < 4) {
+          guideEl.textContent = "🌬️ Хамраараа зөөлөн амьсгал АВ... (4 сек)";
+        } else {
+          guideEl.textContent = "🍃 Амаараа тайван амьсгал ГАРГА... (6 сек)";
+        }
+      }
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById("timerStartBtn");
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = "▶ Үргэлжлүүлэх";
+      } else {
+        if (timerSeconds === 0) timerSeconds = 60;
+        btn.textContent = "⏸ Түр зогсоох";
+        updateTimerUI();
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds -= 1;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = "▶ Дахин эхлэх";
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 60;
+      document.getElementById("timerStartBtn").textContent = "▶ Эхлүүлэх";
+      updateTimerUI();
+    }
+
+    function scrollToSearch() {
+      document.getElementById("searchSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function scrollToLessons() {
+      document.getElementById("lessonsSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function scrollToNotes() {
+      document.getElementById("notesSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      renderFeelingsAndSummary();
+      renderSearchAndStudy();
+      renderNotes();
+      renderLessons();
+    }
+
+    loadState();
+    renderAll();
+  </script>
 </body>
 </html>
