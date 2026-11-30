@@ -103,6 +103,77 @@ jobs:
           npx cap copy android
           npx cap sync android
 
+      - name: Generate custom app icon for Husliin Sambar
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import math, os, struct, zlib
+
+          def make_png(size, draw_fn):
+              raw = bytearray()
+              for y in range(size):
+                  raw.append(0)
+                  for x in range(size):
+                      r, g, b, a = draw_fn(x, y, size)
+                      raw.extend((r, g, b, a))
+              def chunk(tag, data):
+                  crc = zlib.crc32(tag + data) & 0xffffffff
+                  return struct.pack("!I", len(data)) + tag + data + struct.pack("!I", crc)
+              ihdr = struct.pack("!IIBBBBB", size, size, 8, 6, 0, 0, 0)
+              return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(bytes(raw), 9)) + chunk(b"IEND", b"")
+
+          def draw_sambar_icon(x, y, size):
+              nx = (x - size / 2.0) / (size / 2.0)
+              ny = (y - size / 2.0) / (size / 2.0)
+              # Deep emerald/teal background gradient
+              t = max(0.0, min(1.0, (nx + ny + 2.0) / 4.0))
+              r = int(10 * (1 - t) + 18 * t)
+              g = int(46 * (1 - t) + 78 * t)
+              b = int(42 * (1 - t) + 68 * t)
+              a = 255
+
+              # Soft golden glow in center
+              dist = math.hypot(nx, ny)
+              glow = max(0.0, 1.0 - dist / 1.05)
+              r = min(255, int(r + 180 * (glow ** 2.4)))
+              g = min(255, int(g + 145 * (glow ** 2.4)))
+              b = min(255, int(b + 55 * (glow ** 2.4)))
+
+              # Golden 4-point star / vision spark
+              ang = math.atan2(ny, nx)
+              star_r = 0.44 * (0.35 + 0.65 * (math.cos(4 * ang) ** 2))
+              if dist < star_r:
+                  edge = max(0.0, min(1.0, (star_r - dist) / 0.05))
+                  sr = int(245 * edge + r * (1 - edge))
+                  sg = int(202 * edge + g * (1 - edge))
+                  sb = int(92 * edge + b * (1 - edge))
+                  return sr, sg, sb, 255
+
+              # Outer golden frame ring
+              if 0.74 <= dist <= 0.80:
+                  return 232, 185, 76, 255
+
+              return r, g, b, a
+
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192,
+          }
+          res_root = "android/app/src/main/res"
+          for folder, px in sizes.items():
+              out_dir = os.path.join(res_root, folder)
+              os.makedirs(out_dir, exist_ok=True)
+              png_bytes = make_png(px, draw_sambar_icon)
+              for fname in ("ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"):
+                  with open(os.path.join(out_dir, fname), "wb") as f:
+                      f.write(png_bytes)
+          print("Generated custom Husliin Sambar icons.")
+          PY
+
       - name: Build Debug APK
         shell: bash
         run: |
