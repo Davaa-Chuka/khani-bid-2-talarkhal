@@ -65,16 +65,14 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'npm'
 
       - name: Setup Java 17 (Temurin)
         uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
-          cache: 'gradle'
 
-      - name: Prepare Android SDK without setup-android action
+      - name: Prepare Android SDK environment
         id: android_sdk
         shell: bash
         run: |
@@ -83,14 +81,8 @@ jobs:
           TARGET_SDK_DIR="${RUNNER_TEMP}/android-sdk"
           mkdir -p "${TARGET_SDK_DIR}/cmdline-tools"
 
-          if [ -n "${ANDROID_SDK_ROOT:-}" ] && [ -d "${ANDROID_SDK_ROOT}" ]; then
-            echo "Found existing ANDROID_SDK_ROOT at ${ANDROID_SDK_ROOT}"
-          elif [ -n "${ANDROID_HOME:-}" ] && [ -d "${ANDROID_HOME}" ]; then
-            echo "Found existing ANDROID_HOME at ${ANDROID_HOME}"
-          fi
-
           if [ -d "/usr/local/lib/android/sdk" ]; then
-            echo "Copying preinstalled SDK from /usr/local/lib/android/sdk to ${TARGET_SDK_DIR}..."
+            echo "Copying preinstalled SDK from /usr/local/lib/android/sdk..."
             cp -rn /usr/local/lib/android/sdk/* "${TARGET_SDK_DIR}/" 2>/dev/null || true
           fi
 
@@ -100,7 +92,11 @@ jobs:
             curl -fsSL "https://dl.google.com/android/repository/commandlinetools-linux-${CMDLINE_TOOLS_VERSION}_latest.zip" -o "${ZIP_PATH}"
             unzip -q "${ZIP_PATH}" -d "${RUNNER_TEMP}/cmdline-extract"
             mkdir -p "${TARGET_SDK_DIR}/cmdline-tools/latest"
-            mv "${RUNNER_TEMP}/cmdline-extract/cmdline-tools/"* "${TARGET_SDK_DIR}/cmdline-tools/latest/"
+            if [ -d "${RUNNER_TEMP}/cmdline-extract/cmdline-tools" ]; then
+              mv "${RUNNER_TEMP}/cmdline-extract/cmdline-tools/"* "${TARGET_SDK_DIR}/cmdline-tools/latest/"
+            else
+              mv "${RUNNER_TEMP}/cmdline-extract/"* "${TARGET_SDK_DIR}/cmdline-tools/latest/"
+            fi
           fi
 
           SDKMANAGER="${TARGET_SDK_DIR}/cmdline-tools/latest/bin/sdkmanager"
@@ -123,13 +119,12 @@ jobs:
           yes | "${SDKMANAGER}" --sdk_root="${ANDROID_HOME}" --licenses > /dev/null 2>&1 || true
           set -o pipefail
 
-          echo "Installing required platform-tools, platform, and build-tools..."
+          echo "Installing required Android SDK packages..."
           "${SDKMANAGER}" --sdk_root="${ANDROID_HOME}" --install \
             "platform-tools" \
             "platforms;android-${ANDROID_COMPILE_SDK}" \
             "build-tools;${ANDROID_BUILD_TOOLS}"
 
-          echo "Re-verifying licenses after package installation..."
           set +o pipefail
           yes | "${SDKMANAGER}" --sdk_root="${ANDROID_HOME}" --licenses > /dev/null 2>&1 || true
           set -o pipefail
