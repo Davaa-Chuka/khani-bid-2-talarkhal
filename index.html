@@ -3,697 +3,1430 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Хань бид 2ын харилцаа эрүүл эелдэг байж элэг бүтэн, эрүүл энх, элбэг хангалуун аз жаргалтай амьдарч байгаадаа баярлалаа</title>
+  <title>Мэдрэмжээ ойлгох нь</title>
   <style>
     :root {
-      --bg: #fdf8f5;
+      --bg: #f4f7f5;
       --card: #ffffff;
-      --ink: #221c19;
-      --muted: #6e625b;
-      --accent: #b84a39;
-      --accent-soft: #fbeae6;
-      --accent-2: #2d6a4f;
-      --accent-2-soft: #e8f5ee;
-      --border: #eadfd8;
-      --shadow: 0 10px 28px rgba(52, 32, 22, 0.08);
-      --radius: 18px;
+      --text: #1c2822;
+      --muted: #5a6b62;
+      --border: #dce5df;
+      --yes: #15803d;
+      --yes-light: #dcfce7;
+      --yes-border: #86efac;
+      --no: #b91c1c;
+      --no-light: #fee2e2;
+      --no-border: #fca5a5;
+      --accent: #0f766e;
+      --accent-light: #ccfbf1;
+      --gold: #b45309;
+      --gold-light: #fef3c7;
+      --shadow: 0 4px 14px rgba(15, 35, 25, 0.06);
+      --radius: 16px;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(180deg, #fcf5f0 0%, #f6ece5 100%);
-      color: var(--ink);
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.5;
-      min-height: 100vh;
       padding-bottom: 48px;
     }
 
     .container {
-      max-width: 780px;
+      max-width: 680px;
       margin: 0 auto;
       padding: 16px;
     }
 
-    .hero {
-      background: linear-gradient(135deg, #fffdfb 0%, #fff1eb 100%);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 20px 18px;
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #0f5132 0%, #157347 100%);
+      color: #ffffff;
+      padding: 22px 18px;
+      border-radius: 20px;
       box-shadow: var(--shadow);
       margin-bottom: 16px;
     }
 
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: 1.18rem;
-      line-height: 1.42;
-      color: #3a1d17;
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    .hero p {
+    .header-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .palm-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .header h1 {
       margin: 0;
-      font-size: 0.92rem;
-      color: var(--muted);
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
     }
 
-    .card {
+    .header p {
+      margin: 8px 0 0;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ghost:active {
+      transform: scale(0.97);
+    }
+
+    /* Mode Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 14px 10px;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-shadow: var(--shadow);
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn span.sub {
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .tab-btn.active-yes {
+      background: var(--yes);
+      color: #ffffff;
+      border-color: var(--yes);
+    }
+
+    .tab-btn.active-no {
+      background: var(--no);
+      color: #ffffff;
+      border-color: var(--no);
+    }
+
+    /* Summary Compass Card */
+    .compass-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
+      padding: 14px 16px;
       margin-bottom: 16px;
+      box-shadow: var(--shadow);
     }
 
-    .card-title {
-      margin: 0 0 12px;
-      font-size: 1.05rem;
+    .compass-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 13px;
       font-weight: 700;
+      color: var(--muted);
+    }
+
+    .compass-bar {
+      height: 10px;
+      background: #e5ece8;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin-bottom: 8px;
+    }
+
+    .compass-yes-fill {
+      background: var(--yes);
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .compass-no-fill {
+      background: var(--no);
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .compass-top-signal {
+      font-size: 13px;
+      color: var(--text);
+      background: #f8faf9;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+    }
+
+    /* Add Custom Feeling Box (Above 10 examples) */
+    .add-box {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .add-box h2 {
+      margin: 0 0 4px;
+      font-size: 15.5px;
+      font-weight: 800;
+    }
+
+    .add-box p {
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      font-family: inherit;
+      margin-bottom: 9px;
+      background: #fbfdfc;
+      color: var(--text);
+    }
+
+    .input-field:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+
+    .btn-primary {
+      width: 100%;
+      border: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .btn-primary.mode-yes {
+      background: var(--yes);
+    }
+
+    .btn-primary.mode-no {
+      background: var(--no);
+    }
+
+    /* Feeling Cards List */
+    .section-label {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      margin: 14px 2px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .feelings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .feeling-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    select, input[type="text"], input[type="date"], textarea {
-      width: 100%;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 13px;
-      font-size: 0.96rem;
-      font-family: inherit;
-      background: #fffdfb;
-      color: var(--ink);
-    }
-
-    select, input[type="date"] {
-      width: auto;
-      min-width: 150px;
-    }
-
-    textarea {
-      min-height: 62px;
-      resize: vertical;
-    }
-
-    button {
-      border: none;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 0.92rem;
-      font-weight: 600;
+      gap: 12px;
+      box-shadow: var(--shadow);
       cursor: pointer;
-      background: var(--accent);
-      color: #fff;
-      display: inline-flex;
+      user-select: none;
+      transition: transform 0.08s ease, border-color 0.15s ease;
+    }
+
+    .feeling-card:active {
+      transform: scale(0.985);
+    }
+
+    .feeling-card.yes-card:hover,
+    .feeling-card.yes-card.has-count {
+      border-color: var(--yes-border);
+    }
+
+    .feeling-card.no-card:hover,
+    .feeling-card.no-card.has-count {
+      border-color: var(--no-border);
+    }
+
+    .feeling-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      flex: 1;
+    }
+
+    .num-pill {
+      min-width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      flex-shrink: 0;
+      margin-top: 2px;
     }
 
-    button.secondary {
-      background: var(--accent-soft);
+    .yes-card .num-pill {
+      background: var(--yes-light);
+      color: var(--yes);
+    }
+
+    .no-card .num-pill {
+      background: var(--no-light);
+      color: var(--no);
+    }
+
+    .feeling-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .custom-badge {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--gold-light);
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .feeling-desc {
+      font-size: 12.8px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .feeling-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .count-box {
+      min-width: 54px;
+      padding: 6px 8px;
+      border-radius: 12px;
+      text-align: center;
+      background: #f3f6f4;
+      border: 1px solid var(--border);
+    }
+
+    .yes-card.has-count .count-box {
+      background: var(--yes-light);
+      border-color: var(--yes-border);
+      color: var(--yes);
+    }
+
+    .no-card.has-count .count-box {
+      background: var(--no-light);
+      border-color: var(--no-border);
+      color: var(--no);
+    }
+
+    .count-num {
+      display: block;
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .count-unit {
+      font-size: 10.5px;
+      font-weight: 600;
+      opacity: 0.8;
+    }
+
+    .mini-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-btn:active {
+      background: #eef2f0;
+    }
+
+    /* Section Blocks (Notes & Lessons) */
+    .panel-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 800;
+    }
+
+    .panel-sub {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* My Method Notes */
+    .note-item {
+      background: #f8faf9;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-top: 10px;
+    }
+
+    .note-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .note-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-light);
       color: var(--accent);
     }
 
-    button.green {
-      background: var(--accent-2-soft);
-      color: var(--accent-2);
+    .note-date {
+      font-size: 11px;
+      color: var(--muted);
     }
 
-    button.ghost {
-      background: #f3ece7;
-      color: var(--ink);
+    .note-text {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      white-space: pre-wrap;
     }
 
-    .carousel-wrap {
-      position: relative;
-      overflow: hidden;
-      border-radius: 16px;
-      background: #1b1614;
-      min-height: 250px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      touch-action: pan-y;
-    }
-
-    .carousel-track {
-      display: flex;
-      width: 100%;
-      transition: transform 0.28s ease;
-    }
-
-    .slide {
-      min-width: 100%;
-      height: 300px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .slide img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-
-    .empty-gallery {
-      color: #d8ccc5;
+    /* Breathing Timer */
+    .timer-box {
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 100%);
+      border: 1.5px solid #99f6e4;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
       text-align: center;
-      padding: 28px 16px;
-      font-size: 0.92rem;
     }
 
-    .carousel-nav {
+    .timer-display {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--accent);
+      margin: 4px 0;
+    }
+
+    .timer-guide {
+      font-size: 13px;
+      font-weight: 700;
+      color: #115e59;
+      min-height: 20px;
+      margin-bottom: 10px;
+    }
+
+    .timer-btns {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 10px;
+      justify-content: center;
       gap: 8px;
     }
 
-    .thumbs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-top: 10px;
-    }
-
-    .thumb {
-      width: 58px;
-      height: 58px;
+    .btn-timer {
+      border: none;
+      padding: 8px 16px;
       border-radius: 10px;
-      object-fit: cover;
-      border: 2px solid transparent;
-      flex: 0 0 auto;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-timer.secondary {
+      background: #ffffff;
+      color: var(--accent);
+      border: 1px solid #99f6e4;
+    }
+
+    /* Lessons Filter & Accordion */
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: #f8faf9;
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
       cursor: pointer;
     }
 
-    .thumb.active {
+    .filter-chip.active {
+      background: var(--accent);
+      color: #ffffff;
       border-color: var(--accent);
     }
 
-    .section-box {
-      border: 1px solid var(--border);
+    .lesson-item {
+      border: 1.5px solid var(--border);
       border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 12px;
-      background: #fffdfb;
+      margin-bottom: 10px;
+      overflow: hidden;
+      background: #ffffff;
     }
 
-    .section-header {
+    .lesson-item.done {
+      border-color: #86efac;
+      background: #fcfffd;
+    }
+
+    .lesson-head {
+      padding: 13px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
-      gap: 8px;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
     }
 
-    .section-label {
-      font-weight: 700;
-      font-size: 0.96rem;
-    }
-
-    .item-row {
+    .lesson-head-left {
       display: flex;
-      gap: 8px;
-      align-items: flex-start;
-      margin-bottom: 8px;
+      align-items: center;
+      gap: 10px;
     }
 
-    .item-num {
-      min-width: 28px;
+    .lesson-num {
+      width: 28px;
       height: 28px;
       border-radius: 8px;
-      background: var(--accent-soft);
+      background: var(--accent-light);
       color: var(--accent);
-      font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 12px;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-top: 8px;
+      flex-shrink: 0;
     }
 
-    .status-msg {
+    .lesson-item.done .lesson-num {
+      background: var(--yes);
+      color: #ffffff;
+    }
+
+    .lesson-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .lesson-cat {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .lesson-body {
+      display: none;
+      padding: 0 14px 14px;
+      border-top: 1px dashed var(--border);
+      font-size: 13.5px;
+      color: #26352e;
+    }
+
+    .lesson-item.open .lesson-body {
+      display: block;
+    }
+
+    .lesson-body p {
+      margin: 10px 0;
+    }
+
+    .lesson-steps {
+      margin: 8px 0;
+      padding-left: 18px;
+    }
+
+    .lesson-steps li {
+      margin-bottom: 6px;
+    }
+
+    .lesson-tip {
+      background: var(--gold-light);
+      color: #78350f;
+      padding: 9px 11px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
       margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      display: none;
     }
 
-    .status-msg.ok { display: block; background: var(--accent-2-soft); color: var(--accent-2); }
-    .status-msg.err { display: block; background: #fde8e8; color: #9b1c1c; }
-
-    .entry-card {
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 14px;
-      margin-top: 12px;
-      background: #fffdfb;
+    .btn-done {
+      margin-top: 10px;
+      width: 100%;
+      padding: 9px;
+      border-radius: 10px;
+      border: 1.5px solid var(--yes);
+      background: #ffffff;
+      color: var(--yes);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
     }
 
-    .entry-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .badge {
-      background: var(--accent);
-      color: #fff;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-    }
-
-    .search-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.88);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 99;
-      padding: 16px;
-    }
-
-    .modal.open { display: flex; }
-    .modal img { max-width: 100%; max-height: 85vh; border-radius: 12px; }
-    .modal-close {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      background: rgba(255,255,255,0.2);
-      color: #fff;
+    .lesson-item.done .btn-done {
+      background: var(--yes);
+      color: #ffffff;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div class="hero">
-      <h1>Хань бид 2ын харилцаа эрүүл эелдэг байж элэг бүтэн, эрүүл энх, элбэг хангалуун аз жаргалтай амьдарч байгаадаа баярлалаа</h1>
-      <p>Өдөр бүр өөртөө болон хань Эвшинхоролдоо дор хаяж 3+3 талархал, бахархлын үг бичиж дугаарлан хадгална.</p>
-    </div>
-
-    <div class="card">
-      <div class="card-title">
-        <span>📷 Зургийн цомог & Фолдер</span>
-        <span id="photoCountLabel" style="font-size:0.85rem; color:var(--muted);">0 зураг</span>
-      </div>
-
-      <div class="toolbar">
-        <select id="folderSelect" aria-label="Фолдер сонгох"></select>
-        <button type="button" class="secondary" id="addFolderBtn">+ Фолдер</button>
-        <button type="button" class="ghost" id="delFolderBtn">Устгах</button>
-        <label class="green" style="padding:10px 14px; border-radius:12px; font-weight:600; font-size:0.92rem; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
-          + Зураг нэмэх
-          <input type="file" id="photoInput" accept="image/*" multiple style="display:none;" />
-        </label>
-      </div>
-
-      <div class="carousel-wrap" id="carouselWrap">
-        <div class="carousel-track" id="carouselTrack"></div>
-      </div>
-
-      <div class="carousel-nav">
-        <button type="button" class="ghost" id="prevSlideBtn">‹ Өмнөх</button>
-        <span id="slideCounter" style="font-size:0.88rem; color:var(--muted);">0 / 0</span>
-        <button type="button" class="ghost" id="nextSlideBtn">Дараах ›</button>
-      </div>
-
-      <div class="thumbs" id="thumbsRow"></div>
-    </div>
-
-    <div class="card">
-      <div class="card-title">
-        <span>✍️ Өдрийн талархал ба бахархал</span>
-        <input type="date" id="entryDate" />
-      </div>
-
-      <div class="section-box">
-        <div class="section-header">
-          <span class="section-label">1. Өөрөөрөө талархах болон бахархах (дор хаяж 3)</span>
-          <button type="button" class="secondary" id="addSelfRowBtn">+ Мөр</button>
+    <!-- Header -->
+    <div class="header">
+      <div class="header-top">
+        <div class="header-title-wrap">
+          <div class="palm-badge">✋</div>
+          <div>
+            <h1>Мэдрэмжээ ойлгох нь</h1>
+            <p>Алганы дохиогоор «Тийм / Зөв» ба «Үгүй / Буруу» мэдрэмжийг таньж сурах дасгал</p>
+          </div>
         </div>
-        <div id="selfList"></div>
       </div>
+      <div class="header-actions">
+        <button type="button" class="btn-ghost" onclick="scrollToLessons()">📚 15 Хичээл &amp; Бясалгал</button>
+        <button type="button" class="btn-ghost" onclick="scrollToNotes()">✍️ Миний арга</button>
+        <button type="button" class="btn-ghost" onclick="resetAllCounts()">🔄 Тоолуур тэглэх</button>
+      </div>
+    </div>
 
-      <div class="section-box">
-        <div class="section-header">
-          <span class="section-label">2. Хань Эвшинхоролдоо талархаж бахархаж явдаг зүйл (дор хаяж 3)</span>
-          <button type="button" class="secondary" id="addPartnerRowBtn">+ Мөр</button>
+    <!-- Mode Switch Tabs -->
+    <div class="tabs">
+      <button type="button" id="tabYes" class="tab-btn active-yes" onclick="switchMode('yes')">
+        <span>✅ Тийм / Зөв</span>
+        <span class="sub" id="tabYesCount">Нийт: 0 удаа</span>
+      </button>
+      <button type="button" id="tabNo" class="tab-btn" onclick="switchMode('no')">
+        <span>❌ Үгүй / Буруу</span>
+        <span class="sub" id="tabNoCount">Нийт: 0 удаа</span>
+      </button>
+    </div>
+
+    <!-- Compass Summary -->
+    <div class="compass-card">
+      <div class="compass-header">
+        <span>🧭 Алганы дохионы харьцуулалт</span>
+        <span id="compassRatio">0% / 0%</span>
+      </div>
+      <div class="compass-bar">
+        <div id="yesFill" class="compass-yes-fill" style="width: 50%"></div>
+        <div id="noFill" class="compass-no-fill" style="width: 50%"></div>
+      </div>
+      <div class="compass-top-signal" id="topSignalText">
+        Алганд төрсөн мэдрэмжийн карт дээр дарж өөрийн үндсэн дохиог тодорхойлоорой.
+      </div>
+    </div>
+
+    <!-- Add Custom Feeling (Placed ABOVE the 10 examples) -->
+    <div class="add-box">
+      <h2 id="addBoxTitle">➕ Өөр мэдрэмж төрсөн үү? Өөрийн үгээр хадгалах</h2>
+      <p id="addBoxSub">Хадгалмагц доорх «Тийм / Зөв» жагсаалтын хамгийн эхэнд товч болж нэмэгдэнэ.</p>
+      <input type="text" id="customTitleInput" class="input-field" placeholder="Мэдрэмжийн нэр (жишээ: Алганы гол бүлээн оргих)..." />
+      <input type="text" id="customDescInput" class="input-field" placeholder="Тайлбар (заавал биш)..." />
+      <button type="button" id="addCustomBtn" class="btn-primary mode-yes" onclick="addCustomFeeling()">+ Жагсаалтад нэмэх</button>
+    </div>
+
+    <!-- List Title -->
+    <div class="section-label">
+      <span id="listSectionTitle">✅ «ТИЙМ / ЗӨВ» МЭДРЭМЖИЙН ЖИШЭЭНҮҮД</span>
+      <span id="listCountLabel">10 жишээ</span>
+    </div>
+
+    <!-- 10 Examples + Custom Items -->
+    <div class="feelings-list" id="feelingsList"></div>
+
+    <!-- My Discovered Methods & Notes -->
+    <div class="panel-card" id="notesSection">
+      <div class="panel-header">
+        <h2>✍️ Миний нээсэн арга, туршлагын дэвтэр</h2>
+      </div>
+      <p class="panel-sub">
+        Цаас ба карттай ажиллах явцад өөрт таарсан зай, амьсгалын хэмнэл, эсвэл онцгой ажиглалтаа энд бичиж хадгалаарай.
+      </p>
+      <select id="noteCategory" class="input-field">
+        <option value="Карт ба Цаасны арга">🃏 Карт ба Цаасны арга</option>
+        <option value="Алганы дохионы нээлт">✋ Алганы дохионы нээлт</option>
+        <option value="Бясалгал ба Амьсгал">🧘 Бясалгал ба Амьсгал</option>
+        <option value="Туршилтын үр дүн">📊 Туршилтын үр дүн</option>
+      </select>
+      <textarea id="noteInput" class="input-field" rows="3" placeholder="Жишээ: Картнаас 7 см зайд гараа бариад 3 амьсгал авахад алганы голд зөөлөн дулаан татаж байвал Тийм дохио хамгийн тод ирдэг..."></textarea>
+      <button type="button" class="btn-primary mode-yes" onclick="saveMethodNote()">💾 Миний аргыг хадгалах</button>
+      <div id="notesList"></div>
+    </div>
+
+    <!-- Teacher's 15 Full Lessons -->
+    <div class="panel-card" id="lessonsSection">
+      <div class="panel-header">
+        <h2>🎓 Багшийн 15 бүрэн хичээл</h2>
+        <span class="note-tag" id="lessonProgressBadge">0 / 15 судалсан</span>
+      </div>
+      <p class="panel-sub">
+        Цаасан дээр асуулт бичиж «Тийм / Үгүй» картаар алганы мэдрэмжээ унших техник, дасгал, бясалгалын бүрэн хөтөлбөр.
+      </p>
+
+      <!-- Interactive 60s Breathing & Focus Timer -->
+      <div class="timer-box">
+        <div style="font-size: 12.5px; font-weight: 800; color: #0f766e;">⏱️ 60 СЕКУНДИЙН ТӨВЛӨРӨЛ БА АМЬСГАЛЫН ДАСГАЛ</div>
+        <div class="timer-display" id="timerDisplay">01:00</div>
+        <div class="timer-guide" id="timerGuide">Эхлэх товчийг дарж 9 удаагийн тайван амьсгал аваарай</div>
+        <div class="timer-btns">
+          <button type="button" class="btn-timer" id="timerStartBtn" onclick="toggleTimer()">▶ Эхлүүлэх</button>
+          <button type="button" class="btn-timer secondary" onclick="resetTimer()">↺ Шинэчлэх</button>
         </div>
-        <div id="partnerList"></div>
       </div>
 
-      <button type="button" id="saveEntryBtn" style="width:100%; padding:13px;">Дугаарлан хадгалах</button>
-      <div id="statusMsg" class="status-msg"></div>
+      <!-- Category Filter -->
+      <div class="filter-row" id="lessonFilters">
+        <button type="button" class="filter-chip active" onclick="filterLessons('all', this)">Бүгд (15)</button>
+        <button type="button" class="filter-chip" onclick="filterLessons('meditation', this)">🧘 Бясалгал</button>
+        <button type="button" class="filter-chip" onclick="filterLessons('palm', this)">✋ Алганы дасгал</button>
+        <button type="button" class="filter-chip" onclick="filterLessons('cards', this)">🃏 Цаас &amp; Карт</button>
+        <button type="button" class="filter-chip" onclick="filterLessons('mindset', this)">🧠 Анхаарах зүйлс</button>
+      </div>
+
+      <div id="lessonsContainer"></div>
     </div>
-
-    <div class="card">
-      <div class="card-title">
-        <span>🔎 Дугаараар хайх & Хадгалсан бичлэгүүд</span>
-      </div>
-      <div class="search-row">
-        <input type="text" id="searchInput" inputmode="numeric" placeholder="Дугаар бичих (жишээ нь: 1)..." />
-        <button type="button" class="secondary" id="clearSearchBtn">Бүгд</button>
-      </div>
-      <div id="entriesList"></div>
-    </div>
-  </div>
-
-  <div class="modal" id="photoModal">
-    <button type="button" class="modal-close" id="closeModalBtn">✕ Хаах</button>
-    <img id="modalImg" src="" alt="Томруулсан зураг" />
   </div>
 
   <script>
-    const DB_NAME = "KhaniTalarkhalDB_v1";
-    const STORE_PHOTOS = "photos";
-    const LS_FOLDERS = "khani_folders_v1";
-    const LS_ACTIVE_FOLDER = "khani_active_folder_v1";
-    const LS_ENTRIES = "khani_entries_v1";
-
-    let db;
-    let folders = JSON.parse(localStorage.getItem(LS_FOLDERS) || '["Хамтдаа", "Гэр бүл"]');
-    if (!Array.isArray(folders) || folders.length === 0) folders = ["Хамтдаа"];
-    let activeFolder = localStorage.getItem(LS_ACTIVE_FOLDER) || folders[0];
-    if (!folders.includes(activeFolder)) activeFolder = folders[0];
-
-    let entries = JSON.parse(localStorage.getItem(LS_ENTRIES) || "[]");
-    let currentPhotos = [];
-    let slideIndex = 0;
-
-    const selfListEl = document.getElementById("selfList");
-    const partnerListEl = document.getElementById("partnerList");
-    const entryDateEl = document.getElementById("entryDate");
-    entryDateEl.value = new Date().toISOString().slice(0, 10);
-
-    function openDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = (e) => {
-          const database = e.target.result;
-          if (!database.objectStoreNames.contains(STORE_PHOTOS)) {
-            const store = database.createObjectStore(STORE_PHOTOS, { keyPath: "id", autoIncrement: true });
-            store.createIndex("folder", "folder", { unique: false });
-          }
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    function addRow(container, placeholder) {
-      const idx = container.children.length + 1;
-      const row = document.createElement("div");
-      row.className = "item-row";
-      row.innerHTML = `
-        <span class="item-num">${idx}</span>
-        <textarea placeholder="${placeholder}"></textarea>
-      `;
-      container.appendChild(row);
-    }
-
-    function initRows() {
-      selfListEl.innerHTML = "";
-      partnerListEl.innerHTML = "";
-      for (let i = 0; i < 3; i++) {
-        addRow(selfListEl, `Өөрийн талархал, бахархал #${i + 1}...`);
-        addRow(partnerListEl, `Хань Эвшинхоролдоо талархах зүйл #${i + 1}...`);
-      }
-    }
-
-    function renderFolders() {
-      const sel = document.getElementById("folderSelect");
-      sel.innerHTML = "";
-      folders.forEach((f) => {
-        const opt = document.createElement("option");
-        opt.value = f;
-        opt.textContent = f;
-        if (f === activeFolder) opt.selected = true;
-        sel.appendChild(opt);
-      });
-      localStorage.setItem(LS_FOLDERS, JSON.stringify(folders));
-      localStorage.setItem(LS_ACTIVE_FOLDER, activeFolder);
-    }
-
-    async function loadPhotosForFolder() {
-      if (!db) return;
-      const tx = db.transaction(STORE_PHOTOS, "readonly");
-      const idx = tx.objectStore(STORE_PHOTOS).index("folder");
-      currentPhotos = await new Promise((resolve, reject) => {
-        const req = idx.getAll(activeFolder);
-        req.onsuccess = () => resolve(req.result || []);
-        req.onerror = () => reject(req.error);
-      });
-      slideIndex = 0;
-      renderCarousel();
-    }
-
-    function renderCarousel() {
-      const track = document.getElementById("carouselTrack");
-      const thumbs = document.getElementById("thumbsRow");
-      const counter = document.getElementById("slideCounter");
-      const countLabel = document.getElementById("photoCountLabel");
-
-      countLabel.textContent = `${currentPhotos.length} зураг`;
-      thumbs.innerHTML = "";
-
-      if (currentPhotos.length === 0) {
-        track.style.transform = "translateX(0%)";
-        track.innerHTML = `<div class="slide"><div class="empty-gallery">"${activeFolder}" фолдерт зураг алга байна.<br/>"+ Зураг нэмэх" товчоор зураг оруулна уу.</div></div>`;
-        counter.textContent = "0 / 0";
-        return;
-      }
-
-      if (slideIndex >= currentPhotos.length) slideIndex = currentPhotos.length - 1;
-      if (slideIndex < 0) slideIndex = 0;
-
-      track.innerHTML = currentPhotos.map((p) => `
-        <div class="slide">
-          <img src="${p.dataUrl}" alt="Зураг" onclick="openModal('${p.dataUrl}')" />
-        </div>
-      `).join("");
-
-      track.style.transform = `translateX(-${slideIndex * 100}%)`;
-      counter.textContent = `${slideIndex + 1} / ${currentPhotos.length}`;
-
-      currentPhotos.forEach((p, i) => {
-        const img = document.createElement("img");
-        img.src = p.dataUrl;
-        img.className = "thumb" + (i === slideIndex ? " active" : "");
-        img.onclick = () => { slideIndex = i; renderCarousel(); };
-        thumbs.appendChild(img);
-      });
-    }
-
-    function compressImage(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const maxDim = 1280;
-            let { width, height } = img;
-            if (width > maxDim || height > maxDim) {
-              if (width > height) {
-                height = Math.round((height * maxDim) / width);
-                width = maxDim;
-              } else {
-                width = Math.round((width * maxDim) / height);
-                height = maxDim;
-              }
-            }
-            const canvas = document.createElement("canvas");
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, width, height);
-            resolve(canvas.toDataURL("image/jpeg", 0.82));
-          };
-          img.onerror = reject;
-          img.src = reader.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    document.getElementById("photoInput").addEventListener("change", async (e) => {
-      const files = Array.from(e.target.files || []);
-      if (!files.length || !db) return;
-      for (const file of files) {
-        try {
-          const dataUrl = await compressImage(file);
-          const tx = db.transaction(STORE_PHOTOS, "readwrite");
-          tx.objectStore(STORE_PHOTOS).add({ folder: activeFolder, dataUrl, createdAt: Date.now() });
-          await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = rej; });
-        } catch (err) {
-          console.error(err);
-        }
-      }
-      e.target.value = "";
-      await loadPhotosForFolder();
-    });
-
-    document.getElementById("addFolderBtn").addEventListener("click", async () => {
-      const name = prompt("Шинэ фолдерын нэр:");
-      if (!name) return;
-      const clean = name.trim();
-      if (!clean) return;
-      if (!folders.includes(clean)) folders.push(clean);
-      activeFolder = clean;
-      renderFolders();
-      await loadPhotosForFolder();
-    });
-
-    document.getElementById("delFolderBtn").addEventListener("click", async () => {
-      if (folders.length <= 1) {
-        alert("Хамгийн багадаа 1 фолдер үлдэнэ.");
-        return;
-      }
-      if (!confirm(`"${activeFolder}" фолдерыг устгах уу?`)) return;
-      folders = folders.filter((f) => f !== activeFolder);
-      activeFolder = folders[0];
-      renderFolders();
-      await loadPhotosForFolder();
-    });
-
-    document.getElementById("folderSelect").addEventListener("change", async (e) => {
-      activeFolder = e.target.value;
-      localStorage.setItem(LS_ACTIVE_FOLDER, activeFolder);
-      await loadPhotosForFolder();
-    });
-
-    document.getElementById("prevSlideBtn").addEventListener("click", () => {
-      if (currentPhotos.length) {
-        slideIndex = (slideIndex - 1 + currentPhotos.length) % currentPhotos.length;
-        renderCarousel();
-      }
-    });
-
-    document.getElementById("nextSlideBtn").addEventListener("click", () => {
-      if (currentPhotos.length) {
-        slideIndex = (slideIndex + 1) % currentPhotos.length;
-        renderCarousel();
-      }
-    });
-
-    let touchStartX = 0;
-    const wrap = document.getElementById("carouselWrap");
-    wrap.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
-    wrap.addEventListener("touchend", (e) => {
-      const diff = e.changedTouches[0].screenX - touchStartX;
-      if (Math.abs(diff) > 40 && currentPhotos.length > 0) {
-        if (diff < 0) slideIndex = (slideIndex + 1) % currentPhotos.length;
-        else slideIndex = (slideIndex - 1 + currentPhotos.length) % currentPhotos.length;
-        renderCarousel();
-      }
-    }, { passive: true });
-
-    window.openModal = (src) => {
-      document.getElementById("modalImg").src = src;
-      document.getElementById("photoModal").classList.add("open");
+    const DEFAULT_FEELINGS = {
+      yes: [
+        { id: "y1", title: "Алганы гол зөөлөн бүлээн оргих", desc: "Алганы төв хэсгээс дулаан илч зөөлөн тэлж мэдрэгдэх" },
+        { id: "y2", title: "Соронз мэт доош татах мэдрэмж", desc: "Карт эсвэл цаас руу алга өөрийн эрхгүй зөөлөн татагдах" },
+        { id: "y3", title: "Жигд, тайван лугшилт мэдрэгдэх", desc: "Алганы голд зүрхний цохилт мэт зөөлөн хэмнэл мэдрэгдэх" },
+        { id: "y4", title: "Хурууны өндөг зөөлөн ирвэгнэх", desc: "Хурууны үзүүрүүдээр нарийн жижиг долгион гүйх" },
+        { id: "y5", title: "Алга тэлж, уужирч нээгдэх", desc: "Гарын алга чөлөөтэй болж, хөнгөн тэлэх мэт санагдах" },
+        { id: "y6", title: "Зөөлөн бөмбөлөг тулах мэт мэдрэмж", desc: "Алга ба карт хоёрын дунд зөөлөн дулаан дэр байгаа мэт болох" },
+        { id: "y7", title: "Алга хөнгөрч дээш хөвөх мэт болох", desc: "Гар ямар ч хүндрэлгүй, хөвж байгаа мэт хөнгөн мэдрэгдэх" },
+        { id: "y8", title: "Цээж ба алга зэрэг уужрах", desc: "Алганд дулаан төрөхтэй зэрэгцэн амьсгал уужирч тайвшрах" },
+        { id: "y9", title: "Алганы арьс зөөлөрч чийглэг оргих", desc: "Алганы төв хэсэгт амьд, зөөлөн дулаан чийг мэдрэгдэх" },
+        { id: "y10", title: "Тогтвортой нэг цэгийн төвлөрөл", desc: "Дохио сарнихгүй, алганы голд тод бөгөөд тайван тогтох" }
+      ],
+      no: [
+        { id: "n1", title: "Алга хүйт даах / сэрүүн татах", desc: "Алганы гол эсвэл хуруунууд гэнэт хүйтэн оргих" },
+        { id: "n2", title: "Түлхэх / эсэргүүцэх мэдрэмж", desc: "Карт руу ойртуулахад үл үзэгдэх хана тулж түлхэх мэт болох" },
+        { id: "n3", title: "Хоосрох / мэдрэмж гэнэт тасрах", desc: "Өмнө нь байсан дулаан, лугшилт гэнэт алга болж хоосон болох" },
+        { id: "n4", title: "Алга ба хуруунууд чангарах", desc: "Гарын алга өөрийн эрхгүй атирах, татах эсвэл хатуурах" },
+        { id: "n5", title: "Жигд бус чичиргээ / хатгуулах", desc: "Зүүгээр хатгах мэт эсвэл тогтворгүй огцом чичирхийлэл төрөх" },
+        { id: "n6", title: "Гар хүндэрч доош унжих", desc: "Алганд тугалга зүүсэн мэт хүнд, мохоо мэдрэмж дарах" },
+        { id: "n7", title: "Бугуй болон алга бадайрах", desc: "Мэдрэмж дүлийрч, алга модон мэт хөшүүн болох" },
+        { id: "n8", title: "Халуу оргиж төөнөх / тавгүйтэх", desc: "Зөөлөн дулаан биш, харин хуурай халуун эсвэл хорсох мэдрэмж" },
+        { id: "n9", title: "Дохио сарниж тогтохгүй байх", desc: "Алганы мэдрэмж ийш тийш зугтаж, төвлөрөх боломжгүй болох" },
+        { id: "n10", title: "Цээж давчдахтай зэрэгцэн алга татах", desc: "Дотоод түгшүүр төрж, алганы мэдрэгч хаагдах" }
+      ]
     };
-    document.getElementById("closeModalBtn").addEventListener("click", () => {
-      document.getElementById("photoModal").classList.remove("open");
-    });
 
-    document.getElementById("addSelfRowBtn").addEventListener("click", () => {
-      addRow(selfListEl, `Өөрийн талархал, бахархал #${selfListEl.children.length + 1}...`);
-    });
-    document.getElementById("addPartnerRowBtn").addEventListener("click", () => {
-      addRow(partnerListEl, `Хань Эвшинхоролдоо талархах зүйл #${partnerListEl.children.length + 1}...`);
-    });
+    const LESSONS_DATA = [
+      {
+        num: 1,
+        cat: "meditation",
+        catLabel: "🧘 Бясалгал",
+        title: "9 удаагийн гүн амьсгалаар алганы мэдрэгчийг сэрээх бясалгал",
+        intro: "Алганы мэдрэмж уншихын өмнө бодол санааг намжааж, цусан хангамж ба мэдрэлийн үзүүрүүдийг сэрээх үндсэн бясалгал.",
+        steps: [
+          "Нуруугаа цэх суугаад хоёр алгаа өвдөг дээрээ дээш харуулан тавина.",
+          "Нэг цэг ширтэн 4 секунд хамраараа гүн амьсгал авч, 6 секунд амаараа зөөлөн гаргана.",
+          "Энэ хэмнэлээр 9 удаа амьсгалахдаа анхаарлаа зөвхөн хоёр алганы төв цэг дээр төвлөрүүлнэ."
+        ],
+        tip: "9 дэх амьсгал дуусахад алганы голд зөөлөн бүлээн эсвэл ирвэгнэх мэдрэмж төрсөн байвал таны мэдрэгч бэлэн болсны шинж."
+      },
+      {
+        num: 2,
+        cat: "palm",
+        catLabel: "✋ Алганы дасгал",
+        title: "Алга үрж соронзон бөмбөлөг мэдрэх дасгал",
+        intro: "Алга хоорондын био-соронзон орныг мэдэрч сурах хамгийн хялбар бөгөөд үр дүнтэй суурь дасгал.",
+        steps: [
+          "Хоёр алгаа 10–15 секунд хурдан үрж дулаацуулна.",
+          "Алгаа 15 см орчим холдуулан өөд өөдөөс нь харуулж барина.",
+          "Алгаа маш удаанаар ойртуулж, холдуулахдаа дунд нь зөөлөн бөмбөлөг шахагдаж буй мэт эсэргүүцлийг мэдэрнэ."
+        ],
+        tip: "Энэ соронзон мэдрэмжийг таньж авсны дараа карт дээр гар барихад дохиог ялгахад хамаагүй хялбар болдог."
+      },
+      {
+        num: 3,
+        cat: "cards",
+        catLabel: "🃏 Цаас & Карт",
+        title: "Цаасан дээр асуулт зөв томьёолох дүрэм",
+        intro: "Бүрхэг асуултад алга бүрхэг дохио өгдөг. Хариулт нь зөвхөн ТИЙМ эсвэл ҮГҮЙ байх ёстой.",
+        steps: [
+          "Буруу жишээ: «Миний ажил ямар болох бол?» (Тийм/Үгүй гэж хариулах боломжгүй).",
+          "Зөв жишээ: «Өнөөдөр би энэ уулзалтад орох нь надад зөв шийдвэр мөн үү?»",
+          "Асуултаа жижиг цаасан дээр гаргацтай бичээд өмнөө тавина."
+        ],
+        tip: "Нэг цаасан дээр зөвхөн НЭГ асуулт бичээрэй. Хоёр утгатай асуулт дохиог хольж будлиулдаг."
+      },
+      {
+        num: 4,
+        cat: "cards",
+        catLabel: "🃏 Цаас & Карт",
+        title: "«ТИЙМ / ҮГҮЙ» карт бэлтгэх ба Сохор сорил (Blind Test)",
+        intro: "Оюун ухаан таамаглаж нөлөөлөхөөс сэргийлж, картыг доош харуулан хольж мэдрэх арга.",
+        steps: [
+          "Ижил хэмжээтэй, ижил цаасаар 2 карт хийж нэг дээр нь «ТИЙМ», нөгөө дээр нь «ҮГҮЙ» гэж бичнэ.",
+          "Бичгийг нь доош харуулан ширээн дээр сайтар хольж, аль нь аль болохыг мэдэхгүй болгоно.",
+          "Асуултаа бодоод хоёр карт дээр ээлжлэн алгаа барьж мэдэрсний дараа картыг эргүүлж шалгана."
+        ],
+        tip: "Картыг эргүүлж хармагцаа ямар мэдрэмж төрснийг шууд энэ аппын тоолуур дээр дарж бүртгээрэй."
+      },
+      {
+        num: 5,
+        cat: "palm",
+        catLabel: "✋ Алганы дасгал",
+        title: "Картнаас 5–10 см өндөрт алгаа барих зөв байрлал",
+        intro: "Гар хэт чангарвал мэдрэгч хаагдана. Гар хөвж буй мэт сул байх ёстой.",
+        steps: [
+          "Тохойгоо ширээнд тулахгүйгээр мөрөө сул тавина.",
+          "Алгаа цаас эсвэл картнаас 5–10 см дээр, тэгшхэн барина.",
+          "Хуруунуудаа хэт тэнийлгэхгүй, өөрийнх нь жам ёсны зөөлөн нумтай байлгана."
+        ],
+        tip: "Хэрэв 5 см зайд дохио сул байвал алгаа аажмаар 2 см-ээс 12 см хүртэл дээш доош хөдөлгөж өөрийн «мэдрэмжийн цэг»-ийг олоорой."
+      },
+      {
+        num: 6,
+        cat: "cards",
+        catLabel: "🃏 Цаас & Карт",
+        title: "100% үнэн ба худал баримтаар өөрийгөө тааруулах (Калибровк)",
+        intro: "Чухал шийдвэр гаргахын өмнө тухайн өдрийн «Тийм» ба «Үгүй» дохиогоо шалгаж баталгаажуулах дасгал.",
+        steps: [
+          "Цаасан дээр өөрийн нэрээ бичээд (100% үнэн) дээр нь алгаа барьж «Тийм» дохиог мэдэрнэ.",
+          "Дараа нь өөр хүний нэр эсвэл «Өнөөдөр өвөл болж байна» гэх мэт илт худал өгүүлбэр бичиж алгаа барина.",
+          "Хоёр тохиолдолд алганд ямар ялгаа гарсныг харьцуулан тогтооно."
+        ],
+        tip: "Өдөр бүр дасгал эхлэхийн өмнө 2 минутын калибровк хийх нь алдааг 2 дахин бууруулдаг."
+      },
+      {
+        num: 7,
+        cat: "palm",
+        catLabel: "✋ Алганы дасгал",
+        title: "Эхний 3–5 секундийн «Цэвэр дохио»-г барих",
+        intro: "Удаан барих тусам тархи бодож эхэлдэг тул хамгийн эхний цэвэр мэдрэмжийг барьж сурах нь чухал.",
+        steps: [
+          "Алгаа карт дээр аваачмагц дотроо 1-ээс 5 хүртэл удаан тоолно.",
+          "Эхний 3–5 секундийн дотор алганд төрсөн анхны өөрчлөлтийг (дулаан, таталт, хоосрол) тэмдэглэнэ.",
+          "5 секунд өнгөрмөгц гараа авч, 10 секундээс илүү удаан хүчээр барихгүй."
+        ],
+        tip: "Эхний 3 секундэд төрсөн дохио бол зөн совингийнх; 10 секундийн дараа төрсөн нь ихэвчлэн бодлынх байдаг."
+      },
+      {
+        num: 8,
+        cat: "mindset",
+        catLabel: "🧠 Анхаарах зүйлс",
+        title: "«Төвийг сахих» бэлтгэл — Хүсэл ба айдсаа хойш тавих",
+        intro: "Хэрэв та «Тийм гараасай» гэж хэт хүсэж байвал алга хуурамч дулаан дохио өгөх магадлалтай.",
+        steps: [
+          "Асуултаа асуухын өмнө дотроо: «Хариулт нь Тийм ч бай, Үгүй ч бай би тайван хүлээж авна» гэж хэлнэ.",
+          "Мөр, эрүү, гэдэсний булчингаа суллана.",
+          "Зөвхөн ажиглагчийн байр сууринаас алгаа карт дээр тавина."
+        ],
+        tip: "Сэтгэл хэт хөдөлсөн, уурласан эсвэл яарсан үедээ хэзээ ч картаар мэдрэмж шалгаж болохгүй."
+      },
+      {
+        num: 9,
+        cat: "meditation",
+        catLabel: "🧘 Бясалгал",
+        title: "Цээж ба алганы дохиог хослуулах «Дотоод луужин» бясалгал",
+        intro: "Алганы мэдрэмжийг зүрх, цээжний мэдрэмжтэй холбож баталгаажуулах гүнзгий дасгал.",
+        steps: [
+          "Баруун алгаа зүрхний тушаа цээжин дээрээ, зүүн алгаа асуулттай цаасан дээр барина.",
+          "Амьсгал авахдаа зүрхнээс алга руу дулаан гэрэл урсаж байна гэж төсөөлнө.",
+          "Цээж уужрах ба алга бүлээцэх хоёр давхцаж байвал баттай «Тийм» дохио болно."
+        ],
+        tip: "Хэрэв алга дулаан атлаа цээж давчдаж байвал түр зогсоод дахин амьсгалж төвлөрөөрэй."
+      },
+      {
+        num: 10,
+        cat: "palm",
+        catLabel: "✋ Алганы дасгал",
+        title: "Халуун ба хүйтэн аяганы мэдрэмжийг нүдээ аньж таних дасгал",
+        intro: "Алганы мэдрэгч эсүүдийг нарийн ялгааг мэдэрдэг болгож хурцлах мэдрэхүйн дасгал.",
+        steps: [
+          "Нэг аяганд бүлээн ус, нөгөө аяганд хүйтэн ус хийж ширээн дээр тавина.",
+          "Нүдээ аниад аягануудад хүрэлгүйгээр 5 см дээрээс алгаа барьж аль нь бүлээн болохыг таана.",
+          "Өдөрт 5 удаа давтаж алганы дулаан мэдрэх чадварыг хөгжүүлнэ."
+        ],
+        tip: "Энэ дасгалыг 7 хоног хийхэд цаасан дээрх бичгийн эрчим хүчний ялгааг мэдрэх чадвар эрс сайжирна."
+      },
+      {
+        num: 11,
+        cat: "meditation",
+        catLabel: "🧘 Бясалгал",
+        title: "Карт шалгасны дараа алгаа цэвэрлэж эрчим сэргээх",
+        intro: "Нэг асуултын дохио дараагийн асуулт руу наалдаж үлдэхээс сэргийлэх цэвэрлэгээний техник.",
+        steps: [
+          "Нэг асуулт шалгаж дуусмагц хоёр гараа зөөлөн сэгсэрнэ.",
+          "Алгаа хооронд нь 3 удаа зөөлөн алгадах эсвэл хүйтэн усаар зайлна.",
+          "Гүн амьсгал гаргаад дараагийн шинэ цаасаа авна."
+        ],
+        tip: "Асуулт бүрийн хооронд гараа сэгсэрч цэвэрлэх нь өмнөх мэдрэмжийг тэглэх хамгийн хурдан арга."
+      },
+      {
+        num: 12,
+        cat: "mindset",
+        catLabel: "🧠 Анхаарах зүйлс",
+        title: "Сэтгэл хөдлөлийн хуурамч дохиог жинхэнэ совингоос ялгах",
+        intro: "Айдас ба совин хоёр биед өөр өөрөөр мэдрэгддэг. Тэдгээрийг ялгаж сурах түлхүүр.",
+        steps: [
+          "Айдас/Сэтгэл хөдлөл: Амьсгал түргэсэх, алга хөлрөх, зүрх дэлсэх, яарах мэдрэмж дагалддаг.",
+          "Жинхэнэ совин: Амьсгал тайван, алганд тодорхой бөгөөд зөөлөн нэг чиглэлийн дохио (бүлээн, таталт эсвэл цэвэр хоосрол) ирдэг.",
+          "Яарсан үед ирсэн дохиог шууд шийдвэр болгохгүй түр хойшлуулна."
+        ],
+        tip: "Жинхэнэ мэдрэмж хэзээ ч таныг сандрааж, яаруулдаггүй — үргэлж тайван тодорхой байдаг."
+      },
+      {
+        num: 13,
+        cat: "mindset",
+        catLabel: "🧠 Анхаарах зүйлс",
+        title: "Нэг асуултыг олон дахин асуухаас сэргийлэх дүрэм",
+        intro: "Хариулт таалагдахгүй бол дахин дахин карт татах нь мэдрэмжийн сувгийг хаадаг.",
+        steps: [
+          "Нэг асуултыг тухайн өдөрт зөвхөн 1 удаа (эсвэл баталгаажуулах 1 сохор сорилоор) асууна.",
+          "Гурав, дөрөв дэх удаагаа асуухад алга бадайрах, хоосрох эсвэл холилдсон дохио өгч эхэлдэг.",
+          "Хэрэв дохио тодорхойгүй бол тэр өдөртөө орхиод маргааш өглөө дахин шалгана."
+        ],
+        tip: "Анхны цэвэр хариултад хүндэтгэлтэй хандах тусам таны алганы дохио улам тод, үнэн болж хөгждөг."
+      },
+      {
+        num: 14,
+        cat: "cards",
+        catLabel: "🃏 Цаас & Карт",
+        title: "Өдөр тутмын 10 минутын дасгалын хуваарь",
+        intro: "Тогтмол давталт нь алганы мэдрэмжийг унших чадварыг зуршил болгоно.",
+        steps: [
+          "Эхний 2 минут: 9 удаагийн гүн амьсгал ба алга үрэх дасгал.",
+          "Дараагийн 3 минут: 100% үнэн ба худал 2 баримтаар калибровк хийх.",
+          "Сүүлийн 5 минут: 3–5 энгийн асуулт дээр «Тийм / Үгүй» сохор карт ажиллуулж апп дээр бүртгэх."
+        ],
+        tip: "Өдөр бүр 10 минут хийх нь долоо хоногт нэг удаа 1 цаг суухаас хамаагүй илүү үр дүнтэй."
+      },
+      {
+        num: 15,
+        cat: "mindset",
+        catLabel: "🧠 Анхаарах зүйлс",
+        title: "Мэдрэмж ба логик ухааныг хослуулж зөв шийдвэр гаргах",
+        intro: "Алганы мэдрэмж бол таны дотоод луужин; харин бодит баримт, эрүүл ухаан бол таны зам.",
+        steps: [
+          "Эхлээд тухайн асуудлын бодит баримт, эрсдэл, ашиг тусыг эрүүл ухаанаар харна.",
+          "Дараа нь цаасан дээр асуултаа бичиж алганы дохиогоо шалгана.",
+          "Логик ба алганы мэдрэмж хоёр нэг зүгт зааж байвал зоригтой алхам хийнэ; зөрж байвал шалтгааныг нь дахин нягтална."
+        ],
+        tip: "Энэ аппын тоолуурт 50-аас дээш тэмдэглэл цугларахад та өөрийнхөө хамгийн үнэн зөв «Тийм» ба «Үгүй» дохиог бүрэн таньсан байх болно."
+      }
+    ];
 
-    function showStatus(msg, isOk) {
-      const el = document.getElementById("statusMsg");
-      el.textContent = msg;
-      el.className = "status-msg " + (isOk ? "ok" : "err");
+    const STORAGE_KEY = "medremj_oilgoh_app_v3";
+
+    let state = {
+      mode: "yes",
+      counts: {},
+      custom: { yes: [], no: [] },
+      notes: [],
+      doneLessons: [],
+      openLessons: [1],
+      lessonFilter: "all"
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = Object.assign({}, state, parsed);
+          if (!state.counts) state.counts = {};
+          if (!state.custom) state.custom = { yes: [], no: [] };
+          if (!Array.isArray(state.custom.yes)) state.custom.yes = [];
+          if (!Array.isArray(state.custom.no)) state.custom.no = [];
+          if (!Array.isArray(state.notes)) state.notes = [];
+          if (!Array.isArray(state.doneLessons)) state.doneLessons = [];
+          if (!Array.isArray(state.openLessons)) state.openLessons = [1];
+        }
+      } catch (e) {
+        console.error(e);
+      }
     }
 
-    document.getElementById("saveEntryBtn").addEventListener("click", () => {
-      const selfItems = Array.from(selfListEl.querySelectorAll("textarea")).map((t) => t.value.trim()).filter(Boolean);
-      const partnerItems = Array.from(partnerListEl.querySelectorAll("textarea")).map((t) => t.value.trim()).filter(Boolean);
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error(e);
+      }
+    }
 
-      if (selfItems.length < 3 || partnerItems.length < 3) {
-        showStatus(`Хэсэг тус бүрд дор хаяж 3 зүйл бичнэ үү! (Өөртөө: ${selfItems.length}/3, Ханьдаа: ${partnerItems.length}/3)`, false);
+    function switchMode(newMode) {
+      state.mode = newMode;
+      saveState();
+      renderAll();
+    }
+
+    function getItemsForMode(mode) {
+      const customItems = (state.custom[mode] || []).map(item => ({ ...item, isCustom: true }));
+      const baseItems = (DEFAULT_FEELINGS[mode] || []).map(item => ({ ...item, isCustom: false }));
+      return [...customItems, ...baseItems];
+    }
+
+    function incrementFeeling(id) {
+      state.counts[id] = (state.counts[id] || 0) + 1;
+      saveState();
+      renderAll();
+    }
+
+    function decrementFeeling(event, id) {
+      event.stopPropagation();
+      if ((state.counts[id] || 0) > 0) {
+        state.counts[id] -= 1;
+        saveState();
+        renderAll();
+      }
+    }
+
+    function deleteCustomFeeling(event, id) {
+      event.stopPropagation();
+      const mode = state.mode;
+      state.custom[mode] = (state.custom[mode] || []).filter(item => item.id !== id);
+      delete state.counts[id];
+      saveState();
+      renderAll();
+    }
+
+    function addCustomFeeling() {
+      const titleEl = document.getElementById("customTitleInput");
+      const descEl = document.getElementById("customDescInput");
+      const title = titleEl.value.trim();
+      const desc = descEl.value.trim();
+
+      if (!title) {
+        titleEl.focus();
         return;
       }
 
-      const nextNum = entries.reduce((max, item) => Math.max(max, Number(item.number) || 0), 0) + 1;
-      const newEntry = {
-        number: nextNum,
-        date: entryDateEl.value || new Date().toISOString().slice(0, 10),
-        selfItems,
-        partnerItems
+      const newItem = {
+        id: "c_" + Date.now(),
+        title: title,
+        desc: desc || "Миний алганд төрсөн онцгой мэдрэмж"
       };
 
-      entries.unshift(newEntry);
-      localStorage.setItem(LS_ENTRIES, JSON.stringify(entries));
-      initRows();
-      renderEntries();
-      showStatus(`№${nextNum} дугаартай талархлын бичлэг амжилттай хадгалагдлаа!`, true);
-    });
+      state.custom[state.mode].unshift(newItem);
+      state.counts[newItem.id] = 1;
+      titleEl.value = "";
+      descEl.value = "";
+      saveState();
+      renderAll();
+    }
 
-    function renderEntries(filterNum = "") {
-      const list = document.getElementById("entriesList");
-      const clean = filterNum.trim().replace(/^#/, "");
-      const filtered = clean
-        ? entries.filter((e) => String(e.number) === clean)
-        : entries;
+    function resetAllCounts() {
+      if (confirm("Бүх тоолуурыг 0 болгож тэглэх үү? (Таны нэмсэн мэдрэмж ба тэмдэглэлүүд устахгүй)")) {
+        state.counts = {};
+        saveState();
+        renderAll();
+      }
+    }
 
-      if (!filtered.length) {
-        list.innerHTML = `<p style="color:var(--muted); margin-top:12px;">Бичлэг олдсонгүй.</p>`;
+    function renderFeelingsAndSummary() {
+      const mode = state.mode;
+      const tabYes = document.getElementById("tabYes");
+      const tabNo = document.getElementById("tabNo");
+      const addBoxTitle = document.getElementById("addBoxTitle");
+      const addBoxSub = document.getElementById("addBoxSub");
+      const addCustomBtn = document.getElementById("addCustomBtn");
+      const listSectionTitle = document.getElementById("listSectionTitle");
+      const listCountLabel = document.getElementById("listCountLabel");
+      const listEl = document.getElementById("feelingsList");
+
+      tabYes.className = "tab-btn" + (mode === "yes" ? " active-yes" : "");
+      tabNo.className = "tab-btn" + (mode === "no" ? " active-no" : "");
+
+      if (mode === "yes") {
+        addBoxTitle.textContent = "➕ Өөр «Тийм / Зөв» мэдрэмж төрсөн үү? Бичиж хадгалах";
+        addBoxSub.textContent = "Хадгалмагц доорх «Тийм / Зөв» жагсаалтын хамгийн эхэнд товч болж нэмэгдэнэ.";
+        addCustomBtn.className = "btn-primary mode-yes";
+        listSectionTitle.textContent = "✅ «ТИЙМ / ЗӨВ» МЭДРЭМЖИЙН ЖИШЭЭНҮҮД";
+      } else {
+        addBoxTitle.textContent = "➕ Өөр «Үгүй / Буруу» мэдрэмж төрсөн үү? Бичиж хадгалах";
+        addBoxSub.textContent = "Хадгалмагц доорх «Үгүй / Буруу» жагсаалтын хамгийн эхэнд товч болж нэмэгдэнэ.";
+        addCustomBtn.className = "btn-primary mode-no";
+        listSectionTitle.textContent = "❌ «ҮГҮЙ / БУРУУ» МЭДРЭМЖИЙН ЖИШЭЭНҮҮД";
+      }
+
+      const items = getItemsForMode(mode);
+      listCountLabel.textContent = items.length + " жишээ";
+
+      listEl.innerHTML = items.map((item, idx) => {
+        const count = state.counts[item.id] || 0;
+        const cardClass = (mode === "yes" ? "yes-card" : "no-card") + (count > 0 ? " has-count" : "");
+        return `
+          <div class="feeling-card ${cardClass}" onclick="incrementFeeling('${item.id}')">
+            <div class="feeling-left">
+              <div class="num-pill">${idx + 1}</div>
+              <div>
+                <div class="feeling-title">
+                  <span>${escapeHtml(item.title)}</span>
+                  ${item.isCustom ? '<span class="custom-badge">Миний нэмсэн</span>' : ''}
+                </div>
+                <p class="feeling-desc">${escapeHtml(item.desc)}</p>
+              </div>
+            </div>
+            <div class="feeling-right">
+              ${count > 0 ? `<button type="button" class="mini-btn" title="1 хасах" onclick="decrementFeeling(event, '${item.id}')">-1</button>` : ''}
+              ${item.isCustom ? `<button type="button" class="mini-btn" title="Устгах" onclick="deleteCustomFeeling(event, '${item.id}')">✕</button>` : ''}
+              <div class="count-box">
+                <span class="count-num">${count}</span>
+                <span class="count-unit">удаа</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Calculate totals
+      const yesItems = getItemsForMode("yes");
+      const noItems = getItemsForMode("no");
+
+      let yesTotal = 0;
+      let topYes = null;
+      yesItems.forEach(it => {
+        const c = state.counts[it.id] || 0;
+        yesTotal += c;
+        if (c > 0 && (!topYes || c > topYes.count)) {
+          topYes = { title: it.title, count: c };
+        }
+      });
+
+      let noTotal = 0;
+      let topNo = null;
+      noItems.forEach(it => {
+        const c = state.counts[it.id] || 0;
+        noTotal += c;
+        if (c > 0 && (!topNo || c > topNo.count)) {
+          topNo = { title: it.title, count: c };
+        }
+      });
+
+      document.getElementById("tabYesCount").textContent = "Нийт: " + yesTotal + " удаа";
+      document.getElementById("tabNoCount").textContent = "Нийт: " + noTotal + " удаа";
+
+      const grandTotal = yesTotal + noTotal;
+      if (grandTotal === 0) {
+        document.getElementById("compassRatio").textContent = "0% / 0%";
+        document.getElementById("yesFill").style.width = "50%";
+        document.getElementById("noFill").style.width = "50%";
+        document.getElementById("topSignalText").innerHTML = "Алганд төрсөн мэдрэмжийн карт дээр дарж өөрийн үндсэн дохиог тодорхойлоорой.";
+      } else {
+        const yesPct = Math.round((yesTotal / grandTotal) * 100);
+        const noPct = 100 - yesPct;
+        document.getElementById("compassRatio").textContent = `Тийм ${yesPct}% / Үгүй ${noPct}%`;
+        document.getElementById("yesFill").style.width = yesPct + "%";
+        document.getElementById("noFill").style.width = noPct + "%";
+
+        let summaryParts = [];
+        if (topYes) summaryParts.push(`✅ <b>Тийм дохио:</b> «${escapeHtml(topYes.title)}» (${topYes.count} удаа)`);
+        if (topNo) summaryParts.push(`❌ <b>Үгүй дохио:</b> «${escapeHtml(topNo.title)}» (${topNo.count} удаа)`);
+        document.getElementById("topSignalText").innerHTML = summaryParts.join("<br>");
+      }
+    }
+
+    // Method Notes
+    function saveMethodNote() {
+      const catEl = document.getElementById("noteCategory");
+      const textEl = document.getElementById("noteInput");
+      const text = textEl.value.trim();
+      if (!text) {
+        textEl.focus();
         return;
       }
 
-      list.innerHTML = filtered.map((e) => `
-        <div class="entry-card">
-          <div class="entry-top">
-            <span class="badge">№${e.number}</span>
-            <span style="font-size:0.88rem; color:var(--muted);">📅 ${e.date}</span>
+      const now = new Date();
+      const dateStr = now.getFullYear() + "." +
+        String(now.getMonth() + 1).padStart(2, "0") + "." +
+        String(now.getDate()).padStart(2, "0") + " " +
+        String(now.getHours()).padStart(2, "0") + ":" +
+        String(now.getMinutes()).padStart(2, "0");
+
+      state.notes.unshift({
+        id: "note_" + Date.now(),
+        category: catEl.value,
+        text: text,
+        date: dateStr
+      });
+
+      textEl.value = "";
+      saveState();
+      renderNotes();
+    }
+
+    function deleteNote(id) {
+      state.notes = state.notes.filter(n => n.id !== id);
+      saveState();
+      renderNotes();
+    }
+
+    function renderNotes() {
+      const listEl = document.getElementById("notesList");
+      if (!state.notes.length) {
+        listEl.innerHTML = "";
+        return;
+      }
+      listEl.innerHTML = state.notes.map(note => `
+        <div class="note-item">
+          <div class="note-top">
+            <span class="note-tag">${escapeHtml(note.category)}</span>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="note-date">${escapeHtml(note.date)}</span>
+              <button type="button" class="mini-btn" style="width:24px;height:24px;font-size:11px;" onclick="deleteNote('${note.id}')">✕</button>
+            </div>
           </div>
-          <div style="margin-bottom:8px;">
-            <strong>1. Өөрөөрөө талархах болон бахархах:</strong>
-            <ol style="margin:4px 0 0 20px; padding:0;">
-              ${(e.selfItems || []).map((x) => `<li>${escapeHtml(x)}</li>`).join("")}
-            </ol>
-          </div>
-          <div>
-            <strong>2. Хань Эвшинхоролдоо талархаж бахархаж явдаг зүйл:</strong>
-            <ol style="margin:4px 0 0 20px; padding:0;">
-              ${(e.partnerItems || []).map((x) => `<li>${escapeHtml(x)}</li>`).join("")}
-            </ol>
-          </div>
+          <p class="note-text">${escapeHtml(note.text)}</p>
         </div>
       `).join("");
+    }
+
+    // Lessons
+    function filterLessons(cat, btnEl) {
+      state.lessonFilter = cat;
+      document.querySelectorAll(".filter-chip").forEach(el => el.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderLessons();
+    }
+
+    function toggleLessonOpen(num) {
+      if (state.openLessons.includes(num)) {
+        state.openLessons = state.openLessons.filter(n => n !== num);
+      } else {
+        state.openLessons.push(num);
+      }
+      saveState();
+      renderLessons();
+    }
+
+    function toggleLessonDone(event, num) {
+      event.stopPropagation();
+      if (state.doneLessons.includes(num)) {
+        state.doneLessons = state.doneLessons.filter(n => n !== num);
+      } else {
+        state.doneLessons.push(num);
+      }
+      saveState();
+      renderLessons();
+    }
+
+    function renderLessons() {
+      const container = document.getElementById("lessonsContainer");
+      const badge = document.getElementById("lessonProgressBadge");
+      badge.textContent = `${state.doneLessons.length} / ${LESSONS_DATA.length} судалсан`;
+
+      const filtered = LESSONS_DATA.filter(l => state.lessonFilter === "all" || l.cat === state.lessonFilter);
+
+      container.innerHTML = filtered.map(lesson => {
+        const isDone = state.doneLessons.includes(lesson.num);
+        const isOpen = state.openLessons.includes(lesson.num);
+        return `
+          <div class="lesson-item ${isDone ? 'done' : ''} ${isOpen ? 'open' : ''}">
+            <div class="lesson-head" onclick="toggleLessonOpen(${lesson.num})">
+              <div class="lesson-head-left">
+                <div class="lesson-num">${isDone ? '✓' : lesson.num}</div>
+                <div>
+                  <div class="lesson-title">${escapeHtml(lesson.title)}</div>
+                  <div class="lesson-cat">${escapeHtml(lesson.catLabel)}</div>
+                </div>
+              </div>
+              <div style="font-size: 13px; color: var(--muted); font-weight: 800;">${isOpen ? '▲' : '▼'}</div>
+            </div>
+            <div class="lesson-body">
+              <p>${escapeHtml(lesson.intro)}</p>
+              <ol class="lesson-steps">
+                ${lesson.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}
+              </ol>
+              <div class="lesson-tip">💡 Багшийн зөвлөмж: ${escapeHtml(lesson.tip)}</div>
+              <button type="button" class="btn-done" onclick="toggleLessonDone(event, ${lesson.num})">
+                ${isDone ? '✓ Судалсан хичээл (Цуцлах)' : 'Хичээлийг судалсан гэж тэмдэглэх'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // 60s Timer
+    let timerSeconds = 60;
+    let timerInterval = null;
+
+    function updateTimerUI() {
+      const mins = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+      const secs = String(timerSeconds % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${mins}:${secs}`;
+
+      const guideEl = document.getElementById("timerGuide");
+      if (!timerInterval && timerSeconds === 60) {
+        guideEl.textContent = "Эхлэх товчийг дарж 9 удаагийн тайван амьсгал аваарай";
+      } else if (timerSeconds === 0) {
+        guideEl.textContent = "✨ Төвлөрөл дууслаа! Одоо алгаа карт дээр барьж мэдрээрэй.";
+      } else {
+        const cycle = (60 - timerSeconds) % 10;
+        if (cycle < 4) {
+          guideEl.textContent = "🌬️ Хамраараа зөөлөн амьсгал АВ... (4 сек)";
+        } else {
+          guideEl.textContent = "🍃 Амаараа тайван амьсгал ГАРГА... (6 сек)";
+        }
+      }
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById("timerStartBtn");
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = "▶ Үргэлжлүүлэх";
+      } else {
+        if (timerSeconds === 0) timerSeconds = 60;
+        btn.textContent = "⏸ Түр зогсоох";
+        updateTimerUI();
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds -= 1;
+            updateTimerUI();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = "▶ Дахин эхлэх";
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      timerSeconds = 60;
+      document.getElementById("timerStartBtn").textContent = "▶ Эхлүүлэх";
+      updateTimerUI();
+    }
+
+    function scrollToLessons() {
+      document.getElementById("lessonsSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function scrollToNotes() {
+      document.getElementById("notesSection").scrollIntoView({ behavior: "smooth" });
     }
 
     function escapeHtml(str) {
@@ -704,23 +1437,14 @@
         .replace(/"/g, "&quot;");
     }
 
-    document.getElementById("searchInput").addEventListener("input", (e) => renderEntries(e.target.value));
-    document.getElementById("clearSearchBtn").addEventListener("click", () => {
-      document.getElementById("searchInput").value = "";
-      renderEntries("");
-    });
+    function renderAll() {
+      renderFeelingsAndSummary();
+      renderNotes();
+      renderLessons();
+    }
 
-    (async function boot() {
-      initRows();
-      renderFolders();
-      renderEntries();
-      try {
-        db = await openDB();
-        await loadPhotosForFolder();
-      } catch (err) {
-        console.error(err);
-      }
-    })();
+    loadState();
+    renderAll();
   </script>
 </body>
 </html>
