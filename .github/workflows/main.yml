@@ -6,232 +6,115 @@ on:
       - main
       - master
   workflow_dispatch:
-    inputs:
-      app_name:
-        description: 'Application display name on device'
-        required: false
-        default: 'Medremjee Oilgoh N'
-      package_id:
-        description: 'Android application package ID'
-        required: false
-        default: 'com.medremj.oilgohn'
-
-env:
-  APP_NAME: "Medremjee Oilgoh N"
-  PACKAGE_ID: "com.medremj.oilgohn"
-  ANDROID_COMPILE_SDK: "34"
-  ANDROID_BUILD_TOOLS: "34.0.0"
-  CMDLINE_TOOLS_VERSION: "11076708"
 
 jobs:
   build-android-apk:
     name: Build & Package Android APK
     runs-on: ubuntu-latest
-    timeout-minutes: 25
-
-    permissions:
-      contents: read
-      actions: read
+    timeout-minutes: 12
 
     steps:
       - name: Checkout repository code
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 1
 
-      - name: Validate repository structure and index.html
-        id: validate_repo
+      - name: Validate index.html
         shell: bash
         run: |
           set -euo pipefail
-          echo "=== Checking repository root files ==="
-          ls -la
+          ls -lh index.html
+          test -s index.html
 
-          if [ ! -f "index.html" ]; then
-            echo "ERROR: index.html was not found in repository root."
-            exit 1
-          fi
-
-          FILE_SIZE=$(wc -c < "index.html")
-          LINE_COUNT=$(wc -l < "index.html")
-          echo "Found index.html: ${FILE_SIZE} bytes, ${LINE_COUNT} lines."
-
-          if [ "$FILE_SIZE" -lt 50 ]; then
-            echo "ERROR: index.html looks empty or too small."
-            exit 1
-          fi
-
-      - name: Setup Node.js environment
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      - name: Setup Java 17 (Temurin)
+      - name: Setup Java 17
         uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
           java-version: '17'
 
       - name: Prepare Android SDK environment
-        id: android_sdk
         shell: bash
         run: |
           set -euo pipefail
 
-          TARGET_SDK_DIR="${RUNNER_TEMP}/android-sdk"
-          mkdir -p "${TARGET_SDK_DIR}/cmdline-tools"
-
-          if [ -d "/usr/local/lib/android/sdk" ]; then
-            echo "Copying preinstalled SDK from /usr/local/lib/android/sdk..."
-            cp -rn /usr/local/lib/android/sdk/* "${TARGET_SDK_DIR}/" 2>/dev/null || true
-          fi
-
-          if [ ! -d "${TARGET_SDK_DIR}/cmdline-tools/latest" ]; then
-            echo "Downloading Android command-line tools (${CMDLINE_TOOLS_VERSION})..."
-            ZIP_PATH="${RUNNER_TEMP}/commandlinetools.zip"
-            curl -fsSL "https://dl.google.com/android/repository/commandlinetools-linux-${CMDLINE_TOOLS_VERSION}_latest.zip" -o "${ZIP_PATH}"
-            unzip -q "${ZIP_PATH}" -d "${RUNNER_TEMP}/cmdline-extract"
-            mkdir -p "${TARGET_SDK_DIR}/cmdline-tools/latest"
-            if [ -d "${RUNNER_TEMP}/cmdline-extract/cmdline-tools" ]; then
-              mv "${RUNNER_TEMP}/cmdline-extract/cmdline-tools/"* "${TARGET_SDK_DIR}/cmdline-tools/latest/"
-            else
-              mv "${RUNNER_TEMP}/cmdline-extract/"* "${TARGET_SDK_DIR}/cmdline-tools/latest/"
-            fi
-          fi
-
-          SDKMANAGER="${TARGET_SDK_DIR}/cmdline-tools/latest/bin/sdkmanager"
-          if [ ! -x "${SDKMANAGER}" ]; then
-            ALT_SDKMANAGER=$(find "${TARGET_SDK_DIR}" -name "sdkmanager" -type f | head -n 1 || true)
-            if [ -n "${ALT_SDKMANAGER}" ]; then
-              chmod +x "${ALT_SDKMANAGER}"
-              SDKMANAGER="${ALT_SDKMANAGER}"
-            fi
-          fi
-
-          echo "Using sdkmanager: ${SDKMANAGER}"
-
-          export ANDROID_HOME="${TARGET_SDK_DIR}"
-          export ANDROID_SDK_ROOT="${TARGET_SDK_DIR}"
-          export PATH="${ANDROID_HOME}/cmdline-tools/latest/bin:${ANDROID_HOME}/platform-tools:${ANDROID_HOME}/build-tools/${ANDROID_BUILD_TOOLS}:${PATH}"
-
-          echo "Accepting Android SDK licenses..."
-          set +o pipefail
-          yes | "${SDKMANAGER}" --sdk_root="${ANDROID_HOME}" --licenses > /dev/null 2>&1 || true
-          set -o pipefail
-
-          echo "Installing required Android SDK packages..."
-          "${SDKMANAGER}" --sdk_root="${ANDROID_HOME}" --install \
-            "platform-tools" \
-            "platforms;android-${ANDROID_COMPILE_SDK}" \
-            "build-tools;${ANDROID_BUILD_TOOLS}"
-
-          set +o pipefail
-          yes | "${SDKMANAGER}" --sdk_root="${ANDROID_HOME}" --licenses > /dev/null 2>&1 || true
-          set -o pipefail
+          SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          export ANDROID_HOME="${SDK_DIR}"
+          export ANDROID_SDK_ROOT="${SDK_DIR}"
 
           echo "ANDROID_HOME=${ANDROID_HOME}" >> "${GITHUB_ENV}"
           echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT}" >> "${GITHUB_ENV}"
-          echo "${ANDROID_HOME}/cmdline-tools/latest/bin" >> "${GITHUB_PATH}"
-          echo "${ANDROID_HOME}/platform-tools" >> "${GITHUB_PATH}"
-          echo "${ANDROID_HOME}/build-tools/${ANDROID_BUILD_TOOLS}" >> "${GITHUB_PATH}"
 
-          echo "=== Android SDK ready ==="
-          ls -la "${ANDROID_HOME}"
+          CMDLINE_BIN=""
+          for candidate in \
+            "${SDK_DIR}/cmdline-tools/latest/bin/sdkmanager" \
+            "${SDK_DIR}/cmdline-tools/tools/bin/sdkmanager" \
+            "${SDK_DIR}/tools/bin/sdkmanager"
+          do
+            if [ -x "$candidate" ]; then
+              CMDLINE_BIN="$candidate"
+              break
+            fi
+          done
 
-      - name: Initialize web directory and Capacitor project
-        id: init_capacitor
+          if [ -z "$CMDLINE_BIN" ]; then
+            echo "Downloading commandlinetools..."
+            mkdir -p "${SDK_DIR}/cmdline-tools"
+            curl -fsSL "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip" -o /tmp/cmdtools.zip
+            unzip -q /tmp/cmdtools.zip -d /tmp/cmdtools_unzip
+            mkdir -p "${SDK_DIR}/cmdline-tools/latest"
+            if [ -d "/tmp/cmdtools_unzip/cmdline-tools" ]; then
+              mv /tmp/cmdtools_unzip/cmdline-tools/* "${SDK_DIR}/cmdline-tools/latest/"
+            else
+              mv /tmp/cmdtools_unzip/* "${SDK_DIR}/cmdline-tools/latest/"
+            fi
+            CMDLINE_BIN="${SDK_DIR}/cmdline-tools/latest/bin/sdkmanager"
+          fi
+
+          echo "Using sdkmanager: $CMDLINE_BIN"
+          set +o pipefail
+          yes | "$CMDLINE_BIN" --sdk_root="${SDK_DIR}" --licenses > /dev/null 2>&1 || true
+          set -o pipefail
+
+          if [ ! -d "${SDK_DIR}/platforms/android-34" ] || [ ! -d "${SDK_DIR}/build-tools/34.0.0" ]; then
+            echo "Installing android-34 and build-tools;34.0.0..."
+            "$CMDLINE_BIN" --sdk_root="${SDK_DIR}" --install "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          else
+            echo "android-34 and build-tools;34.0.0 already present."
+          fi
+
+          echo "${SDK_DIR}/platform-tools" >> "${GITHUB_PATH}"
+          echo "${SDK_DIR}/build-tools/34.0.0" >> "${GITHUB_PATH}"
+
+      - name: Setup Capacitor and web files
         shell: bash
         run: |
           set -euo pipefail
-
-          FINAL_APP_NAME="${{ github.event.inputs.app_name || env.APP_NAME }}"
-          FINAL_PACKAGE_ID="${{ github.event.inputs.package_id || env.PACKAGE_ID }}"
-
-          echo "App Name: ${FINAL_APP_NAME}"
-          echo "Package ID: ${FINAL_PACKAGE_ID}"
-
           rm -rf www
           mkdir -p www
           cp index.html www/index.html
 
-          if [ ! -f "package.json" ]; then
-            npm init -y > /dev/null
-          fi
-
-          npm install --no-audit --no-fund \
-            @capacitor/core@6.2.0 \
-            @capacitor/cli@6.2.0 \
-            @capacitor/android@6.2.0
-
-          if [ ! -f "capacitor.config.json" ] && [ ! -f "capacitor.config.ts" ]; then
-            npx cap init "${FINAL_APP_NAME}" "${FINAL_PACKAGE_ID}" --web-dir www
-          fi
-
-          if [ ! -d "android" ]; then
-            npx cap add android
-          fi
-
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap init "Medremjee Oilgoh N" "com.medremj.oilgohn" --web-dir www
+          npx cap add android
           npx cap copy android
           npx cap sync android
 
-      - name: Configure Gradle and local.properties
-        id: configure_android
+      - name: Build Debug APK
         shell: bash
         run: |
           set -euo pipefail
-
           cd android
-          SDK_ESCAPED=$(echo "${ANDROID_HOME}" | sed 's/\\/\\\\/g; s/:/\\:/g')
-          echo "sdk.dir=${SDK_ESCAPED}" > local.properties
-          echo "=== Generated android/local.properties ==="
-          cat local.properties
-
+          echo "sdk.dir=${ANDROID_HOME}" > local.properties
           chmod +x gradlew
+          ./gradlew assembleDebug
 
-      - name: Assemble Android Debug APK
-        id: build_apk
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          cd android
-          ./gradlew assembleDebug --stacktrace
-
-          APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
-          if [ ! -f "${APK_PATH}" ]; then
-            echo "ERROR: APK file not generated at android/${APK_PATH}"
-            find app/build/outputs -type f || true
-            exit 1
-          fi
-
-          APK_BYTES=$(wc -c < "${APK_PATH}")
-          APK_MB=$(awk "BEGIN { printf \"%.2f\", ${APK_BYTES}/1048576 }")
-          echo "SUCCESS: Built debug APK (${APK_MB} MB / ${APK_BYTES} bytes)"
-
-      - name: Prepare renamed APK artifact for download
-        id: prepare_artifact
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          mkdir -p dist-apk
-          cp android/app/build/outputs/apk/debug/app-debug.apk "dist-apk/medremjee-oilgoh-n-debug.apk"
-          ls -lh dist-apk/
-
-      - name: Upload Android APK Artifact
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: medremjee-oilgoh-n-android-apk
-          path: dist-apk/medremjee-oilgoh-n-debug.apk
+          name: medremjee-oilgoh-n-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-          retention-days: 14
-
-      - name: Build summary
-        shell: bash
-        run: |
-          set -euo pipefail
-          echo "=========================================="
-          echo "Android APK build finished successfully!"
-          echo "Artifact name: medremjee-oilgoh-n-android-apk"
-          echo "APK file: medremjee-oilgoh-n-debug.apk"
-          echo "=========================================="
