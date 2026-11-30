@@ -1,56 +1,145 @@
-name: Build Android APK
+name: Build Android APK for Kod HTML App Butecgch
 
 on:
   push:
-    branches: [ "main", "master" ]
+    branches:
+      - main
+      - master
   workflow_dispatch:
 
 jobs:
-  build:
+  build-android-apk:
+    name: Build & Package Android APK
     runs-on: ubuntu-latest
+    timeout-minutes: 12
 
     steps:
-      - name: Checkout repository
+      - name: Checkout repository code
         uses: actions/checkout@v4
+
+      - name: Validate index.html
+        shell: bash
+        run: |
+          set -euo pipefail
+          ls -lh index.html
+          test -s index.html
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: '22'
 
       - name: Setup Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
-          distribution: "temurin"
-          java-version: "17"
+          distribution: 'temurin'
+          java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Prepare web assets
+      - name: Prepare Android SDK environment
+        shell: bash
         run: |
+          set -euo pipefail
+
+          SDK_DIR="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          export ANDROID_HOME="${SDK_DIR}"
+          export ANDROID_SDK_ROOT="${SDK_DIR}"
+
+          echo "ANDROID_HOME=${ANDROID_HOME}" >> "${GITHUB_ENV}"
+          echo "ANDROID_SDK_ROOT=${ANDROID_SDK_ROOT}" >> "${GITHUB_ENV}"
+
+          CMDLINE_BIN=""
+          for candidate in \
+            "${SDK_DIR}/cmdline-tools/latest/bin/sdkmanager" \
+            "${SDK_DIR}/cmdline-tools/tools/bin/sdkmanager" \
+            "${SDK_DIR}/tools/bin/sdkmanager"
+          do
+            if [ -x "$candidate" ]; then
+              CMDLINE_BIN="$candidate"
+              break
+            fi
+          done
+
+          if [ -z "$CMDLINE_BIN" ]; then
+            echo "Downloading commandlinetools..."
+            mkdir -p "${SDK_DIR}/cmdline-tools"
+            curl -fsSL "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip" -o /tmp/cmdtools.zip
+            unzip -q /tmp/cmdtools.zip -d /tmp/cmdtools_unzip
+            mkdir -p "${SDK_DIR}/cmdline-tools/latest"
+            if [ -d "/tmp/cmdtools_unzip/cmdline-tools" ]; then
+              mv /tmp/cmdtools_unzip/cmdline-tools/* "${SDK_DIR}/cmdline-tools/latest/"
+            else
+              mv /tmp/cmdtools_unzip/* "${SDK_DIR}/cmdline-tools/latest/"
+            fi
+            CMDLINE_BIN="${SDK_DIR}/cmdline-tools/latest/bin/sdkmanager"
+          fi
+
+          echo "Using sdkmanager: $CMDLINE_BIN"
+          set +o pipefail
+          yes | "$CMDLINE_BIN" --sdk_root="${SDK_DIR}" --licenses > /dev/null 2>&1 || true
+          set -o pipefail
+
+          if [ ! -d "${SDK_DIR}/platforms/android-34" ] || [ ! -d "${SDK_DIR}/build-tools/34.0.0" ]; then
+            echo "Installing android-34 and build-tools;34.0.0..."
+            "$CMDLINE_BIN" --sdk_root="${SDK_DIR}" --install "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          else
+            echo "android-34 and build-tools;34.0.0 already present."
+          fi
+
+          echo "${SDK_DIR}/platform-tools" >> "${GITHUB_PATH}"
+          echo "${SDK_DIR}/build-tools/34.0.0" >> "${GITHUB_PATH}"
+
+      - name: Setup Capacitor and web files
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf www
           mkdir -p www
           cp index.html www/index.html
 
-      - name: Initialize Capacitor
-        run: |
-          npm init -y
-          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
-          npx cap init "Kod HTML App Butecgch" "com.custom.traderbroker" --web-dir=www
-
-      - name: Add Android platform
-        run: |
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          npx cap init "Kod HTML App Butecgch" "com.custom.traderbroker" --web-dir www
           npx cap add android
           npx cap copy android
+          npx cap sync android
+
+      - name: Configure Android mipmap icons
+        shell: bash
+        run: |
+          set -euo pipefail
+          RES_DIR="android/app/src/main/res"
+          ICON_SRC=""
+          for candidate in "icon.png" "assets/icon.png" "app-icon.png"; do
+            if [ -f "$candidate" ]; then
+              ICON_SRC="$candidate"
+              break
+            fi
+          done
+
+          if [ -n "$ICON_SRC" ]; then
+            echo "Applying custom icon from: $ICON_SRC to mipmap folders"
+            for density in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+              mkdir -p "${RES_DIR}/${density}"
+              cp "$ICON_SRC" "${RES_DIR}/${density}/ic_launcher.png"
+              cp "$ICON_SRC" "${RES_DIR}/${density}/ic_launcher_round.png"
+              cp "$ICON_SRC" "${RES_DIR}/${density}/ic_launcher_foreground.png"
+            done
+          else
+            echo "No custom icon.png found; keeping default Capacitor mipmap icons."
+          fi
 
       - name: Build Debug APK
+        shell: bash
         run: |
+          set -euo pipefail
           cd android
+          echo "sdk.dir=${ANDROID_HOME}" > local.properties
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Upload APK artifact
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: kod-html-app-butecgch-debug-apk
+          name: kod-html-app-butecgch-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
