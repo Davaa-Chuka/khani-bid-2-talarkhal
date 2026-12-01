@@ -1,4 +1,4 @@
-name: Build Android APK for Kod HTML App Butecgch
+name: Build Android APK for Ariljaanii App
 
 on:
   push:
@@ -98,35 +98,68 @@ jobs:
 
           npm init -y > /dev/null
           npm install --no-audit --no-fund @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
-          npx cap init "Kod HTML App Butecgch" "com.custom.traderbroker" --web-dir www
+          npx cap init "Арилжааны апп" "com.trader.systemapp" --web-dir www
           npx cap add android
           npx cap copy android
           npx cap sync android
 
-      - name: Configure Android mipmap icons
+      - name: Configure custom Android mipmap icon
         shell: bash
         run: |
           set -euo pipefail
           RES_DIR="android/app/src/main/res"
           ICON_SRC=""
-          for candidate in "icon.png" "assets/icon.png" "app-icon.png"; do
+          for candidate in "icon.png" "logo.png" "assets/icon.png" "app-icon.png"; do
             if [ -f "$candidate" ]; then
               ICON_SRC="$candidate"
               break
             fi
           done
 
-          if [ -n "$ICON_SRC" ]; then
-            echo "Applying custom icon from: $ICON_SRC to mipmap folders"
-            for density in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
-              mkdir -p "${RES_DIR}/${density}"
-              cp "$ICON_SRC" "${RES_DIR}/${density}/ic_launcher.png"
-              cp "$ICON_SRC" "${RES_DIR}/${density}/ic_launcher_round.png"
-              cp "$ICON_SRC" "${RES_DIR}/${density}/ic_launcher_foreground.png"
-            done
-          else
-            echo "No custom icon.png found; keeping default Capacitor mipmap icons."
+          if [ -z "$ICON_SRC" ]; then
+            echo "Generating distinct trading app icon..."
+            python3 - << 'EOF'
+          import zlib, struct, math
+
+          w, h = 512, 512
+          rows = []
+          for y in range(h):
+              row = bytearray([0])
+              for x in range(w):
+                  # Dark navy background (#0B132B) with emerald/gold chart bars
+                  r, g, b, a = 11, 19, 43, 255
+                  dx, dy = abs(x - 256), abs(y - 256)
+                  if dx < 215 and dy < 215:
+                      r, g, b = 18, 32, 68
+                  # Three ascending trading bars
+                  if 130 <= x <= 185 and 240 <= y <= 380:
+                      r, g, b = 56, 189, 248
+                  elif 228 <= x <= 283 and 185 <= y <= 380:
+                      r, g, b = 16, 185, 129
+                  elif 326 <= x <= 381 and 125 <= y <= 380:
+                      r, g, b = 245, 158, 11
+                  row.extend((r, g, b, a))
+              rows.append(bytes(row))
+
+          def chunk(tag, data):
+              return struct.pack("!I", len(data)) + tag + data + struct.pack("!I", zlib.crc32(tag + data) & 0xffffffff)
+
+          raw = b"".join(rows)
+          png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack("!IIBBBBB", w, h, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw, 9)) + chunk(b"IEND", b"")
+          with open("/tmp/generated_icon.png", "wb") as f:
+              f.write(png)
+          EOF
+            ICON_SRC="/tmp/generated_icon.png"
           fi
+
+          echo "Applying icon from $ICON_SRC into all mipmap folders..."
+          for density in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+            mkdir -p "${RES_DIR}/${density}"
+            cp "$ICON_SRC" "${RES_DIR}/${density}/ic_launcher.png"
+            cp "$ICON_SRC" "${RES_DIR}/${density}/ic_launcher_round.png"
+            cp "$ICON_SRC" "${RES_DIR}/${density}/ic_launcher_foreground.png"
+          done
+          rm -f "${RES_DIR}/mipmap-anydpi-v26/ic_launcher.xml" "${RES_DIR}/mipmap-anydpi-v26/ic_launcher_round.xml"
 
       - name: Build Debug APK
         shell: bash
@@ -140,6 +173,6 @@ jobs:
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: kod-html-app-butecgch-apk
+          name: trader-system-app-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
