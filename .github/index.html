@@ -80,10 +80,16 @@
       padding: 10px 12px;
       font-size: 0.9rem;
     }
-    textarea {
+    textarea.code-box {
       min-height: 220px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
+      resize: vertical;
+    }
+    textarea.out-box {
+      min-height: 280px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
       resize: vertical;
     }
     .btn-row {
@@ -144,7 +150,6 @@
       padding: 12px;
       overflow-x: auto;
       font-size: 0.8rem;
-      max-height: 360px;
       white-space: pre-wrap;
       word-break: break-word;
     }
@@ -174,7 +179,7 @@
       <div class="grid-2">
         <div>
           <label for="appTitle">Аппын нэр</label>
-          <input id="appTitle" value="Trader System App" />
+          <input id="appTitle" value="Арилжааны апп" />
         </div>
         <div>
           <label for="pkgId">Package ID (давхцахгүй байх)</label>
@@ -187,7 +192,7 @@
         <div>
           <label for="appMode">Үүсгэх HTML аппын төрөл</label>
           <select id="appMode">
-            <option value="explorer">Код Судлагч + Нэгтгэсэн Апп (Функц/Хайлттай)</option>
+            <option value="explorer" selected>Код Судлагч + Нэгтгэсэн Апп (Функц/Хайлттай)</option>
             <option value="bundle">Цэвэр Багцлагдсан HTML (Бүх код нэг файлд)</option>
           </select>
         </div>
@@ -209,7 +214,7 @@
 
       <div style="margin-top: 12px;">
         <label for="codeEditor">Код эсвэл олон файлын код (=== file1.py === гэж зааглаж болно)</label>
-        <textarea id="codeEditor" placeholder="Энд кодоо хуулж тавина уу..."></textarea>
+        <textarea id="codeEditor" class="code-box" placeholder="Энд кодоо хуулж тавина уу..."></textarea>
       </div>
 
       <div class="btn-row">
@@ -229,16 +234,19 @@
     </div>
 
     <div class="card">
-      <h2>3. HTML Апп Бэлдэх & Татах</h2>
+      <h2>3. HTML Апп Бэлдэх & Хуулах / Татах</h2>
       <div class="btn-row">
         <button type="button" class="btn-success" id="buildHtmlBtn">Бүрэн HTML Апп Үүсгэх</button>
+        <button type="button" class="btn-primary" id="openTabBtn">Шинэ цонхонд нээх</button>
         <button type="button" class="btn-primary" id="downloadHtmlBtn">index.html Татах</button>
-        <button type="button" class="btn-ghost" id="copyHtmlBtn">HTML Код Хуулах</button>
-        <button type="button" class="btn-ghost" id="copyYmlBtn">main.yml Тохиргоо Хуулах</button>
+        <button type="button" class="btn-ghost" id="selectOutputBtn">Гаралтын кодыг идэвхжүүлэх</button>
+        <button type="button" class="btn-ghost" id="copyPart1Btn">1-р хагасыг хуулах</button>
+        <button type="button" class="btn-ghost" id="copyPart2Btn">2-р хагасыг хуулах</button>
+        <button type="button" class="btn-ghost" id="copyYmlBtn">main.yml утга хуулах</button>
       </div>
 
-      <label style="margin-top: 14px;" for="outputPreview">Үүссэн HTML Аппын Код:</label>
-      <pre id="outputPreview">// «Бүрэн HTML Апп Үүсгэх» товчийг дарна уу...</pre>
+      <label style="margin-top: 14px;" for="outputPreview">Үүссэн HTML Аппын Код (<span id="outLineCount">0</span> мөр):</label>
+      <textarea id="outputPreview" class="out-box" readonly placeholder="// «Бүрэн HTML Апп Үүсгэх» товчийг дарна уу..."></textarea>
 
       <label style="margin-top: 14px;" for="ymlPreview">Тохируулсан main.yml утгууд:</label>
       <pre id="ymlPreview"></pre>
@@ -270,7 +278,22 @@
           .replace(/"/g, "&quot;");
       }
 
+      function selectOnlyOutputBox() {
+        const box = byId("outputPreview");
+        if (!box.value) {
+          setStatus("Эхлээд «Бүрэн HTML Апп Үүсгэх» дарна уу.", true);
+          return;
+        }
+        box.focus();
+        box.setSelectionRange(0, box.value.length);
+        setStatus("Зөвхөн гаралтын кодын хайрцгийг идэвхжүүллээ. Одоо Copy дарж болно.");
+      }
+
       function copyTextSafe(text, doneMsg) {
+        if (!text) {
+          setStatus("Хуулах код алга байна.", true);
+          return;
+        }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(
             () => setStatus(doneMsg),
@@ -285,21 +308,23 @@
         const ta = document.createElement("textarea");
         ta.value = text;
         ta.style.position = "fixed";
-        ta.style.opacity = "0";
+        ta.style.top = "0";
+        ta.style.left = "0";
+        ta.style.opacity = "0.01";
         document.body.appendChild(ta);
         ta.focus();
         ta.select();
         try {
-          document.execCommand("copy");
-          setStatus(doneMsg);
+          const ok = document.execCommand("copy");
+          setStatus(ok ? doneMsg : "Хуулахад алдаа гарлаа. «Гаралтын кодыг идэвхжүүлэх» дарж гараар хуулна уу.", !ok);
         } catch (err) {
-          setStatus("Хуулах боломжгүй байна, доорх талбараас гараар хуулна уу.", true);
+          setStatus("Хуулах боломжгүй байна. «Гаралтын кодыг идэвхжүүлэх» дарж хуулна уу.", true);
         }
         document.body.removeChild(ta);
       }
 
       function updateYmlPreview() {
-        const appName = (byId("appTitle").value || "Trader System App").trim();
+        const appName = (byId("appTitle").value || "Арилжааны апп").trim();
         const pkgId = (byId("pkgId").value || "com.trader.systemapp").trim();
         const artifact = (byId("artifactName").value || "trader-system-app").trim();
         byId("ymlPreview").textContent =
@@ -387,7 +412,7 @@
       }
 
       function buildHtmlApp() {
-        const title = (byId("appTitle").value || "Trader System App").trim();
+        const title = (byId("appTitle").value || "Арилжааны апп").trim();
         const mode = byId("appMode").value;
         let files = appState.files.slice();
 
@@ -513,6 +538,15 @@
         ].join("\n");
       }
 
+      function ensureBuilt() {
+        if (!appState.generatedHtml) {
+          appState.generatedHtml = buildHtmlApp();
+          byId("outputPreview").value = appState.generatedHtml;
+          byId("outLineCount").textContent = String(appState.generatedHtml.split(/\r?\n/).length);
+        }
+        return appState.generatedHtml;
+      }
+
       byId("addFileBtn").addEventListener("click", () => {
         addOrUpdateFile(byId("fileName").value, byId("codeEditor").value);
       });
@@ -564,37 +598,59 @@
 
       byId("buildHtmlBtn").addEventListener("click", () => {
         appState.generatedHtml = buildHtmlApp();
-        byId("outputPreview").textContent = appState.generatedHtml;
-        setStatus("Бүрэн HTML апп амжилттай үүслээ! Одоо татаж эсвэл хуулж болно.");
+        byId("outputPreview").value = appState.generatedHtml;
+        const lines = appState.generatedHtml.split(/\r?\n/).length;
+        byId("outLineCount").textContent = String(lines);
+        setStatus("Бүрэн HTML апп үүслээ (" + lines + " мөр). Татаж эсвэл шинэ цонхонд нээж болно.");
+      });
+
+      byId("openTabBtn").addEventListener("click", () => {
+        const html = ensureBuilt();
+        const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const win = window.open(url, "_blank");
+        if (win) {
+          setStatus("Шинэ цонхонд нээлээ. Хөтөч дээрээс хадгалж/хуулж болно.");
+        } else {
+          setStatus("Хөтөч шинэ цонх нээхийг хаасан байна. Хөтчийн тохиргооноос pop-up зөвшөөрөх эсвэл «index.html Татах» дарна уу.", true);
+        }
+        setTimeout(() => URL.revokeObjectURL(url), 15000);
       });
 
       byId("downloadHtmlBtn").addEventListener("click", () => {
-        if (!appState.generatedHtml) {
-          appState.generatedHtml = buildHtmlApp();
-          byId("outputPreview").textContent = appState.generatedHtml;
+        const html = ensureBuilt();
+        try {
+          const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "index.html";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          setStatus("index.html татах хүсэлт явууллаа.");
+        } catch (err) {
+          setStatus("Энэ хөтөч шууд файл татахыг хориглосон байна.", true);
         }
-        const blob = new Blob([appState.generatedHtml], { type: "text/html;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "index.html";
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-        setStatus("index.html файл татах хүсэлт илгээгдлээ.");
       });
 
-      byId("copyHtmlBtn").addEventListener("click", () => {
-        if (!appState.generatedHtml) {
-          appState.generatedHtml = buildHtmlApp();
-          byId("outputPreview").textContent = appState.generatedHtml;
-        }
-        copyTextSafe(appState.generatedHtml, "Үүссэн HTML кодыг хууллаа.");
+      byId("selectOutputBtn").addEventListener("click", selectOnlyOutputBox);
+
+      byId("copyPart1Btn").addEventListener("click", () => {
+        const html = ensureBuilt();
+        const mid = Math.floor(html.length / 2);
+        copyTextSafe(html.slice(0, mid), "1-р хагас кодыг хууллаа.");
+      });
+
+      byId("copyPart2Btn").addEventListener("click", () => {
+        const html = ensureBuilt();
+        const mid = Math.floor(html.length / 2);
+        copyTextSafe(html.slice(mid), "2-р хагас кодыг хууллаа.");
       });
 
       byId("copyYmlBtn").addEventListener("click", () => {
-        copyTextSafe(byId("ymlPreview").textContent, "main.yml тохиргооны утгуудыг хууллаа.");
+        copyTextSafe(byId("ymlPreview").textContent, "main.yml утгуудыг хууллаа.");
       });
 
       ["appTitle", "pkgId", "artifactName"].forEach((id) => {
